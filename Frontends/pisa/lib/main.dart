@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pisa/screen/filter_screen.dart';
 
 void main() {
   runApp(const PISAapp());
@@ -12,7 +13,9 @@ class PISAapp extends StatelessWidget {
     return MaterialApp(
       home: Scaffold(
         body: const Center(
-          child: Text('Hello PISA!'),
+          child: MaterialApp(
+            home: SilterScreen(),
+          ),
         ),
       ),
     );

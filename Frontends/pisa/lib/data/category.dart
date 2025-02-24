@@ -1,0 +1,6 @@
+var category = [
+  {
+    "All",
+    "assets"
+  }
+];

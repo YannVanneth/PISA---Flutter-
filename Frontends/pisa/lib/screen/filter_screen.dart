@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:pisa/models/color.dart';
 
 class SilterScreen extends StatefulWidget {
   const SilterScreen({super.key});
@@ -66,7 +67,7 @@ class _SilterScreenState extends State<SilterScreen> {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(5),
-        color: Colors.white,
+        color: ColorNames.primaryColor,
         boxShadow: const [
           BoxShadow(
             color: Colors.grey,
@@ -76,9 +77,10 @@ class _SilterScreenState extends State<SilterScreen> {
         ],
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
-            flex: 3,
+            flex: 2,
             child: Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(5),
@@ -92,13 +94,31 @@ class _SilterScreenState extends State<SilterScreen> {
           ),
           Expanded(
             flex: 1,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text('ឆាឡុកឡាក់'),
-                Text('ឆ្ងុយឆ្ងាញ់ថែមទាំងមានបន្លែ'),
-              ],
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    'ឆាឡុកឡាក់',
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: ColorNames.secondaryColor,
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Text(
+                    'ឆ្ងុយឆ្ងាញ់ថែមទាំងមានបន្លែ',
+                    style: TextStyle(
+                      color: ColorNames.textSecondaryColor,
+                      fontSize: 10,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ],
