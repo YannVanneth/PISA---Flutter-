@@ -1,7 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:pisa/models/color.dart';
+import 'package:pisa/core/constants/pisa_styles.dart';
 
 class SilterScreen extends StatefulWidget {
   const SilterScreen({super.key});
@@ -67,7 +67,7 @@ class _SilterScreenState extends State<SilterScreen> {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(5),
-        color: ColorNames.primaryColor,
+        color: AppColor.primaryColor,
         boxShadow: const [
           BoxShadow(
             color: Colors.grey,
@@ -104,7 +104,7 @@ class _SilterScreenState extends State<SilterScreen> {
                     'ឆាឡុកឡាក់',
                     style: TextStyle(
                       fontSize: 16,
-                      color: ColorNames.secondaryColor,
+                      color: AppColor.secondaryColor,
                     ),
                   ),
                   const SizedBox(
@@ -113,7 +113,7 @@ class _SilterScreenState extends State<SilterScreen> {
                   Text(
                     'ឆ្ងុយឆ្ងាញ់ថែមទាំងមានបន្លែ',
                     style: TextStyle(
-                      color: ColorNames.textSecondaryColor,
+                      color: AppColor.textSecondaryColor,
                       fontSize: 10,
                     ),
                   ),

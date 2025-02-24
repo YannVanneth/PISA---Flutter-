@@ -14,6 +14,7 @@ abstract class PisaStyles {}
 */
 
 class AppColor extends PisaStyles {
+  AppColor._();
   static Color primaryColor = const Color(0xFFFAFAFA);
   static Color secondaryColor = const Color(0xFF00702D);
   static Color tertiaryColor = const Color(0xFF2E9959);
