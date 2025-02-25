@@ -3,14 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:pisa/core/constants/pisa_styles.dart';
 
-class SilterScreen extends StatefulWidget {
-  const SilterScreen({super.key});
+class FilterScreen extends StatefulWidget {
+  const FilterScreen({super.key});
 
   @override
-  State<SilterScreen> createState() => _SilterScreenState();
+  State<FilterScreen> createState() => _FilterScreenState();
 }
 
-class _SilterScreenState extends State<SilterScreen> {
+class _FilterScreenState extends State<FilterScreen> {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
