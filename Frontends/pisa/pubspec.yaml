@@ -33,6 +33,7 @@ dependencies:
   flutter_svg: ^2.0.16
   cached_network_image: ^3.4.1
   flutter_bounceable: ^1.2.0
+  carousel_slider: ^5.0.0
 
   # Localization
   flutter_localizations:
