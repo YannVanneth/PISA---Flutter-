@@ -34,6 +34,7 @@ dependencies:
   # Assets
   flutter_svg: ^2.0.16
   cached_network_image: ^3.4.1
+  flutter_bounceable: ^1.2.0
 
   # getX
   get: ^4.7.2
