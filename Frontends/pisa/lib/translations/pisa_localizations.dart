@@ -1,0 +1,70 @@
+import 'dart:ui';
+
+import 'package:get/get.dart';
+import 'package:pisa/translations/pisa_localization.dart';
+
+import '../features/home/localization/home_localization.dart';
+
+class PISATranslations extends Translations {
+  static Locale locale = Language.ENGLISH.lang;
+
+  final List<PISALocalizations> localizations = [
+    HomeLocalization(),
+  ];
+
+  @override
+  Map<String, Map<String, String>> get keys {
+    Map<String, String> english = {};
+    Map<String, String> khmer = {};
+
+    try {
+      for (var localization in localizations) {
+        var eng = localization.langEnglish();
+        var khm = localization.langKhmer();
+
+        // check if have duplicate keys
+        eng.forEach((key, value) {
+          if (english.containsKey(key)) {
+            Exception(
+                'Warning: Duplicate key "$key" found. Overwriting "$key": "${english[key]}" with "$value"');
+          }
+          english[key] = value;
+        });
+
+        khm.forEach((key, value) {
+          if (khmer.containsKey(key)) {
+            Exception(
+                'Warning: Duplicate key "$key" found. Overwriting "$key": "${khmer[key]}" with "$value"');
+          }
+          khmer[key] = value;
+        });
+      }
+
+      return {
+        'en': english,
+        'km': khmer,
+      };
+    } catch (e) {
+      print(e);
+      return {};
+    }
+  }
+
+  PISATranslations() {}
+  PISATranslations.changeLocale(Language language) {
+    locale = language.lang;
+    Get.updateLocale(locale);
+  }
+}
+
+enum Language {
+  ENGLISH(
+    Locale('en', 'English'),
+  ),
+  KHMER(
+    Locale('km', 'Khmer'),
+  );
+
+  final Locale lang;
+  const Language(this.lang);
+}
