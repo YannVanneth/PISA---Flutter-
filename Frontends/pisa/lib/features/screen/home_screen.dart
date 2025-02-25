@@ -92,7 +92,6 @@ class _HomeScreenState extends State<HomeScreen> {
                                 right: 0,
                                 child: Container(
                                   color: AppColor.textSecondaryColor
-                                      // ignore: deprecated_member_use
                                       .withOpacity(0.5),
                                   child: Padding(
                                     padding: const EdgeInsets.symmetric(
@@ -182,7 +181,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.only(left: 16, right: 16, top: 20),
+                padding: const EdgeInsets.only(left: 16, right: 16, top: 25),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -213,6 +212,97 @@ class _HomeScreenState extends State<HomeScreen> {
                       ],
                     ),
                   ],
+                ),
+              ),
+            ),
+            SliverToBoxAdapter(
+              child: Container(
+                height: MediaQuery.sizeOf(context).height * 0.3,
+                padding: const EdgeInsets.only(top: 5),
+                child: ListView.builder(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: 10,
+                  itemBuilder: (context, index) {
+                    return Padding(
+                      padding: EdgeInsets.only(
+                        left: 16,
+                        right: index == 9 ? 16 : 0,
+                      ),
+                      child: Stack(
+                        children: [
+                          Container(
+                            height: MediaQuery.sizeOf(context).height * 0.25,
+                            width: MediaQuery.sizeOf(context).width * 0.35,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(12),
+                              image: DecorationImage(
+                                image: CachedNetworkImageProvider(
+                                  'https://walkaboutmonkey.com/wp-content/uploads/2019/02/Prahok-Ktiss2-optimized.jpg',
+                                ),
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                          ),
+                          Container(
+                            height: MediaQuery.sizeOf(context).height * 0.25,
+                            width: MediaQuery.sizeOf(context).width * 0.35,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(12),
+                              color:
+                                  AppColor.textSecondaryColor.withOpacity(0.25),
+                            ),
+                          ),
+                          Positioned(
+                            bottom: 46,
+                            left: 7,
+                            right: 0,
+                            child: Container(
+                              height: 20,
+                              decoration: BoxDecoration(
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: AppColor.texttieraryColor
+                                        .withOpacity(0.5),
+                                    blurRadius: 5,
+                                    spreadRadius: 0,
+                                    offset: Offset(-5, 0),
+                                  ),
+                                ],
+                                color: AppColor.secondaryColor,
+                                borderRadius: BorderRadius.only(
+                                  topLeft: Radius.circular(12),
+                                  bottomLeft: Radius.circular(12),
+                                ),
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 8, vertical: 2),
+                                child: Row(
+                                  children: [
+                                    Text(
+                                      'Read',
+                                      style: TextStyle(
+                                        color: AppColor.primaryColor,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                    SizedBox(width: 5),
+                                    SvgPicture.asset(
+                                      'assets/icons/cart.svg',
+                                      colorFilter: ColorFilter.mode(
+                                        AppColor.primaryColor,
+                                        BlendMode.srcIn,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
                 ),
               ),
             ),
