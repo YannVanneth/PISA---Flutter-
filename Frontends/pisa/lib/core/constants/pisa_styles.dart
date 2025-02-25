@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 abstract class PisaStyles {}
 
@@ -11,14 +12,22 @@ abstract class PisaStyles {}
    example with colors :
       Container(color: pisa_styles.AppColor.primary),
 
+      example with fonts :
+      Text(text, style: pisa_styles.AppFonts.poppins),
+
 */
 
 class AppColor extends PisaStyles {
-  static Color primaryColor = const Color(0xFFFAFAFA);
-  static Color secondaryColor = const Color(0xFF00702D);
-  static Color tertiaryColor = const Color(0xFF2E9959);
-  static Color textPrimaryColor = const Color(0xFFFFFFFF);
-  static Color textSecondaryColor = const Color(0xFF111827);
-  static Color texttieraryColor = const Color(0x34343434);
-  static Color errorColor = const Color(0xFFFF3333);
+  static const Color primaryColor = Color(0xFFFAFAFA);
+  static const Color secondaryColor = Color(0xFF00702D);
+  static const Color tertiaryColor = Color(0xFF2E9959);
+  static const Color textPrimaryColor = Color(0xFFFFFFFF);
+  static const Color textSecondaryColor = Color(0xFF111827);
+  static const Color texttieraryColor = Color(0x34343434);
+  static const Color errorColor = Color(0xFFFF3333);
+}
+
+class AppFonts extends PisaStyles {
+  static final kantumruyPro = GoogleFonts.kantumruyPro();
+  static final poppins = GoogleFonts.poppins();
 }

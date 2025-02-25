@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:pisa/l10n/pisa_localizations.dart';
+import 'package:get/get.dart';
+import 'package:pisa/features/details/detail_screen.dart';
+import 'package:pisa/translations/pisa_localizations.dart';
 
-void main() => runApp(const PISAapp());
+void main() => runApp(GetMaterialApp(
+      home: const PISAapp(),
+      translations: PISATranslations(),
+      locale: PISATranslations.locale,
+    ));
 
 class PISAapp extends StatefulWidget {
   const PISAapp({super.key});
@@ -11,40 +17,28 @@ class PISAapp extends StatefulWidget {
 }
 
 class _PISAappState extends State<PISAapp> {
-  void _changeLocale(Locale newLocale) {
-    setState(() {
-      PISALocalizations.changeLocale(newLocale);
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      locale: PISALocalizations.locale,
-      localizationsDelegates: PISALocalizations.localizationsDelegates,
-      supportedLocales: PISALocalizations.supportedLocales,
       home: Builder(
         builder: (context) {
-          final localization = PISALocalizations.of(context);
-
           return Scaffold(
+            appBar: AppBar(),
             body: Center(
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(
-                    localization?.app_title ?? "No title",
-                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-                  ),
-                  SizedBox(height: 10),
+                  Text("HomeScreen_Text".tr),
                   ElevatedButton(
-                    onPressed: () => _changeLocale(Locale('en')),
-                    child: Text("English"),
+                    onPressed: () =>
+                        PISATranslations.locale == Language.ENGLISH.lang
+                            ? PISATranslations.changeLocale(Language.KHMER)
+                            : PISATranslations.changeLocale(Language.ENGLISH),
+                    child: Text("HomeScreen_btn".tr),
                   ),
-                  SizedBox(height: 10),
+                  Text("Detail_Screen_Text".tr),
                   ElevatedButton(
-                    onPressed: () => _changeLocale(Locale('km')),
-                    child: Text("Khmer"),
+                    child: Text("Go_To_Detail_Screen".tr),
+                    onPressed: () => Get.to(DetailScreen()),
                   ),
                 ],
               ),
