@@ -21,6 +21,6 @@ var category = [
   },
   {
     "name": "Others",
-    "assets": "assets/icons/drink.svg",
+    "assets": "assets/icons/others.svg",
   }
 ];
