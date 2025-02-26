@@ -4,3 +4,6 @@
 # Ignore everything except
 !Frontend/pisa
 !Backend/pisa
+,idea/
+.vscode/
+*/
