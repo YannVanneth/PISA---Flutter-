@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:get/get.dart';
 import 'package:pisa/translations/pisa_localization.dart';
 
+import '../features/details/localization/detail_localization.dart';
 import '../features/home/localization/home_localization.dart';
 
 class PISATranslations extends Translations {
@@ -10,6 +11,7 @@ class PISATranslations extends Translations {
 
   final List<PISALocalizations> localizations = [
     HomeLocalization(),
+    DetailLocalization(),
   ];
 
   @override

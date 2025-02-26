@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:get/get.dart';
 import 'package:infinite_carousel/infinite_carousel.dart';
-import 'package:readmore/readmore.dart';
+import 'package:pisa/core/widgets/pisa_widgets.dart';
+import 'package:pisa/features/details/state/detail_state.dart';
 
 List<Map<String, dynamic>> dataURL = [
   {
@@ -10,33 +12,34 @@ List<Map<String, dynamic>> dataURL = [
   }
 ];
 
-class DetailScreen extends StatefulWidget {
-  const DetailScreen({super.key});
+class DetailScreen extends StatelessWidget {
+  DetailScreen({super.key, this.isExpanded = false});
 
-  @override
-  State<DetailScreen> createState() => _DetailScreenState();
-}
+  var isExpanded = false;
 
-class _DetailScreenState extends State<DetailScreen> {
   var controller = InfiniteScrollController();
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text("detail_title".tr),
-        leading: GestureDetector(
-          onTap: () => Get.back(),
-          child: Icon(Icons.arrow_back),
+    return GetBuilder(
+      init: DetailState(),
+      builder: (controller) => Scaffold(
+        appBar: AppBar(
+          title: Text("detail_title".tr),
+          leading: GestureDetector(
+            onTap: () => Get.back(),
+            child: Icon(Icons.arrow_back),
+          ),
         ),
-      ),
-      body: SafeArea(
-        child: Column(
-          spacing: 20,
-          children: [
-            _buildCarousel(),
-            _detailContents(),
-          ],
+        body: SafeArea(
+          child: Column(
+            spacing: 20,
+            children: [
+              _buildCarousel(),
+              _detailContents(
+                  isExpanded: controller.isExpanded, controller: controller),
+            ],
+          ),
         ),
       ),
     );
@@ -85,11 +88,14 @@ class _DetailScreenState extends State<DetailScreen> {
     ));
   }
 
-  Widget _detailContents(
-      {String title = "បុកកាពិត្រីផ្លាធូ",
-      String description =
-          "ម្ហូបបុកកាពិត្រីផ្លាធូមានចំណុចពិសេសជាច្រើនដែលធ្វើឱ្យវាមានរសជាតិឆ្ងាញ់ និងទាក់ទាញ​​ មានរសជាតិផ្អែម ប្រៃ ហឹរ និងជូរ ដែលរួមបញ្ចូលគ្នាយ៉ាងចុះសម្រុង។ រសជាតិនេះបានមកពីគ្រឿងផ្សំដូចជា កាពិ ខ្ទឹមស ម្ទេស ស្ករស ទឹកត្រី និងក្រូចឆ្មារ។",
-      double ratingValue = 3.5}) {
+  Widget _detailContents({
+    String title = "បុកកាពិត្រីផ្លាធូ",
+    String description =
+        "ម្ហូបបុកកាពិត្រីផ្លាធូមានចំណុចពិសេសជាច្រើនដែលធ្វើឱ្យវាមានរសជាតិឆ្ងាញ់ និងទាក់ទាញ​​ មានរសជាតិផ្អែម ប្រៃ ហឹរ និងជូរ ដែលរួមបញ្ចូលគ្នាយ៉ាងចុះសម្រុង។ រសជាតិនេះបានមកពីគ្រឿងផ្សំដូចជា កាពិ ខ្ទឹមស ម្ទេស ស្ករស ទឹកត្រី និងក្រូចឆ្មារ។",
+    double ratingValue = 3.5,
+    bool isExpanded = false,
+    required DetailState controller,
+  }) {
     Widget titleSection() {
       Widget ratingSection() {
         return Row(
@@ -119,7 +125,7 @@ class _DetailScreenState extends State<DetailScreen> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           SizedBox(
-            width: MediaQuery.sizeOf(context).width / 2,
+            width: Get.width / 2,
             child: Text(
               title,
               style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
@@ -132,14 +138,53 @@ class _DetailScreenState extends State<DetailScreen> {
 
     Widget bodySection() {
       return Column(
+        spacing: 10,
         children: [
-          ReadMoreText(
-            description,
-            textAlign: TextAlign.justify,
-            trimCollapsedText: " មើលលម្អិត",
-            trimExpandedText: " see less",
-            trimLines: 5,
-            trimMode: TrimMode.Line,
+          PisaWidgets.readMoreText(
+              isExpanded: controller.isExpanded,
+              description: description,
+              endTextWidget: Bounceable(
+                  onTap: () => controller.toggleExpanded(),
+                  child: Text("See more"))),
+          Divider(),
+        ],
+      );
+    }
+
+    Widget lowerSection() {
+      return Column(
+        spacing: 30,
+        children: [
+          Column(
+            spacing: 4,
+            children: [
+              PisaWidgets.userComment(),
+              PisaWidgets.userComment(),
+              PisaWidgets.userComment(),
+              PisaWidgets.userComment(),
+              PisaWidgets.userComment(),
+            ],
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              SizedBox(
+                width: Get.width - 80,
+                height: 50,
+                child: Padding(
+                  padding: EdgeInsets.only(bottom: 0),
+                  child: TextField(
+                    decoration: InputDecoration(
+                      hintText: "Comment",
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              Icon(Icons.comment),
+            ],
           )
         ],
       );
@@ -149,10 +194,12 @@ class _DetailScreenState extends State<DetailScreen> {
       padding: EdgeInsets.symmetric(horizontal: 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
         spacing: 20,
         children: [
           titleSection(),
           bodySection(),
+          if (!isExpanded) lowerSection(),
         ],
       ),
     );
