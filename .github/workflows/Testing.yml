@@ -1,0 +1,40 @@
+# This is a basic workflow to help you get started with Actions
+
+name: PISA Flutter
+# Controls when the workflow will run
+on:
+  push:
+    branches: [ "build" ]
+  pull_request:
+    branches: [ "build" ]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Flutter CI
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.27.0'
+
+      - name: Install Flutter dependencies
+        run: |
+          cd Frontends/pisa/
+          flutter pub get
+
+      - name: Run Flutter tests
+        run: |
+          cd Frontends/pisa/
+          flutter test
+
+      - name: Build Flutter APK
+        run: |
+          cd Frontends/pisa/
+          flutter build apk --release
