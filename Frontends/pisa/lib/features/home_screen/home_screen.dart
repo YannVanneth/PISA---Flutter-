@@ -5,6 +5,8 @@ import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:pisa/core/constants/pisa_styles.dart';
 import 'package:pisa/data/category.dart';
+import 'package:get/get.dart';
+import 'package:pisa/features/home_screen/home_controller.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -16,6 +18,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int clickedIndex = -1;
   CarouselSliderController? carouselController = CarouselSliderController();
+  var controller = Get.put(HomeController());
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -101,10 +104,11 @@ class _HomeScreenState extends State<HomeScreen> {
                                 height:
                                     MediaQuery.sizeOf(context).height * 0.20,
                                 color: AppColor.textSecondaryColor,
-                                child: CachedNetworkImage(
-                                  imageUrl:
-                                      'https://walkaboutmonkey.com/wp-content/uploads/2019/02/Prahok-Ktiss2-optimized.jpg',
-                                  fit: BoxFit.cover,
+                                child: Obx(
+                                  () => CachedNetworkImage(
+                                    imageUrl: controller.imgurl.value,
+                                    fit: BoxFit.cover,
+                                  ),
                                 ),
                               ),
                               Positioned(
@@ -128,13 +132,15 @@ class _HomeScreenState extends State<HomeScreen> {
                                           width:
                                               MediaQuery.sizeOf(context).width *
                                                   0.3,
-                                          child: Text(
-                                            'ឆាម្រះព្រៅ',
-                                            overflow: TextOverflow.ellipsis,
-                                            maxLines: 1,
-                                            style: TextStyle(
-                                              color: AppColor.primaryColor,
-                                              fontSize: 24,
+                                          child: Obx(
+                                            () => Text(
+                                              controller.title.value,
+                                              overflow: TextOverflow.ellipsis,
+                                              maxLines: 1,
+                                              style: TextStyle(
+                                                color: AppColor.primaryColor,
+                                                fontSize: 24,
+                                              ),
                                             ),
                                           ),
                                         ),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pisa/features/details/detail_screen.dart';
-import 'package:pisa/features/screen/home_screen.dart';
+import 'package:pisa/features/home_screen/home_screen.dart';
 import 'package:pisa/translations/pisa_localizations.dart';
 
 void main() => runApp(GetMaterialApp(
