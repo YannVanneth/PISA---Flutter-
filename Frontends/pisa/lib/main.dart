@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:pisa/core/constants/pisa_styles.dart' as PisaStyles;
 import 'package:pisa/features/details/detail_screen.dart';
 import 'package:pisa/translations/pisa_localizations.dart';
 
@@ -20,6 +22,9 @@ class _PISAappState extends State<PISAapp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(
+        fontFamily: GoogleFonts.kantumruyPro().fontFamily,
+      ),
       home: Builder(
         builder: (context) {
           return Scaffold(
