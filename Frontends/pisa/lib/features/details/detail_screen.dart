@@ -1,14 +1,16 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_layout_grid/flutter_layout_grid.dart';
+import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:infinite_carousel/infinite_carousel.dart';
-import 'package:readmore/readmore.dart';
-
-List<Map<String, dynamic>> dataURL = [
-  {
-    "food-01":
-        "https://i.pinimg.com/736x/81/8f/13/818f139c8adae48b010d9e5202348289.jpg"
-  }
-];
+import 'package:pisa/core/constants/pisa_styles.dart' as pisa_styles;
+import 'package:pisa/core/widgets/pisa_widgets.dart';
+import 'package:pisa/features/details/state/detail_state.dart';
+import 'package:pisa/translations/pisa_localizations.dart';
+import 'package:rich_readmore/rich_readmore.dart';
+import 'package:timeline_list/timeline_list.dart';
 
 class DetailScreen extends StatefulWidget {
   const DetailScreen({super.key});
@@ -18,33 +20,58 @@ class DetailScreen extends StatefulWidget {
 }
 
 class _DetailScreenState extends State<DetailScreen> {
+  var isExpanded = false;
   var controller = InfiniteScrollController();
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text("detail_title".tr),
-        leading: GestureDetector(
-          onTap: () => Get.back(),
-          child: Icon(Icons.arrow_back),
-        ),
-      ),
-      body: SafeArea(
-        child: Column(
-          spacing: 20,
-          children: [
-            _buildCarousel(),
-            _detailContents(),
-          ],
-        ),
-      ),
+    return GetBuilder(
+      init: DetailState(),
+      builder: (controller) => Scaffold(
+          backgroundColor: Colors.white,
+          appBar: AppBar(
+            backgroundColor: Colors.white,
+            surfaceTintColor: Colors.white,
+            title: Text("detail_title".tr),
+            leading: GestureDetector(
+              onTap: () => Get.back(),
+              child: Icon(Icons.arrow_back),
+            ),
+          ),
+          body: SafeArea(
+            child: CustomScrollView(
+              slivers: [
+                SliverToBoxAdapter(
+                  child: _buildCarousel(),
+                ),
+                SliverToBoxAdapter(
+                  child: SizedBox(
+                    height: 20,
+                  ),
+                ),
+                SliverToBoxAdapter(
+                  child: _detailContents(
+                      isExpanded: controller.isExpanded,
+                      controller: controller),
+                )
+              ],
+              // child: Column(
+              //   spacing: 20,
+              //   children: [
+              //     _buildCarousel(),
+              //     _detailContents(
+              //         isExpanded: controller.isExpanded,
+              //         controller: controller),
+              //   ],
+              // ),
+            ),
+          )),
     );
   }
 
   Widget _buildCarousel() {
     return SizedBox(
-      height: 300,
+      height: Get.height * 0.30,
       child: InfiniteCarousel.builder(
         itemCount: 4,
         itemExtent: 400,
@@ -57,7 +84,7 @@ class _DetailScreenState extends State<DetailScreen> {
         loop: true,
         physics: AlwaysScrollableScrollPhysics(),
         itemBuilder: (context, itemIndex, realIndex) {
-          return _carouselCartItem(child: detailFigures());
+          return _carouselCartItem(child: _detailFigures());
         },
       ),
     );
@@ -78,18 +105,21 @@ class _DetailScreenState extends State<DetailScreen> {
     );
   }
 
-  Widget detailFigures() {
+  Widget _detailFigures() {
     return Container(
         decoration: BoxDecoration(
       borderRadius: BorderRadius.all(Radius.circular(8)),
     ));
   }
 
-  Widget _detailContents(
-      {String title = "បុកកាពិត្រីផ្លាធូ",
-      String description =
-          "ម្ហូបបុកកាពិត្រីផ្លាធូមានចំណុចពិសេសជាច្រើនដែលធ្វើឱ្យវាមានរសជាតិឆ្ងាញ់ និងទាក់ទាញ​​ មានរសជាតិផ្អែម ប្រៃ ហឹរ និងជូរ ដែលរួមបញ្ចូលគ្នាយ៉ាងចុះសម្រុង។ រសជាតិនេះបានមកពីគ្រឿងផ្សំដូចជា កាពិ ខ្ទឹមស ម្ទេស ស្ករស ទឹកត្រី និងក្រូចឆ្មារ។",
-      double ratingValue = 3.5}) {
+  Widget _detailContents({
+    String title = "បុកកាពិត្រីផ្លាធូ",
+    String description =
+        "ម្ហូបបុកកាពិត្រីផ្លាធូមានចំណុចពិសេសជាច្រើនដែលធ្វើឱ្យវាមានរសជាតិឆ្ងាញ់ និងទាក់ទាញ​​ មានរសជាតិផ្អែម ប្រៃ ហឹរ និងជូរ ដែលរួមបញ្ចូលគ្នាយ៉ាងចុះសម្រុង។ រសជាតិនេះបានមកពីគ្រឿងផ្សំដូចជា កាពិ ខ្ទឹមស ម្ទេស ស្ករស ទឹកត្រី និងក្រូចឆ្មារ។ ម្ហូបបុកកាពិត្រីផ្លាធូមានចំណុចពិសេសជាច្រើនដែលធ្វើឱ្យវាមានរសជាតិឆ្ងាញ់ និងទាក់ទាញ​​ មានរសជាតិផ្អែម ប្រៃ ហឹរ និងជូរ ដែលរួមបញ្ចូលគ្នាយ៉ាងចុះសម្រុង។ រសជាតិនេះបានមកពីគ្រឿងផ្សំដូចជា កាពិ ខ្ទឹមស ម្ទេស ស្ករស ទឹកត្រី និងក្រូចឆ្មារ។",
+    double ratingValue = 3.5,
+    bool isExpanded = false,
+    required DetailState controller,
+  }) {
     Widget titleSection() {
       Widget ratingSection() {
         return Row(
@@ -102,7 +132,7 @@ class _DetailScreenState extends State<DetailScreen> {
             Text(
               ratingValue.toString(),
               style: TextStyle(fontSize: 16),
-            )
+            ),
           ],
         );
       }
@@ -119,7 +149,7 @@ class _DetailScreenState extends State<DetailScreen> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           SizedBox(
-            width: MediaQuery.sizeOf(context).width / 2,
+            width: Get.width / 2,
             child: Text(
               title,
               style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
@@ -131,15 +161,282 @@ class _DetailScreenState extends State<DetailScreen> {
     }
 
     Widget bodySection() {
+      Widget contentSection() {
+        Widget descriptions() {
+          return RichReadMoreText(
+            TextSpan(text: description),
+            settings: LengthModeSettings(
+                trimExpandedText: "detail_seeless".tr,
+                trimCollapsedText: "detail_seemore".tr,
+                onPressReadLess: () => controller.toggleExpanded(),
+                onPressReadMore: () => controller.toggleExpanded(),
+                lessStyle: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                    color: pisa_styles.AppColor.secondaryColor),
+                moreStyle: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                    color: pisa_styles.AppColor.secondaryColor),
+                trimLength: Get.locale == Language.ENGLISH.lang ? 140 : 160),
+          );
+        }
+
+        Widget ingredientsItem({
+          String? imageURL,
+          required String name,
+          required String quantity,
+          required String unit,
+        }) {
+          return Row(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Container(
+                    padding: EdgeInsets.all(4),
+                    width: 80,
+                    height: 50,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.rectangle,
+                      borderRadius: BorderRadius.circular(8),
+                      color: Colors.blueGrey[50],
+                    ),
+                    child: CachedNetworkImage(
+                      imageUrl: imageURL ??
+                          "https://lh3.googleusercontent.com/u/0/d/1um9bhVi20LVOS_czaVeMtW1BeGOmYurk=w1180-h951-iv1",
+                    ),
+                  ),
+                  Positioned(
+                    bottom: -10,
+                    left: 20,
+                    child: Container(
+                      padding: EdgeInsets.symmetric(horizontal: 3, vertical: 1),
+                      child: Text(
+                        name,
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: pisa_styles.AppColor.secondaryColor,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(width: 10),
+              Text("$quantity $unit"),
+            ],
+          );
+        }
+
+        Widget instructions() {
+          return Column(
+            spacing: 28,
+            children: [
+              Row(
+                spacing: 10,
+                children: [
+                  SvgPicture.asset(
+                    "assets/icons/icon-cooking.svg",
+                    width: 32,
+                    height: 32,
+                  ),
+                  Text(
+                    "detail_cooking_instructions".tr,
+                    style: TextStyle(fontSize: 22),
+                  ),
+                ],
+              ),
+              Column(
+                spacing: 30,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Timeline.builder(
+                    physics: ScrollPhysics(parent: ScrollPhysics()),
+                    context: context,
+                    markerCount: 10,
+                    properties: TimelineProperties(
+                      markerGap: 30,
+                      iconGap: 10,
+                      iconAlignment: MarkerIconAlignment.top,
+                      iconSize: 24,
+                      timelinePosition: TimelinePosition.start,
+                    ),
+                    markerBuilder: (context, index) => Marker(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text("Step ${index + 1}"),
+                            SizedBox(
+                              width: Get.width * 0.7,
+                              child: Text(
+                                  "ត្រីផ្លាធូ យកចេញក្បាល និងពោះ រួចលាងទឹកឱ្យស្អាត។ អាចចំហុយ ឬអាំងត្រីឱ្យឆ្អិន។ ខ្ទឹមស និងម្ទេសចិញ្ច្រាំឱ្យម៉ត់។​ យកកាពិទៅអាំង ឬដុតឱ្យមានក្លិនឈ្ងុយ។ ក្នុងចានធំមួយ ដាក់កាពិ ខ្ទឹមស ម្ទេស ស្ករស ទឹកត្រី និងទឹកក្រូចឆ្មារ រួចកូរឱ្យសព្វចូលគ្នា។ ភ្លក្សរសជាតិ និងកែសម្រួលតាមចំណូលចិត្ត។ ដាក់ត្រីផ្លាធូដែលបានចំហុយ ឬអាំងរួចចូលក្នុងចានទឹកជ្រលក់ រួចលាយថ្នមៗដើម្បីកុំឱ្យត្រីបែក។ "),
+                            )
+                          ],
+                        ),
+                      ),
+                      icon: Container(
+                        height: 42,
+                        width: 42,
+                        decoration: BoxDecoration(
+                            color: Colors.green,
+                            borderRadius: BorderRadius.circular(3)),
+                        child: Icon(
+                          Icons.person,
+                          size: 20,
+                          color: Colors.white,
+                        ),
+                      ),
+                      position: MarkerPosition.left,
+                    ),
+                  ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 10,
+                    children: [
+                      Text(
+                        "Rating",
+                        style: TextStyle(fontSize: 22),
+                      ),
+                      RatingBar.builder(
+                        initialRating: 3,
+                        itemCount: 5,
+                        itemBuilder: (context, index) {
+                          switch (index) {
+                            case 0:
+                              return Icon(
+                                Icons.sentiment_very_dissatisfied,
+                                color: Colors.red,
+                              );
+                            case 1:
+                              return Icon(
+                                Icons.sentiment_dissatisfied,
+                                color: Colors.redAccent,
+                              );
+                            case 2:
+                              return Icon(
+                                Icons.sentiment_neutral,
+                                color: Colors.amber,
+                              );
+                            case 3:
+                              return Icon(
+                                Icons.sentiment_satisfied,
+                                color: Colors.lightGreen,
+                              );
+                            case 4:
+                              return Icon(
+                                Icons.sentiment_very_satisfied,
+                                color: Colors.green,
+                              );
+                          }
+
+                          return Icon(Icons.sentiment_neutral);
+                        },
+                        onRatingUpdate: (rating) {
+                          print(rating);
+                        },
+                      )
+                    ],
+                  )
+                ],
+              )
+            ],
+          );
+        }
+
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.start,
+          spacing: 20,
+          children: [
+            descriptions(),
+            if (isExpanded)
+              Row(
+                children: [
+                  SvgPicture.asset(
+                    "assets/icons/Ingredient.svg",
+                    width: 32,
+                    height: 32,
+                  ),
+                  SizedBox(width: 10),
+                  Text(
+                    "detail_ingredient".tr,
+                    style: TextStyle(fontSize: 22),
+                  ),
+                ],
+              ),
+            if (isExpanded)
+              LayoutGrid(
+                columnSizes: [1.fr, 1.fr],
+                rowSizes: [
+                  for (int i = 0; i < (ingredientsData.length / 2); i++) auto
+                ],
+                rowGap: 30,
+                gridFit: GridFit.expand,
+                children: [
+                  ...ingredientsData.map(
+                    (data) => ingredientsItem(
+                      imageURL: data['ImageURL'],
+                      name: data['name'],
+                      quantity: data['quantity'],
+                      unit: data['unit'],
+                    ),
+                  )
+                ],
+              ),
+            if (isExpanded) SizedBox(height: 5),
+            if (isExpanded) instructions(),
+          ],
+        );
+      }
+
+      return contentSection();
+    }
+
+    Widget lowerSection() {
       return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 25,
         children: [
-          ReadMoreText(
-            description,
-            textAlign: TextAlign.justify,
-            trimCollapsedText: " មើលលម្អិត",
-            trimExpandedText: " see less",
-            trimLines: 5,
-            trimMode: TrimMode.Line,
+          Text(
+            "detail_comment".tr,
+            style: TextStyle(fontSize: 18),
+          ),
+          SizedBox(
+            height: Get.height * 0.22,
+            child: ListView.separated(
+              itemBuilder: (context, index) => PisaWidgets.userComment(),
+              itemCount: 100,
+              separatorBuilder: (context, index) => SizedBox(
+                height: 15,
+              ),
+            ),
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              SizedBox(
+                width: Get.width - 80,
+                height: 50,
+                child: Padding(
+                  padding: EdgeInsets.only(bottom: 0),
+                  child: TextField(
+                    decoration: InputDecoration(
+                      hintText: "detail_comment".tr,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              Icon(Icons.comment),
+            ],
           )
         ],
       );
@@ -149,12 +446,54 @@ class _DetailScreenState extends State<DetailScreen> {
       padding: EdgeInsets.symmetric(horizontal: 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 20,
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        spacing: 25,
         children: [
           titleSection(),
           bodySection(),
+          Divider(),
+          lowerSection(),
         ],
       ),
     );
   }
 }
+
+List<Map<String, dynamic>> dataURL = [
+  {
+    "food-01":
+        "https://i.pinimg.com/736x/81/8f/13/818f139c8adae48b010d9e5202348289.jpg"
+  }
+];
+
+List<Map<String, dynamic>> ingredientsData = [
+  {
+    "ImageURL":
+        "https://lh3.googleusercontent.com/fife/ALs6j_GM9OT9Mq6IW_ea-ZMBD2aaR9rGYh4WZXsrb4e8xPOMWqyIU4EaiAI6xsPO8N3KWm6TEg_Dverza49aT6o82TWp8aur9BwoxqPLp6_qFtUXMC_V_SAnK9j2HO2Ezvya-HK-0yrG-x_DSCwTN9aWVLUpWoAdorqsGJjE4tnM6ZhyVw5KWalSQcKczT41-FlfuRFMLfG08TxMRyJ19EcFbkevoT3w1iCMXpoMQXysdQZsp2YzUgYl5OkTyWLSIgCNLH7X2csSCAmNodMeyVIkAVkk4kettE0lBgNqaWogUR-Wk-S-Ohx7kO8jYLAZsqjtsMSVDyuG2-fXL4UGMDo_OARFlWZ_vP3TB0zzVLFxqAqKFjaxBcK3ZJMWfHGSbZRczkxFqhdi9lpBJWApYjv9D-1yQqJlgfbIuiz4Fwhs_YoEjvhXa83n4Hrl0fuTXLwLqVYlseGstEXtYhfYsNEGYW7p7omOONGjgz2pMsf0U0BMmsI6uxMreR8-SfAXUjAfIx9LF9QI8gXetJ7QfZXzsrUDcupfaRfrOJ83Y1WwKa7b3fJ6LuLpN-WJvdNC6HloIqy5w3AxvwO5hrwkUvnu9nW3yCV1vs7dUY7hP6uzL-X3BwrvVDKOZDk4AcDs-N5Xy0PPsJs7B8H02EhjYvyXAnMqTHdU9LByRNrxMo3EC37Fqzru_fcUb0a3LgiY0JUC_ZzKhfPFI4h0rX2grh2xIGfVgXYMnJo8JVAc3TYRQslyFJHWf12UW8J3YaKprr8TeTK63smpDZRk9I-wmxsbKwV5W3uUOJcEsPk3M3DsroopeCKNFA-nrF-XShSeP8hBOy-McgoNoAj8tsozmJRwRpiWIYIf3Cl8GFeBNpyR6HeQkHcEp-vOV97_iUnw1WiVj8avk2W6ORnpVjJQbWmq91E9FA1AxzJ6Vzj-RNYXcB-gGDJwtYzS2LbV5PXdGcbTnn6tsls2g7JI-IyjwSsxVYWJXkns3RWV5zOtHzmvez7BH5DsGEak0gUJfUEwCe0oCWnLPzpjmfRDDOpP3JWv0zg0LwBDCghe6QRGPsf9lSsf01JFA3NyMbe-NUGJb69OPUIr2zDjDwZ5V9gk0LHaQx7nTG0Qaz50VJk8kSJH40U47GcpKt_-sJbW4M1ayhlHb5JxJWfvR0bGzlFM_yQO2VADYVi5C54m9CFbeQTf5pVgQ_A4JjX0TVvnmCOPLowqZ9HMZ7SF0lVAH7dqTd0pavrDm8Q33eqLUKjoMMP1GhHuSgTvN4RNQvN2NfHBnLWoORAaAdttzpRU_EX-v3-ZAuop2WA9q9Ib24DtaXmqO66v5pMPn6iIUW6vgiF7nl2puDMdhL80R4MAkQM1PmpNHHPUetsNBcBabWYDPW8DEXAdwUyTIs3FTrpDyT7ek4ryr2kuIZPXTl28GBMFkLGujPcCbcG6Si5ZKDDV4w5fLp4p6UUBfPqDo2qPjCta0CiovSQfftL5F8t0aoEsyRFLu_jhfZCztyvm4jJT8gWJnj9bxiR9myL-fmtXGxv2hsOHdT0PFYT69FDxSbRdU60TS9LfDBwm8h0v4xjb410t5V5P9mSnlFp2q20Bg4CtG9IoNQZV-U14aLPMpd_yarPi8wCQzIz77ZbBiTgkKuZeOlGH9mqmTXJgVmUhYaycUsC_X71kztJz_LS_UrhhyHmQxXs-Aw=w1920-h991",
+    "name": "ត្រីផ្លាធូ",
+    "quantity": "៣-៤",
+    "unit": "ក្បាល",
+  },
+  {
+    "ImageURL":
+        "https://lh3.googleusercontent.com/fife/ALs6j_GM9OT9Mq6IW_ea-ZMBD2aaR9rGYh4WZXsrb4e8xPOMWqyIU4EaiAI6xsPO8N3KWm6TEg_Dverza49aT6o82TWp8aur9BwoxqPLp6_qFtUXMC_V_SAnK9j2HO2Ezvya-HK-0yrG-x_DSCwTN9aWVLUpWoAdorqsGJjE4tnM6ZhyVw5KWalSQcKczT41-FlfuRFMLfG08TxMRyJ19EcFbkevoT3w1iCMXpoMQXysdQZsp2YzUgYl5OkTyWLSIgCNLH7X2csSCAmNodMeyVIkAVkk4kettE0lBgNqaWogUR-Wk-S-Ohx7kO8jYLAZsqjtsMSVDyuG2-fXL4UGMDo_OARFlWZ_vP3TB0zzVLFxqAqKFjaxBcK3ZJMWfHGSbZRczkxFqhdi9lpBJWApYjv9D-1yQqJlgfbIuiz4Fwhs_YoEjvhXa83n4Hrl0fuTXLwLqVYlseGstEXtYhfYsNEGYW7p7omOONGjgz2pMsf0U0BMmsI6uxMreR8-SfAXUjAfIx9LF9QI8gXetJ7QfZXzsrUDcupfaRfrOJ83Y1WwKa7b3fJ6LuLpN-WJvdNC6HloIqy5w3AxvwO5hrwkUvnu9nW3yCV1vs7dUY7hP6uzL-X3BwrvVDKOZDk4AcDs-N5Xy0PPsJs7B8H02EhjYvyXAnMqTHdU9LByRNrxMo3EC37Fqzru_fcUb0a3LgiY0JUC_ZzKhfPFI4h0rX2grh2xIGfVgXYMnJo8JVAc3TYRQslyFJHWf12UW8J3YaKprr8TeTK63smpDZRk9I-wmxsbKwV5W3uUOJcEsPk3M3DsroopeCKNFA-nrF-XShSeP8hBOy-McgoNoAj8tsozmJRwRpiWIYIf3Cl8GFeBNpyR6HeQkHcEp-vOV97_iUnw1WiVj8avk2W6ORnpVjJQbWmq91E9FA1AxzJ6Vzj-RNYXcB-gGDJwtYzS2LbV5PXdGcbTnn6tsls2g7JI-IyjwSsxVYWJXkns3RWV5zOtHzmvez7BH5DsGEak0gUJfUEwCe0oCWnLPzpjmfRDDOpP3JWv0zg0LwBDCghe6QRGPsf9lSsf01JFA3NyMbe-NUGJb69OPUIr2zDjDwZ5V9gk0LHaQx7nTG0Qaz50VJk8kSJH40U47GcpKt_-sJbW4M1ayhlHb5JxJWfvR0bGzlFM_yQO2VADYVi5C54m9CFbeQTf5pVgQ_A4JjX0TVvnmCOPLowqZ9HMZ7SF0lVAH7dqTd0pavrDm8Q33eqLUKjoMMP1GhHuSgTvN4RNQvN2NfHBnLWoORAaAdttzpRU_EX-v3-ZAuop2WA9q9Ib24DtaXmqO66v5pMPn6iIUW6vgiF7nl2puDMdhL80R4MAkQM1PmpNHHPUetsNBcBabWYDPW8DEXAdwUyTIs3FTrpDyT7ek4ryr2kuIZPXTl28GBMFkLGujPcCbcG6Si5ZKDDV4w5fLp4p6UUBfPqDo2qPjCta0CiovSQfftL5F8t0aoEsyRFLu_jhfZCztyvm4jJT8gWJnj9bxiR9myL-fmtXGxv2hsOHdT0PFYT69FDxSbRdU60TS9LfDBwm8h0v4xjb410t5V5P9mSnlFp2q20Bg4CtG9IoNQZV-U14aLPMpd_yarPi8wCQzIz77ZbBiTgkKuZeOlGH9mqmTXJgVmUhYaycUsC_X71kztJz_LS_UrhhyHmQxXs-Aw=w1920-h991",
+    "name": "ត្រីផ្លាធូ",
+    "quantity": "៣-៤",
+    "unit": "ក្បាល",
+  },
+  {
+    "ImageURL":
+        "https://lh3.googleusercontent.com/fife/ALs6j_GM9OT9Mq6IW_ea-ZMBD2aaR9rGYh4WZXsrb4e8xPOMWqyIU4EaiAI6xsPO8N3KWm6TEg_Dverza49aT6o82TWp8aur9BwoxqPLp6_qFtUXMC_V_SAnK9j2HO2Ezvya-HK-0yrG-x_DSCwTN9aWVLUpWoAdorqsGJjE4tnM6ZhyVw5KWalSQcKczT41-FlfuRFMLfG08TxMRyJ19EcFbkevoT3w1iCMXpoMQXysdQZsp2YzUgYl5OkTyWLSIgCNLH7X2csSCAmNodMeyVIkAVkk4kettE0lBgNqaWogUR-Wk-S-Ohx7kO8jYLAZsqjtsMSVDyuG2-fXL4UGMDo_OARFlWZ_vP3TB0zzVLFxqAqKFjaxBcK3ZJMWfHGSbZRczkxFqhdi9lpBJWApYjv9D-1yQqJlgfbIuiz4Fwhs_YoEjvhXa83n4Hrl0fuTXLwLqVYlseGstEXtYhfYsNEGYW7p7omOONGjgz2pMsf0U0BMmsI6uxMreR8-SfAXUjAfIx9LF9QI8gXetJ7QfZXzsrUDcupfaRfrOJ83Y1WwKa7b3fJ6LuLpN-WJvdNC6HloIqy5w3AxvwO5hrwkUvnu9nW3yCV1vs7dUY7hP6uzL-X3BwrvVDKOZDk4AcDs-N5Xy0PPsJs7B8H02EhjYvyXAnMqTHdU9LByRNrxMo3EC37Fqzru_fcUb0a3LgiY0JUC_ZzKhfPFI4h0rX2grh2xIGfVgXYMnJo8JVAc3TYRQslyFJHWf12UW8J3YaKprr8TeTK63smpDZRk9I-wmxsbKwV5W3uUOJcEsPk3M3DsroopeCKNFA-nrF-XShSeP8hBOy-McgoNoAj8tsozmJRwRpiWIYIf3Cl8GFeBNpyR6HeQkHcEp-vOV97_iUnw1WiVj8avk2W6ORnpVjJQbWmq91E9FA1AxzJ6Vzj-RNYXcB-gGDJwtYzS2LbV5PXdGcbTnn6tsls2g7JI-IyjwSsxVYWJXkns3RWV5zOtHzmvez7BH5DsGEak0gUJfUEwCe0oCWnLPzpjmfRDDOpP3JWv0zg0LwBDCghe6QRGPsf9lSsf01JFA3NyMbe-NUGJb69OPUIr2zDjDwZ5V9gk0LHaQx7nTG0Qaz50VJk8kSJH40U47GcpKt_-sJbW4M1ayhlHb5JxJWfvR0bGzlFM_yQO2VADYVi5C54m9CFbeQTf5pVgQ_A4JjX0TVvnmCOPLowqZ9HMZ7SF0lVAH7dqTd0pavrDm8Q33eqLUKjoMMP1GhHuSgTvN4RNQvN2NfHBnLWoORAaAdttzpRU_EX-v3-ZAuop2WA9q9Ib24DtaXmqO66v5pMPn6iIUW6vgiF7nl2puDMdhL80R4MAkQM1PmpNHHPUetsNBcBabWYDPW8DEXAdwUyTIs3FTrpDyT7ek4ryr2kuIZPXTl28GBMFkLGujPcCbcG6Si5ZKDDV4w5fLp4p6UUBfPqDo2qPjCta0CiovSQfftL5F8t0aoEsyRFLu_jhfZCztyvm4jJT8gWJnj9bxiR9myL-fmtXGxv2hsOHdT0PFYT69FDxSbRdU60TS9LfDBwm8h0v4xjb410t5V5P9mSnlFp2q20Bg4CtG9IoNQZV-U14aLPMpd_yarPi8wCQzIz77ZbBiTgkKuZeOlGH9mqmTXJgVmUhYaycUsC_X71kztJz_LS_UrhhyHmQxXs-Aw=w1920-h991",
+    "name": "ត្រីផ្លាធូ",
+    "quantity": "៣-៤",
+    "unit": "ក្បាល",
+  },
+  {
+    "ImageURL":
+        "https://lh3.googleusercontent.com/fife/ALs6j_GM9OT9Mq6IW_ea-ZMBD2aaR9rGYh4WZXsrb4e8xPOMWqyIU4EaiAI6xsPO8N3KWm6TEg_Dverza49aT6o82TWp8aur9BwoxqPLp6_qFtUXMC_V_SAnK9j2HO2Ezvya-HK-0yrG-x_DSCwTN9aWVLUpWoAdorqsGJjE4tnM6ZhyVw5KWalSQcKczT41-FlfuRFMLfG08TxMRyJ19EcFbkevoT3w1iCMXpoMQXysdQZsp2YzUgYl5OkTyWLSIgCNLH7X2csSCAmNodMeyVIkAVkk4kettE0lBgNqaWogUR-Wk-S-Ohx7kO8jYLAZsqjtsMSVDyuG2-fXL4UGMDo_OARFlWZ_vP3TB0zzVLFxqAqKFjaxBcK3ZJMWfHGSbZRczkxFqhdi9lpBJWApYjv9D-1yQqJlgfbIuiz4Fwhs_YoEjvhXa83n4Hrl0fuTXLwLqVYlseGstEXtYhfYsNEGYW7p7omOONGjgz2pMsf0U0BMmsI6uxMreR8-SfAXUjAfIx9LF9QI8gXetJ7QfZXzsrUDcupfaRfrOJ83Y1WwKa7b3fJ6LuLpN-WJvdNC6HloIqy5w3AxvwO5hrwkUvnu9nW3yCV1vs7dUY7hP6uzL-X3BwrvVDKOZDk4AcDs-N5Xy0PPsJs7B8H02EhjYvyXAnMqTHdU9LByRNrxMo3EC37Fqzru_fcUb0a3LgiY0JUC_ZzKhfPFI4h0rX2grh2xIGfVgXYMnJo8JVAc3TYRQslyFJHWf12UW8J3YaKprr8TeTK63smpDZRk9I-wmxsbKwV5W3uUOJcEsPk3M3DsroopeCKNFA-nrF-XShSeP8hBOy-McgoNoAj8tsozmJRwRpiWIYIf3Cl8GFeBNpyR6HeQkHcEp-vOV97_iUnw1WiVj8avk2W6ORnpVjJQbWmq91E9FA1AxzJ6Vzj-RNYXcB-gGDJwtYzS2LbV5PXdGcbTnn6tsls2g7JI-IyjwSsxVYWJXkns3RWV5zOtHzmvez7BH5DsGEak0gUJfUEwCe0oCWnLPzpjmfRDDOpP3JWv0zg0LwBDCghe6QRGPsf9lSsf01JFA3NyMbe-NUGJb69OPUIr2zDjDwZ5V9gk0LHaQx7nTG0Qaz50VJk8kSJH40U47GcpKt_-sJbW4M1ayhlHb5JxJWfvR0bGzlFM_yQO2VADYVi5C54m9CFbeQTf5pVgQ_A4JjX0TVvnmCOPLowqZ9HMZ7SF0lVAH7dqTd0pavrDm8Q33eqLUKjoMMP1GhHuSgTvN4RNQvN2NfHBnLWoORAaAdttzpRU_EX-v3-ZAuop2WA9q9Ib24DtaXmqO66v5pMPn6iIUW6vgiF7nl2puDMdhL80R4MAkQM1PmpNHHPUetsNBcBabWYDPW8DEXAdwUyTIs3FTrpDyT7ek4ryr2kuIZPXTl28GBMFkLGujPcCbcG6Si5ZKDDV4w5fLp4p6UUBfPqDo2qPjCta0CiovSQfftL5F8t0aoEsyRFLu_jhfZCztyvm4jJT8gWJnj9bxiR9myL-fmtXGxv2hsOHdT0PFYT69FDxSbRdU60TS9LfDBwm8h0v4xjb410t5V5P9mSnlFp2q20Bg4CtG9IoNQZV-U14aLPMpd_yarPi8wCQzIz77ZbBiTgkKuZeOlGH9mqmTXJgVmUhYaycUsC_X71kztJz_LS_UrhhyHmQxXs-Aw=w1920-h991",
+    "name": "ត្រីផ្លាធូ",
+    "quantity": "៣-៤",
+    "unit": "ក្បាល",
+  }
+];
