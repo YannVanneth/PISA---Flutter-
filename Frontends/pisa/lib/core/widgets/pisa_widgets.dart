@@ -1,51 +1,8 @@
 import 'package:avatar_stack/animated_avatar_stack.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bounceable/flutter_bounceable.dart';
-import 'package:get/get.dart';
 
 class PisaWidgets {
   PisaWidgets._();
-
-  static Widget readMoreText({
-    String description = "",
-    bool isExpanded = false,
-    TextStyle? TextSpanStyle,
-    GestureRecognizer? recognizer,
-    Locale? locale,
-    int? maxLines,
-    TextOverflow? textOverflow,
-    required void Function() onTap,
-  }) {
-    return Text.rich(
-      textAlign: TextAlign.start,
-      overflow: textOverflow,
-      maxLines: null,
-      softWrap: true,
-      TextSpan(
-        locale: locale,
-        recognizer: recognizer,
-        style: TextSpanStyle,
-        spellOut: true,
-        text: description,
-        children: [
-          WidgetSpan(
-              child: SizedBox(
-            width: 5,
-          )),
-          WidgetSpan(
-              alignment: PlaceholderAlignment.middle,
-              child: description.length > 40
-                  ? Bounceable(
-                      onTap: onTap,
-                      child: Text(
-                        isExpanded ? "detail_seeless".tr : "detail_seemore".tr,
-                      ))
-                  : Text(""))
-        ],
-      ),
-    );
-  }
 
   static Widget userComment({
     String imagesURL =
