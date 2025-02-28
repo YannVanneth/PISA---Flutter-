@@ -178,7 +178,7 @@ class _DetailScreenState extends State<DetailScreen> {
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
                     color: pisa_styles.AppColor.secondaryColor),
-                trimLength: Get.locale == Language.ENGLISH.lang ? 140 : 160),
+                trimLength: Get.locale == Language.english.lang ? 140 : 160),
           );
         }
 
@@ -337,7 +337,7 @@ class _DetailScreenState extends State<DetailScreen> {
                           return Icon(Icons.sentiment_neutral);
                         },
                         onRatingUpdate: (rating) {
-                          print(rating);
+                          throw (rating);
                         },
                       )
                     ],
