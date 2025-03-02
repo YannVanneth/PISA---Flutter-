@@ -1,7 +1,8 @@
 import 'package:bouncing_widget/bouncing_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:pisa/components/button.dart';
-import 'package:pisa/components/text_field.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:pisa/widgets/button.dart';
+import 'package:pisa/widgets/text_field.dart';
 import 'package:pisa/screens/verify_screen.dart';
 
 class RegisterScreen extends StatelessWidget {
@@ -14,13 +15,24 @@ class RegisterScreen extends StatelessWidget {
         title: Text('Register'),
       ),
       body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+        padding: const EdgeInsets.symmetric(horizontal: 20.0),
         child: SingleChildScrollView(
           child: Column(
             spacing: 20,
             children: [
-              CircleAvatar(
-                maxRadius: 60,
+              GestureDetector(
+                onTap: () async {
+                  final ImagePicker picker = ImagePicker();
+                  final XFile? image =
+                      await picker.pickImage(source: ImageSource.gallery);
+                  if (image != null) {
+                    // Handle the selected image
+                  }
+                },
+                child: CircleAvatar(
+                  maxRadius: 60,
+                  child: Icon(Icons.camera_alt, size: 40),
+                ),
               ),
               TextFieldWidget(
                 icon: Icons.person,
