@@ -3,6 +3,8 @@ import 'package:get/get.dart';
 import 'package:pisa/features/home_screen/home_screen.dart';
 import 'package:pisa/translations/pisa_localizations.dart';
 
+var item;
+
 void main() => runApp(GetMaterialApp(
       home: const PISAapp(),
       translations: PISATranslations(),
@@ -11,7 +13,6 @@ void main() => runApp(GetMaterialApp(
 
 class PISAapp extends StatefulWidget {
   const PISAapp({super.key});
-
   @override
   State<PISAapp> createState() => _PISAappState();
 }
