@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:pisa/features/home_screen/home_screen.dart';
 import 'package:pisa/translations/pisa_localizations.dart';
 
-var item;
+// var item;
 
 void main() => runApp(GetMaterialApp(
       home: const PISAapp(),
