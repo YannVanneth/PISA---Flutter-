@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:pisa/translations/pisa_localization.dart';
 
 import '../features/details/localization/detail_localization.dart';
-import '../features/home/localization/home_localization.dart';
+import '../features/home_screen/home/localization/home_localization.dart';
 
 class PISATranslations extends Translations {
   static Locale locale = Language.english.lang;
