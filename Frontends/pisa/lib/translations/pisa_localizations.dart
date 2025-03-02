@@ -3,13 +3,15 @@ import 'dart:ui';
 import 'package:get/get.dart';
 import 'package:pisa/translations/pisa_localization.dart';
 
-import '../features/home/localization/home_localization.dart';
+import '../features/details/localization/detail_localization.dart';
+import '../features/home_screen/home/localization/home_localization.dart';
 
 class PISATranslations extends Translations {
-  static Locale locale = Language.ENGLISH.lang;
+  static Locale locale = Language.english.lang;
 
   final List<PISALocalizations> localizations = [
     HomeLocalization(),
+    DetailLocalization(),
   ];
 
   @override
@@ -45,12 +47,11 @@ class PISATranslations extends Translations {
         'km': khmer,
       };
     } catch (e) {
-      print(e);
       return {};
     }
   }
 
-  PISATranslations() {}
+  PISATranslations();
   PISATranslations.changeLocale(Language language) {
     locale = language.lang;
     Get.updateLocale(locale);
@@ -58,10 +59,10 @@ class PISATranslations extends Translations {
 }
 
 enum Language {
-  ENGLISH(
+  english(
     Locale('en', 'English'),
   ),
-  KHMER(
+  khmer(
     Locale('km', 'Khmer'),
   );
 

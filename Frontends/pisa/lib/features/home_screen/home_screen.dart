@@ -3,10 +3,11 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
 import 'package:pisa/core/constants/pisa_styles.dart';
 import 'package:pisa/data/category.dart';
-import 'package:get/get.dart';
-import 'package:pisa/features/home_screen/home_controller.dart';
+import 'package:pisa/features/details/detail_screen.dart';
+import 'package:pisa/features/home_screen/controller/home_controller.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -23,6 +24,11 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        centerTitle: true,
+        title: SvgPicture.asset(
+          'assets/images/svg/PISA_logo.svg',
+          colorFilter: ColorFilter.mode(Colors.white, BlendMode.srcIn),
+        ),
         backgroundColor: AppColor.secondaryColor,
       ),
       bottomNavigationBar: BottomNavigationBar(
@@ -250,168 +256,172 @@ class _HomeScreenState extends State<HomeScreen> {
                   scrollDirection: Axis.horizontal,
                   itemCount: 10,
                   itemBuilder: (context, index) {
-                    return Padding(
-                      padding: EdgeInsets.only(
-                        left: 16,
-                        right: index == 9 ? 16 : 0,
-                      ),
-                      child: Stack(
-                        children: [
-                          Container(
-                            height: MediaQuery.sizeOf(context).height * 0.20,
-                            width: MediaQuery.sizeOf(context).width * 0.35,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(12),
-                              image: DecorationImage(
-                                image: CachedNetworkImageProvider(
-                                  'https://cafeindochinerestaurant.com/wp-content/uploads/2023/07/33-1.webp',
+                    return Bounceable(
+                      onTap: () => Get.to(DetailScreen()),
+                      child: Padding(
+                        padding: EdgeInsets.only(
+                          left: 16,
+                          right: index == 9 ? 16 : 0,
+                        ),
+                        child: Stack(
+                          children: [
+                            Container(
+                              height: MediaQuery.sizeOf(context).height * 0.20,
+                              width: MediaQuery.sizeOf(context).width * 0.35,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(12),
+                                image: DecorationImage(
+                                  image: CachedNetworkImageProvider(
+                                    'https://cafeindochinerestaurant.com/wp-content/uploads/2023/07/33-1.webp',
+                                  ),
+                                  fit: BoxFit.cover,
                                 ),
-                                fit: BoxFit.cover,
                               ),
                             ),
-                          ),
-                          Container(
-                            height: MediaQuery.sizeOf(context).height * 0.25,
-                            width: MediaQuery.sizeOf(context).width * 0.35,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(12),
-                              color:
-                                  AppColor.textSecondaryColor.withOpacity(0.25),
-                            ),
-                          ),
-                          Positioned(
-                            top: 0,
-                            left: 0,
-                            right: 0,
-                            child: Container(
-                              height: 36,
+                            Container(
+                              height: MediaQuery.sizeOf(context).height * 0.25,
+                              width: MediaQuery.sizeOf(context).width * 0.35,
                               decoration: BoxDecoration(
-                                borderRadius: BorderRadius.only(
-                                  topLeft: Radius.circular(12),
-                                  topRight: Radius.circular(12),
-                                ),
+                                borderRadius: BorderRadius.circular(12),
                                 color: AppColor.textSecondaryColor
-                                    .withOpacity(0.3),
+                                    .withOpacity(0.25),
                               ),
-                              child: Center(
-                                child: Text(
-                                  'ឆាម្រះព្រៅ',
-                                  style: TextStyle(
-                                    color: AppColor.primaryColor,
-                                    fontSize: 24,
+                            ),
+                            Positioned(
+                              top: 0,
+                              left: 0,
+                              right: 0,
+                              child: Container(
+                                height: 36,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.only(
+                                    topLeft: Radius.circular(12),
+                                    topRight: Radius.circular(12),
+                                  ),
+                                  color: AppColor.textSecondaryColor
+                                      .withOpacity(0.3),
+                                ),
+                                child: Center(
+                                  child: Text(
+                                    'ឆាម្រះព្រៅ',
+                                    style: TextStyle(
+                                      color: AppColor.primaryColor,
+                                      fontSize: 24,
+                                    ),
                                   ),
                                 ),
                               ),
                             ),
-                          ),
-                          Positioned(
-                            bottom: 52,
-                            left: 7,
-                            right: 7,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Container(
-                                  height: 20,
-                                  width: 50,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(2),
-                                    gradient: LinearGradient(
-                                      colors: [
-                                        Color(0xFF00BF8F),
-                                        Color(0xFF3498DB),
-                                      ], // Hex colors
-                                      begin: Alignment.topLeft,
-                                      end: Alignment.bottomRight,
+                            Positioned(
+                              bottom: 52,
+                              left: 7,
+                              right: 7,
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Container(
+                                    height: 20,
+                                    width: 50,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(2),
+                                      gradient: LinearGradient(
+                                        colors: [
+                                          Color(0xFF00BF8F),
+                                          Color(0xFF3498DB),
+                                        ], // Hex colors
+                                        begin: Alignment.topLeft,
+                                        end: Alignment.bottomRight,
+                                      ),
                                     ),
-                                  ),
-                                  child: Center(
-                                    child: Text(
-                                      '10 min',
-                                      style: TextStyle(
-                                        color: AppColor.primaryColor,
-                                        fontSize: 10,
+                                    child: Center(
+                                      child: Text(
+                                        '10 min',
+                                        style: TextStyle(
+                                          color: AppColor.primaryColor,
+                                          fontSize: 10,
+                                        ),
                                       ),
                                     ),
                                   ),
-                                ),
-                                Container(
-                                  height: 20,
-                                  width: 60,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(2),
-                                    gradient: LinearGradient(
-                                      colors: [
-                                        Color(0xFF00BF8F),
-                                        Color(0xFF3498DB),
-                                      ], // Hex colors
-                                      begin: Alignment.topLeft,
-                                      end: Alignment.bottomRight,
-                                    ),
-                                  ),
-                                  child: Center(
-                                    child: Text(
-                                      overflow: TextOverflow.ellipsis,
-                                      maxLines: 1,
-                                      '100 views',
-                                      style: TextStyle(
-                                        color: AppColor.primaryColor,
-                                        fontSize: 10,
+                                  Container(
+                                    height: 20,
+                                    width: 60,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(2),
+                                      gradient: LinearGradient(
+                                        colors: [
+                                          Color(0xFF00BF8F),
+                                          Color(0xFF3498DB),
+                                        ], // Hex colors
+                                        begin: Alignment.topLeft,
+                                        end: Alignment.bottomRight,
                                       ),
                                     ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          Positioned(
-                            bottom: 16,
-                            left: 7,
-                            right: 0,
-                            child: Container(
-                              height: 25,
-                              decoration: BoxDecoration(
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: AppColor.texttieraryColor
-                                        .withOpacity(0.5),
-                                    blurRadius: 5,
-                                    spreadRadius: 0,
-                                    offset: Offset(-5, 0),
+                                    child: Center(
+                                      child: Text(
+                                        overflow: TextOverflow.ellipsis,
+                                        maxLines: 1,
+                                        '100 views',
+                                        style: TextStyle(
+                                          color: AppColor.primaryColor,
+                                          fontSize: 10,
+                                        ),
+                                      ),
+                                    ),
                                   ),
                                 ],
-                                color: AppColor.secondaryColor,
-                                borderRadius: BorderRadius.only(
-                                  topLeft: Radius.circular(12),
-                                  bottomLeft: Radius.circular(12),
-                                ),
                               ),
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 8, vertical: 2),
-                                child: Row(
-                                  children: [
-                                    Text(
-                                      'Read',
-                                      style: TextStyle(
-                                        color: AppColor.primaryColor,
-                                        fontSize: 12,
-                                      ),
-                                    ),
-                                    SizedBox(width: 5),
-                                    SvgPicture.asset(
-                                      'assets/icons/cart.svg',
-                                      colorFilter: ColorFilter.mode(
-                                        AppColor.primaryColor,
-                                        BlendMode.srcIn,
-                                      ),
+                            ),
+                            Positioned(
+                              bottom: 16,
+                              left: 7,
+                              right: 0,
+                              child: Container(
+                                height: 25,
+                                decoration: BoxDecoration(
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: AppColor.texttieraryColor
+                                          .withOpacity(0.5),
+                                      blurRadius: 5,
+                                      spreadRadius: 0,
+                                      offset: Offset(-5, 0),
                                     ),
                                   ],
+                                  color: AppColor.secondaryColor,
+                                  borderRadius: BorderRadius.only(
+                                    topLeft: Radius.circular(12),
+                                    bottomLeft: Radius.circular(12),
+                                  ),
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 8, vertical: 2),
+                                  child: Row(
+                                    children: [
+                                      Text(
+                                        'Read',
+                                        style: TextStyle(
+                                          color: AppColor.primaryColor,
+                                          fontSize: 12,
+                                        ),
+                                      ),
+                                      SizedBox(width: 5),
+                                      SvgPicture.asset(
+                                        'assets/icons/cart.svg',
+                                        colorFilter: ColorFilter.mode(
+                                          AppColor.primaryColor,
+                                          BlendMode.srcIn,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     );
                   },
