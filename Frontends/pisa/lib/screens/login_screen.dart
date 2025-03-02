@@ -1,7 +1,10 @@
 import 'package:bouncing_widget/bouncing_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:pisa/components/button.dart';
+import 'package:pisa/widgets/button.dart';
+import 'package:pisa/widgets/main_button.dart';
+import 'package:pisa/widgets/text_field.dart';
+import 'package:pisa/screens/create_new_password.dart';
 import 'package:pisa/screens/register_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -15,6 +18,8 @@ class _LoginScreenState extends State<LoginScreen> {
   TextEditingController emailController = TextEditingController();
 
   TextEditingController passwordController = TextEditingController();
+
+  var passwordObsecure = true;
 
   @override
   Widget build(BuildContext context) {
@@ -40,68 +45,33 @@ class _LoginScreenState extends State<LoginScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 24.0),
                 child: Column(
                   children: [
-                    TextField(
-                      controller: emailController,
-                      decoration: InputDecoration(
-                        labelText: 'Email',
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12.0),
-                        ),
-                        prefixIcon: Icon(Icons.email),
-                      ),
-                    ),
+                    TextFieldWidget(labeltext: "Email", icon: Icons.email),
                     SizedBox(height: 20),
-                    StatefulBuilder(
-                      builder: (BuildContext context, StateSetter setState) {
-                        bool obscureText = true;
-                        return TextField(
-                          controller: passwordController,
-                          obscureText: obscureText,
-                          decoration: InputDecoration(
-                            labelText: 'Password',
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12.0),
-                            ),
-                            prefixIcon: Icon(Icons.lock),
-                            suffixIcon: IconButton(
-                              icon: Icon(
-                                Icons.visibility,
-                              ),
-                              onPressed: () {
-                                setState(() {
-                                  obscureText = !obscureText;
-                                });
-                              },
-                            ),
-                          ),
-                        );
+                    TextFieldWidget(labeltext: "Password", icon: Icons.lock),
+                    SizedBox(
+                      height: 20,
+                    ),
+                    MainButton(
+                      text: "Login",
+                      onPressed: () {
+                        print(passwordController.text);
+                        print(emailController.text);
                       },
                     ),
                     SizedBox(
                       height: 20,
                     ),
-                    BouncingWidget(
-                      scaleFactor: .4,
-                      duration: Duration(milliseconds: 10),
-                      onPressed: () {},
-                      child: Container(
-                        height: 50,
-                        width: double.infinity,
-                        decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(12.0),
-                            color: Color(0xff00702D)),
-                        child: Center(
-                          child: Text(
-                            'Login',
-                            style: TextStyle(color: Colors.white),
-                          ),
-                        ),
-                      ),
+                    GestureDetector(
+                      onTap: () {
+                        // Navigate to forgot password scree
+                        Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => CreateNewPassword(),
+                            ));
+                      },
+                      child: Text("Forgot your password?"),
                     ),
-                    SizedBox(
-                      height: 20,
-                    ),
-                    Text("Forgot your password?"),
                     SizedBox(height: 20),
                     Row(
                       children: [

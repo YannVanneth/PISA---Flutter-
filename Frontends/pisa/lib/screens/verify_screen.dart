@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:pisa/components/main_button.dart';
-import 'package:pisa/components/text_field.dart';
+import 'package:pisa/widgets/main_button.dart';
+import 'package:pisa/widgets/text_field.dart';
 import 'package:pisa/screens/otp_screen.dart';
 
 class VerifyScreen extends StatelessWidget {
@@ -16,7 +16,7 @@ class VerifyScreen extends StatelessWidget {
         centerTitle: true,
       ),
       body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+        padding: const EdgeInsets.symmetric(horizontal: 20.0),
         child: Column(
           spacing: 30,
           children: [
