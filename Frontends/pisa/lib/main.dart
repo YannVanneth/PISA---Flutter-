@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:pisa/screens/login_screen.dart';
 
 void main() {
   runApp(const PISAapp());
@@ -12,7 +11,7 @@ class PISAapp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: LoginScreen(),
+      home: Text(""),
     );
   }
 }
