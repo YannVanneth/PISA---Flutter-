@@ -3,10 +3,10 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
 import 'package:pisa/core/constants/pisa_styles.dart';
 import 'package:pisa/data/category.dart';
-import 'package:get/get.dart';
-import 'package:pisa/features/home_screen/home_controller.dart';
+import 'package:pisa/features/home_screen/controller/home_controller.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
