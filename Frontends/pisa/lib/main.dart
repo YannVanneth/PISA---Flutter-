@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:pisa/features/authentication/views/login_screen.dart';
 import 'package:pisa/translations/pisa_localizations.dart';
+
+import 'features/home_screen/views/home_view.dart';
 
 void main() => runApp(GetMaterialApp(
       home: const PISAapp(),
@@ -22,7 +23,7 @@ class _PISAappState extends State<PISAapp> {
     return MaterialApp(
       home: Builder(
         builder: (context) {
-          return Scaffold(appBar: AppBar(), body: LoginScreen());
+          return Scaffold(body: HomeView());
         },
       ),
     );
