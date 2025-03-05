@@ -1,5 +1,4 @@
 # Ignore the file might be conflict
-lib/main.dart
 pubspec.lock
 
 # Miscellaneous
