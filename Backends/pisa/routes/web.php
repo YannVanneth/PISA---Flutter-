@@ -1,15 +1,31 @@
 <?php
 
-use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\RecipesController;
 
+# welcome to route PISA
+Route::get('/', function () {
+    return view('welcome');
+});
 
-Route::post('/auth/google', [AuthController::class, 'handleGoogleLogin']);
-Route::post('/auth/facebook', [AuthController::class, 'handleFacebookLogin']);
+Route::get('/csrf_token', function () {
+    return response()->json(['csrf_token' => csrf_token()]);
+});
 
+# API Route
 Route::prefix('api')->group(function () {
-    Route::get('/greeting', function () {
-        return 'Hello World';
+    Route::prefix('v1')->group(function () {
+
+        # Recipe Route
+        Route::prefix('recipes')->group(function () {
+           Route::get('/', [RecipesController::class, 'index']);
+
+           Route::post('/create', [RecipesController::class, 'create']);
+
+           Route::get('/{id}', [RecipesController::class, 'show']);
+
+
+        });
     });
 });
 
