@@ -22,7 +22,7 @@ return new class extends Migration
             $table->boolean('is_verified');
             $table->string('otp_code');
             $table->dateTime('otp_code_expire_at');
-
+            $table->timestamps();
         });
 
         Schema::create('users', function (Blueprint $table) {
@@ -42,6 +42,7 @@ return new class extends Migration
             $table->foreignId('profile_id')
                 ->constrained('user_profile', 'user_profile_id');
             $table->string('access_token');
+            $table->timestamps();
         });
 
         Schema::create('users_comment', function (Blueprint $table) {
@@ -60,7 +61,7 @@ return new class extends Migration
                 ->constrained('recipes', 'recipes_id');
             $table->foreignId('profile_id')
                 ->constrained('user_profile', 'user_profile_id');
-            $table->integer('rating_value');
+            $table->double('rating_value');
         });
 
         Schema::create('recipes_favorite', function (Blueprint $table) {

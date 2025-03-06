@@ -25,13 +25,14 @@ return new class extends Migration
             $table->string('recipes_title_en');
             $table->text('recipes_description_km');
             $table->text('recipes_description_en');
-            $table->string('recipes_image');
-            $table->dateTime('recipes_created_at');
+            $table->string('recipes_imageURL');
+            $table->string('recipes_videoURL');
             $table->string('recipes_created_by')->nullable();
-            $table->bigInteger('view_counts');
-            $table->time('duration');
+            $table->bigInteger('recipes_view_counts');
+            $table->time('recipes_duration');
             $table->foreignId('recipe_categories_id')
                 ->constrained('recipe_categories', 'recipe_categories_id');
+            $table->timestamps();
         });
     }
 

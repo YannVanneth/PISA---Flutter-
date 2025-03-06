@@ -2,14 +2,35 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\RecipeCategory;
 use App\Models\RecipesModel;
-use Illuminate\Container\Attributes\DB;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 
 class RecipesController extends Controller
 {
+
+    /*
+     * View recipe by category
+     * */
+
+    public function showByCategory(string $category_id) : JsonResponse
+    {
+        $category = RecipesModel::query()->where('recipe_categories_id', $category_id);
+
+        if($category->count() > 0){
+            return response()->json($category->get());
+        }
+        return response()->json(['message' => 'Category not found'], 404);
+    }
+
+    public function indexCategory() : JsonResponse
+    {
+        return response()->json(RecipeCategory::all());
+    }
+
+
     /**
      * Display a listing of the resource.
      */
@@ -58,7 +79,7 @@ class RecipesController extends Controller
 
                 $validatedData['files'] = $fileData;
                 # insert to database
-                RecipesModel::created($validatedData);
+                RecipesModel::create($validatedData);
 
                 return response()->json([
                     'data' => $validatedData,
@@ -66,7 +87,7 @@ class RecipesController extends Controller
             }
 
             # insert to database
-            RecipesModel::created($validatedData);
+            RecipesModel::create($validatedData);
 
             return response()->json($validatedData, 200);
 
@@ -87,7 +108,13 @@ class RecipesController extends Controller
      */
     public function show(string $id) : JsonResponse
     {
-        return response()->json(RecipesModel::query()->where('recipes_id', $id)->first());
+        $data = RecipesModel::query()->where('recipes_id', $id)->first();
+
+        if($data != null){
+            return response()->json($data);
+        }
+
+        return response()->json(['message' => 'Recipe not found!'], 404);
     }
 
     /**
@@ -128,10 +155,20 @@ class RecipesController extends Controller
 
                 $validatedData['files'] = $fileData;
 
-                RecipesModel::query()->find($id)->update($validatedData);
+                $found = RecipesModel::query()->find($id);
+
+                if($found != null){
+                    RecipesModel::query()->updateOrCreate(['recipes_id' => $id], $validatedData);
+                }
+
+
             }
             else{
-                RecipesModel::query()->find($id)->update($validatedData);
+                $found = RecipesModel::query()->find($id);
+
+                if($found != null){
+                    RecipesModel::query()->updateOrCreate(['recipes_id' => $id], $validatedData);
+                }
             }
 
             return response()->json(
@@ -149,10 +186,13 @@ class RecipesController extends Controller
      */
     public function destroy(string $id) : JsonResponse
     {
-        RecipesModel::query()->find($id)->delete();
+        $found = RecipesModel::query()->find($id);
 
-        return response()->json(
-            ["message" => "Recipes updated successfully"]
-        );
+        if($found != null){
+            RecipesModel::query()->where('recipes_id', $id)->delete();
+            return response()->json(["message" => "Recipes updated successfully"],200);
+        }
+       return response()->json(['message' => 'Recipes not found!'], 404);
+
     }
 }
