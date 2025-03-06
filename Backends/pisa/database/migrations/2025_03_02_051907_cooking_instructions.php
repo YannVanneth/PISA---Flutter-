@@ -16,6 +16,7 @@ return new class extends Migration
                 $table->id('cooking_instructions_id');
                 $table->foreignId('recipes_id')
                     ->constrained('recipes', 'recipes_id');
+                $table->timestamps();
             });
         }
     }
