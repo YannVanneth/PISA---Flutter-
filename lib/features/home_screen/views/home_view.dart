@@ -600,14 +600,7 @@ class HomeView extends StatelessWidget {
                   },
                 );
               },
-            )
-
-            // Column(
-            //   spacing: 10,
-            //   children: [
-            //     for (int i = 0; i < 10; i++) listCardItem(),
-            //   ],
-            // ),
+            ),
           ],
         ),
       );
