@@ -6,8 +6,8 @@ import 'package:get/get.dart';
 import 'package:m3_carousel/m3_carousel.dart';
 import 'package:pisa/core/constants/pisa_styles.dart';
 import 'package:pisa/features/details/detail_screen.dart';
-import 'package:pisa/features/notification/views/notification_screen.dart';
 import 'package:pisa/features/search_screen/search_screen.dart';
+import 'package:pisa/routes/app_routes.dart';
 import 'package:soft_edge_blur/soft_edge_blur.dart';
 
 import '../controller/home_controller.dart';
@@ -50,29 +50,6 @@ class HomeView extends StatelessWidget {
               ),
             ),
           ),
-        ),
-        bottomNavigationBar: BottomNavigationBar(
-          landscapeLayout: BottomNavigationBarLandscapeLayout.linear,
-          selectedItemColor: Color(0xFF2E9959),
-          type: BottomNavigationBarType.fixed,
-          items: [
-            BottomNavigationBarItem(
-              icon: Icon(Icons.home),
-              label: 'Home',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.group),
-              label: 'Community',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.messenger_outline),
-              label: 'Chat',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.settings),
-              label: 'Setting',
-            ),
-          ],
         ),
       ),
     );
@@ -147,7 +124,7 @@ class HomeView extends StatelessWidget {
                   style: TextStyle(color: AppColor.primaryColor),
                 ),
                 Bounceable(
-                  onTap: () => Get.to(NotificationScreen()),
+                  onTap: () => Get.toNamed(RoutesName.notification),
                   child: Icon(
                     Icons.notifications_none,
                     color: AppColor.primaryColor,
@@ -229,54 +206,57 @@ class HomeView extends StatelessWidget {
     }
 
     Widget listCard({double width = 139, double height = 130}) {
-      return Container(
-        clipBehavior: Clip.hardEdge,
-        decoration: BoxDecoration(
-          color: AppColor.primaryColor,
-          borderRadius: BorderRadius.all(
-            Radius.circular(10),
+      return Bounceable(
+        onTap: () => Get.toNamed(RoutesName.details),
+        child: Container(
+          clipBehavior: Clip.hardEdge,
+          decoration: BoxDecoration(
+            color: AppColor.primaryColor,
+            borderRadius: BorderRadius.all(
+              Radius.circular(10),
+            ),
           ),
-        ),
-        child: SizedBox(
-          width: width,
-          height: height,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                flex: 3,
-                child: CachedNetworkImage(
-                  imageUrl: carousel[0],
-                  fit: BoxFit.cover,
-                  height: height,
-                  width: width,
-                ),
-              ),
-              Expanded(
-                flex: 1,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      Text("Title1",
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w500,
-                          )),
-                      Text(
-                        "description",
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      )
-                    ],
+          child: SizedBox(
+            width: width,
+            height: height,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  flex: 3,
+                  child: CachedNetworkImage(
+                    imageUrl: carousel[0],
+                    fit: BoxFit.cover,
+                    height: height,
+                    width: width,
                   ),
                 ),
-              ),
-            ],
+                Expanded(
+                  flex: 1,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        Text("Title1",
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500,
+                            )),
+                        Text(
+                          "description",
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        )
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       );
@@ -294,11 +274,14 @@ class HomeView extends StatelessWidget {
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
                   )),
-              Text("See all",
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
-                  ))
+              Bounceable(
+                onTap: () => Get.toNamed(RoutesName.filterscreen),
+                child: Text("See all",
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w500,
+                    )),
+              )
             ],
           ),
           M3Carousel(
@@ -308,7 +291,9 @@ class HomeView extends StatelessWidget {
             height: 200,
             type: "hero",
             heroAlignment: "left",
-            onTap: (int tapIndex) {},
+            onTap: (int tapIndex) {
+              Get.toNamed(RoutesName.details);
+            },
             children: List<Widget>.generate(
               carousel.length,
               (index) => carouselFoodCard(imageURL: carousel[index]),
@@ -478,68 +463,73 @@ class HomeView extends StatelessWidget {
 
     Widget listCard3() {
       Widget listCardItem() {
-        return Container(
-          padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-          decoration: BoxDecoration(
-            border: Border.all(
-              color: AppColor.texttieraryColor,
-              width: 1,
+        return Bounceable(
+          onTap: () {
+            Get.toNamed(RoutesName.details);
+          },
+          child: Container(
+            padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+            decoration: BoxDecoration(
+              border: Border.all(
+                color: AppColor.texttieraryColor,
+                width: 1,
+              ),
+              borderRadius: BorderRadius.all(
+                Radius.circular(12),
+              ),
             ),
-            borderRadius: BorderRadius.all(
-              Radius.circular(12),
-            ),
-          ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 10,
-            children: [
-              Container(
-                height: 90,
-                width: 90,
-                clipBehavior: Clip.hardEdge,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.all(
-                    Radius.circular(12),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 10,
+              children: [
+                Container(
+                  height: 90,
+                  width: 90,
+                  clipBehavior: Clip.hardEdge,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.all(
+                      Radius.circular(12),
+                    ),
+                  ),
+                  child: CachedNetworkImage(
+                    imageUrl: carousel[0],
+                    fit: BoxFit.cover,
                   ),
                 ),
-                child: CachedNetworkImage(
-                  imageUrl: carousel[0],
-                  fit: BoxFit.cover,
-                ),
-              ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: 10,
-                children: [
-                  Text("Title"),
-                  Text("Description"),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: 10,
-                    children: [
-                      Row(
-                        children: [
-                          Icon(
-                            Icons.star,
-                            color: Color(0xFFFCD400),
-                          ),
-                          Text("4.5")
-                        ],
-                      ),
-                      Row(
-                        children: [
-                          Icon(
-                            Icons.alarm,
-                            color: AppColor.texttieraryColor,
-                          ),
-                          Text("10m")
-                        ],
-                      ),
-                    ],
-                  )
-                ],
-              )
-            ],
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 10,
+                  children: [
+                    Text("Title3"),
+                    Text("Description"),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: 10,
+                      children: [
+                        Row(
+                          children: [
+                            Icon(
+                              Icons.star,
+                              color: Color(0xFFFCD400),
+                            ),
+                            Text("4.5")
+                          ],
+                        ),
+                        Row(
+                          children: [
+                            Icon(
+                              Icons.alarm,
+                              color: AppColor.texttieraryColor,
+                            ),
+                            Text("10m")
+                          ],
+                        ),
+                      ],
+                    )
+                  ],
+                )
+              ],
+            ),
           ),
         );
       }
@@ -559,11 +549,14 @@ class HomeView extends StatelessWidget {
                     fontWeight: FontWeight.w500,
                   ),
                 ),
-                Text(
-                  "See all",
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
+                Bounceable(
+                  onTap: () => Get.toNamed(RoutesName.filterscreen),
+                  child: Text(
+                    "See all",
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
                 )
               ],
