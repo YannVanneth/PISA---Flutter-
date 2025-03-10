@@ -1,8 +1,10 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:get/get.dart';
 import 'package:pisa/core/constants/pisa_styles.dart';
 import 'package:pisa/features/search_screen/controller/search_controller.dart';
+import 'package:pisa/routes/app_routes.dart';
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});
@@ -92,68 +94,73 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   Widget listCardItem() {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-      decoration: BoxDecoration(
-        border: Border.all(
-          color: AppColor.texttieraryColor,
-          width: 1,
+    return Bounceable(
+      onTap: () {
+        Get.toNamed(RoutesName.details);
+       },
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+        decoration: BoxDecoration(
+          border: Border.all(
+            color: AppColor.texttieraryColor,
+            width: 1,
+          ),
+          borderRadius: BorderRadius.all(
+            Radius.circular(12),
+          ),
         ),
-        borderRadius: BorderRadius.all(
-          Radius.circular(12),
-        ),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 10,
-        children: [
-          Container(
-            height: 90,
-            width: 90,
-            clipBehavior: Clip.hardEdge,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.all(
-                Radius.circular(12),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 10,
+          children: [
+            Container(
+              height: 90,
+              width: 90,
+              clipBehavior: Clip.hardEdge,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.all(
+                  Radius.circular(12),
+                ),
+              ),
+              child: CachedNetworkImage(
+                imageUrl: carousel[0],
+                fit: BoxFit.cover,
               ),
             ),
-            child: CachedNetworkImage(
-              imageUrl: carousel[0],
-              fit: BoxFit.cover,
-            ),
-          ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 10,
-            children: [
-              Text("Title"),
-              Text("Description"),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: 10,
-                children: [
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.star,
-                        color: Color(0xFFFCD400),
-                      ),
-                      Text("4.5")
-                    ],
-                  ),
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.alarm,
-                        color: AppColor.texttieraryColor,
-                      ),
-                      Text("10m")
-                    ],
-                  ),
-                ],
-              )
-            ],
-          )
-        ],
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 10,
+              children: [
+                Text("Title2"),
+                Text("Description"),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 10,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.star,
+                          color: Color(0xFFFCD400),
+                        ),
+                        Text("4.5")
+                      ],
+                    ),
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.alarm,
+                          color: AppColor.texttieraryColor,
+                        ),
+                        Text("10m")
+                      ],
+                    ),
+                  ],
+                )
+              ],
+            )
+          ],
+        ),
       ),
     );
   }

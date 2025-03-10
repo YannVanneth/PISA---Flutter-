@@ -1,0 +1,12 @@
+class RoutesName {
+  RoutesName._();
+  static const register = '/register';
+  static const login = '/login';
+  static const home = '/home';
+  static const search = '/search';
+  static const settings = '/settings';
+  static const details = '/details';
+  static const filterscreen = '/filterscreen';
+  static const notification = '/notification';
+  static const navigation = '/navigation';
+}
