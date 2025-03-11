@@ -9,4 +9,5 @@ class RoutesName {
   static const filterscreen = '/filterscreen';
   static const notification = '/notification';
   static const navigation = '/navigation';
+  static const wistlist = '/wistlist';
 }

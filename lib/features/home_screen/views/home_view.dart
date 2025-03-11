@@ -38,7 +38,7 @@ class HomeView extends StatelessWidget {
                       ),
                     ),
                     SliverToBoxAdapter(
-                      child: _body(),
+                      child: _body(controller),
                     ),
                     SliverToBoxAdapter(
                       child: SizedBox(
@@ -154,7 +154,7 @@ class HomeView extends StatelessWidget {
     );
   }
 
-  Widget _body() {
+  Widget _body(HomeController controller) {
     Widget carouselFoodCard(
         {required String imageURL, String title = "សម្លកកូរ"}) {
       return SizedBox(
@@ -181,7 +181,7 @@ class HomeView extends StatelessWidget {
                 )
               ],
               child: CachedNetworkImage(
-                imageUrl: imageURL,
+                imageUrl: controller.imgurl.value,
                 height: 300,
                 width: Get.width,
                 fit: BoxFit.cover,
@@ -462,72 +462,84 @@ class HomeView extends StatelessWidget {
     }
 
     Widget listCard3() {
-      Widget listCardItem() {
+      Widget listCardItem(HomeController controller) {
         return Bounceable(
           onTap: () {
             Get.toNamed(RoutesName.details);
           },
           child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
             decoration: BoxDecoration(
-              border: Border.all(
-                color: AppColor.texttieraryColor,
-                width: 1,
-              ),
-              borderRadius: BorderRadius.all(
-                Radius.circular(12),
-              ),
+              borderRadius: BorderRadius.circular(5),
+              color: AppColor.texttieraryColor.withOpacity(0.02),
             ),
+            width: Get.width,
+            height: Get.height * 0.1,
             child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 10,
+              spacing: 16,
               children: [
-                Container(
-                  height: 90,
-                  width: 90,
-                  clipBehavior: Clip.hardEdge,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.all(
-                      Radius.circular(12),
+                SizedBox(
+                  height: Get.height * 0.1,
+                  width: Get.width * 0.2,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(5),
+                    child: Image.network(
+                      controller.imgurl.value,
+                      fit: BoxFit.cover,
                     ),
                   ),
-                  child: CachedNetworkImage(
-                    imageUrl: carousel[0],
-                    fit: BoxFit.cover,
+                ),
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    vertical: 5,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    spacing: 5,
+                    children: [
+                      Text(
+                        controller.title.value,
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                          color: AppColor.secondaryColor,
+                        ),
+                      ),
+                      Row(
+                        children: [
+                          Icon(
+                            Icons.alarm,
+                            color: AppColor.textSecondaryColor,
+                            size: 14,
+                          ),
+                          Text(
+                            " រយៈពេល 10 នាទី",
+                            style: TextStyle(
+                              color: AppColor.textSecondaryColor,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Icon(
+                            Icons.star,
+                            color: Color(0xFFFCD400),
+                            size: 14,
+                          ),
+                          Text(
+                            "4.5",
+                            style: TextStyle(
+                              color: AppColor.textSecondaryColor,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
                   ),
                 ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: 10,
-                  children: [
-                    Text("Title3"),
-                    Text("Description"),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: 10,
-                      children: [
-                        Row(
-                          children: [
-                            Icon(
-                              Icons.star,
-                              color: Color(0xFFFCD400),
-                            ),
-                            Text("4.5")
-                          ],
-                        ),
-                        Row(
-                          children: [
-                            Icon(
-                              Icons.alarm,
-                              color: AppColor.texttieraryColor,
-                            ),
-                            Text("10m")
-                          ],
-                        ),
-                      ],
-                    )
-                  ],
-                )
               ],
             ),
           ),
@@ -584,7 +596,7 @@ class HomeView extends StatelessWidget {
                   shrinkWrap: shrinkWrap,
                   reverse: reverse,
                   itemBuilder: (context, index) {
-                    return listCardItem();
+                    return listCardItem(controller);
                   },
                   separatorBuilder: (context, index) {
                     return SizedBox(
