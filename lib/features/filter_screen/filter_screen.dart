@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
 import 'package:pisa/core/constants/pisa_styles.dart';
 
 class FilterScreen extends StatefulWidget {
@@ -15,6 +16,7 @@ class _FilterScreenState extends State<FilterScreen> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
+        // appBar: AppBar(),
         body: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: CustomScrollView(
@@ -23,7 +25,7 @@ class _FilterScreenState extends State<FilterScreen> {
                 child: SizedBox(
                   height: MediaQuery.sizeOf(context).height * 0.05,
                   child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.end,
+                    // crossAxisAlignment: CrossAxisAlignment.end,
                     spacing: 15,
                     children: [
                       SvgPicture.asset(
@@ -44,17 +46,31 @@ class _FilterScreenState extends State<FilterScreen> {
                   height: 15,
                 ),
               ),
-              SliverGrid.builder(
-                itemCount: 10,
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  childAspectRatio: 0.8,
-                  crossAxisSpacing:
-                      (66 / MediaQuery.sizeOf(context).width) * 100,
-                  mainAxisSpacing:
-                      (66 / MediaQuery.sizeOf(context).width) * 100,
+              SliverToBoxAdapter(
+                child: SizedBox(
+                  height: Get.height,
+                  child: ListView.separated(
+                    itemCount: 10,
+                    itemBuilder: (context, index) {
+                      return content();
+                    },
+                    separatorBuilder: (context, index) {
+                      return Column(
+                        children: [
+                          SizedBox(
+                            height: 5,
+                          ),
+                          Divider(
+                            color: AppColor.texttieraryColor,
+                          ),
+                          SizedBox(
+                            height: 5,
+                          ),
+                        ],
+                      );
+                    },
+                  ),
                 ),
-                itemBuilder: (context, index) => content(),
               ),
             ],
           ),
@@ -64,65 +80,83 @@ class _FilterScreenState extends State<FilterScreen> {
   }
 
   Widget content() {
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(5),
-        color: AppColor.primaryColor,
-        boxShadow: const [
-          BoxShadow(
-            color: Colors.grey,
-            blurRadius: 5,
-            offset: Offset(0, 0),
-          )
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            flex: 2,
-            child: Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(5),
-              ),
-              child: CachedNetworkImage(
-                imageUrl:
-                    'https://spicygelato.kitchen/wp-content/uploads/2022/05/PXL_20210820_191533648-1024x805.jpg',
-                fit: BoxFit.cover,
-              ),
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 16,
+      children: [
+        Container(
+          height: Get.height * 0.1,
+          width: Get.width * 0.2,
+          clipBehavior: Clip.hardEdge,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(
+              color: AppColor.texttieraryColor,
+              width: 1,
             ),
           ),
-          Expanded(
-            flex: 1,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    'ឆាឡុកឡាក់',
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: AppColor.secondaryColor,
-                    ),
-                  ),
-                  const SizedBox(
-                    height: 5,
-                  ),
-                  Text(
-                    'ឆ្ងុយឆ្ងាញ់ថែមទាំងមានបន្លែ',
-                    style: TextStyle(
-                      color: AppColor.textSecondaryColor,
-                      fontSize: 10,
-                    ),
-                  ),
-                ],
+          child: CachedNetworkImage(
+            imageUrl:
+                'https://images.squarespace-cdn.com/content/v1/5854c249bebafb497fb1865e/1613224791292-SEG956MV65X262I3QWP4/IMG_76361603601447181+2.jpg?format=2500w',
+            fit: BoxFit.cover,
+          ),
+        ),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'ឆាឡុកឡាក់',
+              style: TextStyle(
+                fontSize: 18,
+                color: AppColor.secondaryColor,
               ),
             ),
-          ),
-        ],
-      ),
+            const SizedBox(
+              height: 5,
+            ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 10,
+              children: [
+                Row(
+                  children: [
+                    Icon(
+                      Icons.star,
+                      color: Color(0xFFFCD400),
+                    ),
+                    Text("4.5")
+                  ],
+                ),
+                Row(
+                  children: [
+                    Icon(
+                      Icons.alarm,
+                      color: AppColor.texttieraryColor,
+                    ),
+                    Text("10m")
+                  ],
+                ),
+              ],
+            ),
+            const SizedBox(
+              height: 5,
+            ),
+            SizedBox(
+              width: Get.width * 0.6,
+              child: Text(
+                'ឆ្ងុយឆ្ងាញ់ថែមទាំងមានបន្លែ',
+                overflow: TextOverflow.ellipsis,
+                maxLines: 1,
+                style: TextStyle(
+                  color: AppColor.textSecondaryColor,
+                  fontSize: 14,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ],
     );
   }
 }
