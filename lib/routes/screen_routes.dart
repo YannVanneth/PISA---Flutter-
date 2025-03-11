@@ -5,6 +5,7 @@ import 'package:pisa/features/filter_screen/filter_screen.dart';
 import 'package:pisa/features/home_screen/views/home_view.dart';
 import 'package:pisa/features/notification/views/notification_screen.dart';
 import 'package:pisa/features/search_screen/search_screen.dart';
+import 'package:pisa/features/wistlist_screen/wistlist_screen.dart';
 import 'package:pisa/routes/app_routes.dart';
 
 var appRoutes = [
@@ -14,4 +15,5 @@ var appRoutes = [
   GetPage(name: RoutesName.notification, page: () => NotificationScreen()),
   GetPage(name: RoutesName.filterscreen, page: () => FilterScreen()),
   GetPage(name: RoutesName.navigation, page: () => NavigationBarScreen()),
+  GetPage(name: RoutesName.wistlist, page: () => WistlistScreen()),
 ];

@@ -5,6 +5,7 @@ import 'package:pisa/core/constants/pisa_styles.dart';
 import 'package:pisa/features/details/detail_screen.dart';
 import 'package:pisa/features/filter_screen/filter_screen.dart';
 import 'package:pisa/features/home_screen/views/home_view.dart';
+import 'package:pisa/features/wistlist_screen/wistlist_screen.dart';
 
 import 'controller/nav_controller.dart';
 
@@ -20,7 +21,7 @@ class _NavigationBarScreenState extends State<NavigationBarScreen> {
 
   final List<Widget> screens = [
     HomeView(),
-    FilterScreen(),
+    WistlistScreen(),
     DetailScreen(),
   ];
 
@@ -34,9 +35,9 @@ class _NavigationBarScreenState extends State<NavigationBarScreen> {
       tabColor: Colors.blue,
     ),
     TabData(
-      key: const Key("Filter"),
-      iconData: Icons.filter_list,
-      title: "Filter",
+      key: const Key("wistlist"),
+      iconData: Icons.favorite,
+      title: "Favorite",
       tabColor: Colors.green,
     ),
     TabData(
