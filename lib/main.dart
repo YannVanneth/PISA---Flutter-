@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:pisa/features/home_screen/views/home_view.dart';
+import 'package:pisa/features/authentication/views/login_screen.dart';
 import 'package:pisa/translations/pisa_localizations.dart';
 
 // var item;
@@ -9,6 +9,7 @@ void main() => runApp(GetMaterialApp(
       home: const PISAapp(),
       translations: PISATranslations(),
       locale: PISATranslations.locale,
+
     ));
 
 class PISAapp extends StatefulWidget {
@@ -21,7 +22,7 @@ class _PISAappState extends State<PISAapp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home: HomeView(),
+      home: LoginScreen(),
     );
   }
 }
