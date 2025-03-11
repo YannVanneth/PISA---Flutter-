@@ -95,7 +95,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         onTap: () async {
                           final account =
                               await AuthService().signInWithGoogle();
-                          if (account != null) {
+                          if (!account) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(content: Text(account.toString())),
                             );
