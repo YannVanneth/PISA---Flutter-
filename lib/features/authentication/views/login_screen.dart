@@ -8,7 +8,7 @@ import 'package:pisa/widgets/main_button.dart';
 import 'package:pisa/widgets/text_field.dart';
 
 // import './create_new_password.dart';
-import '../test/google_authentication.dart';
+import '../controllers/google_authentication.dart';
 import './register_screen.dart';
 
 class LoginScreen extends StatefulWidget {
