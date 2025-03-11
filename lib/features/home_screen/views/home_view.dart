@@ -1,10 +1,13 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:enhanced_paginated_view/enhanced_paginated_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:get/get.dart';
 import 'package:m3_carousel/m3_carousel.dart';
+import 'package:pisa/core/constants/pisa_styles.dart';
 import 'package:pisa/features/details/detail_screen.dart';
-import 'package:pisa/features/notification/views/notification_screen.dart';
+import 'package:pisa/features/search_screen/search_screen.dart';
+import 'package:pisa/routes/app_routes.dart';
 import 'package:soft_edge_blur/soft_edge_blur.dart';
 
 import '../controller/home_controller.dart';
@@ -17,7 +20,7 @@ class HomeView extends StatelessWidget {
     return GetBuilder(
       init: HomeController(),
       builder: (controller) => Scaffold(
-        backgroundColor: Color(0xFF2E9959),
+        backgroundColor: AppColor.secondaryColor,
         body: SafeArea(
           child: Padding(
             padding: EdgeInsets.only(top: 15, bottom: 0),
@@ -35,11 +38,11 @@ class HomeView extends StatelessWidget {
                       ),
                     ),
                     SliverToBoxAdapter(
-                      child: _body(),
+                      child: _body(controller),
                     ),
                     SliverToBoxAdapter(
                       child: SizedBox(
-                        height: 150,
+                        height: 98,
                       ),
                     ),
                   ],
@@ -48,58 +51,60 @@ class HomeView extends StatelessWidget {
             ),
           ),
         ),
-        bottomNavigationBar: BottomNavigationBar(
-          landscapeLayout: BottomNavigationBarLandscapeLayout.linear,
-          selectedItemColor: Color(0xFF2E9959),
-          type: BottomNavigationBarType.fixed,
-          items: [
-            BottomNavigationBarItem(
-              icon: Icon(Icons.home),
-              label: 'Home',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.group),
-              label: 'Community',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.messenger_outline),
-              label: 'Chat',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.settings),
-              label: 'Setting',
-            ),
-          ],
-        ),
       ),
     );
   }
 
   Widget _searchField() {
-    return TextField(
-      decoration: InputDecoration(
-        hintText: 'Search',
-        prefixIcon: Icon(
-          Icons.search,
-          weight: 0.1,
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(
-            color: Color(0xFFE1DDDD),
+    return GestureDetector(
+      onTap: () {
+        Get.to(
+          () => SearchScreen(),
+          transition: Transition.fadeIn,
+          duration: Duration(milliseconds: 500),
+        );
+      },
+      child: Hero(
+        tag: 'search',
+        child: Material(
+          type: MaterialType.transparency,
+          child: AbsorbPointer(
+            child: Container(
+              decoration: BoxDecoration(
+                color: AppColor.primaryColor,
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: TextField(
+                autofocus: true,
+                readOnly: true,
+                decoration: InputDecoration(
+                  hintText: 'Search',
+                  prefixIcon: Icon(
+                    Icons.search,
+                    weight: 0.1,
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    borderSide: BorderSide(
+                      color: AppColor.primaryColor,
+                    ),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    borderSide: BorderSide(
+                      color: AppColor.primaryColor,
+                    ),
+                  ),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  filled: true,
+                  fillColor: AppColor.primaryColor,
+                ),
+              ),
+            ),
           ),
         ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(
-            color: Color(0xFFE1DDDD),
-          ),
-        ),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
-        filled: true,
-        fillColor: Colors.white,
       ),
     );
   }
@@ -116,20 +121,20 @@ class HomeView extends StatelessWidget {
               children: [
                 Text(
                   "Good Morning",
-                  style: TextStyle(color: Colors.white),
+                  style: TextStyle(color: AppColor.primaryColor),
                 ),
                 Bounceable(
-                  onTap: () => Get.to(NotificationScreen()),
+                  onTap: () => Get.toNamed(RoutesName.notification),
                   child: Icon(
                     Icons.notifications_none,
-                    color: Colors.white,
+                    color: AppColor.primaryColor,
                   ),
                 )
               ],
             ),
             Text(
               "User !",
-              style: TextStyle(fontSize: 28, color: Colors.white),
+              style: TextStyle(fontSize: 28, color: AppColor.primaryColor),
             ),
           ],
         ),
@@ -149,7 +154,7 @@ class HomeView extends StatelessWidget {
     );
   }
 
-  Widget _body() {
+  Widget _body(HomeController controller) {
     Widget carouselFoodCard(
         {required String imageURL, String title = "សម្លកកូរ"}) {
       return SizedBox(
@@ -176,7 +181,7 @@ class HomeView extends StatelessWidget {
                 )
               ],
               child: CachedNetworkImage(
-                imageUrl: imageURL,
+                imageUrl: controller.imgurl.value,
                 height: 300,
                 width: Get.width,
                 fit: BoxFit.cover,
@@ -200,57 +205,59 @@ class HomeView extends StatelessWidget {
       );
     }
 
-    Widget listCard({double width = 139, double height = 95}) {
-      return Container(
-        clipBehavior: Clip.hardEdge,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.all(
-            Radius.circular(11),
+    Widget listCard({double width = 139, double height = 130}) {
+      return Bounceable(
+        onTap: () => Get.toNamed(RoutesName.details),
+        child: Container(
+          clipBehavior: Clip.hardEdge,
+          decoration: BoxDecoration(
+            color: AppColor.primaryColor,
+            borderRadius: BorderRadius.all(
+              Radius.circular(10),
+            ),
           ),
-        ),
-        child: Stack(
-          children: [
-            SizedBox(
-              width: width,
-              height: height,
-            ),
-            Positioned(
-              top: 0,
-              child: CachedNetworkImage(
-                imageUrl: carousel[0],
-                fit: BoxFit.cover,
-                height: height + 30,
-                width: width,
-              ),
-            ),
-            Positioned(
-              bottom: 0,
-              child: Container(
-                width: Get.width,
-                color: Color(0xFFD9D9D9),
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text("Title",
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w500,
-                          )),
-                      Text(
-                        "description",
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      )
-                    ],
+          child: SizedBox(
+            width: width,
+            height: height,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  flex: 3,
+                  child: CachedNetworkImage(
+                    imageUrl: carousel[0],
+                    fit: BoxFit.cover,
+                    height: height,
+                    width: width,
                   ),
                 ),
-              ),
-            )
-          ],
+                Expanded(
+                  flex: 1,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        Text("Title1",
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500,
+                            )),
+                        Text(
+                          "description",
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        )
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       );
     }
@@ -267,11 +274,14 @@ class HomeView extends StatelessWidget {
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
                   )),
-              Text("See all",
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
-                  ))
+              Bounceable(
+                onTap: () => Get.toNamed(RoutesName.filterscreen),
+                child: Text("See all",
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w500,
+                    )),
+              )
             ],
           ),
           M3Carousel(
@@ -281,7 +291,9 @@ class HomeView extends StatelessWidget {
             height: 200,
             type: "hero",
             heroAlignment: "left",
-            onTap: (int tapIndex) {},
+            onTap: (int tapIndex) {
+              Get.toNamed(RoutesName.details);
+            },
             children: List<Widget>.generate(
               carousel.length,
               (index) => carouselFoodCard(imageURL: carousel[index]),
@@ -311,7 +323,7 @@ class HomeView extends StatelessWidget {
             ],
           ),
           SizedBox(
-            height: 150,
+            height: 200,
             child: ListView.separated(
               itemCount: 10,
               scrollDirection: Axis.horizontal,
@@ -413,7 +425,7 @@ class HomeView extends StatelessWidget {
     Widget listCard2() {
       return Container(
         padding: EdgeInsets.symmetric(vertical: 25),
-        color: Color(0xFF2E9959),
+        color: AppColor.secondaryColor,
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 16),
           child: Row(
@@ -425,7 +437,7 @@ class HomeView extends StatelessWidget {
                   maxLines: 3,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: Colors.white,
+                    color: AppColor.primaryColor,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -450,69 +462,86 @@ class HomeView extends StatelessWidget {
     }
 
     Widget listCard3() {
-      Widget listCardItem() {
-        return Container(
-          padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-          decoration: BoxDecoration(
-            border: Border.all(
-              color: Colors.grey.shade400,
-              width: 1,
+      Widget listCardItem(HomeController controller) {
+        return Bounceable(
+          onTap: () {
+            Get.toNamed(RoutesName.details);
+          },
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(5),
+              color: AppColor.texttieraryColor.withOpacity(0.02),
             ),
-            borderRadius: BorderRadius.all(
-              Radius.circular(12),
-            ),
-          ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 10,
-            children: [
-              Container(
-                height: 90,
-                width: 90,
-                clipBehavior: Clip.hardEdge,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.all(
-                    Radius.circular(12),
+            width: Get.width,
+            height: Get.height * 0.1,
+            child: Row(
+              spacing: 16,
+              children: [
+                SizedBox(
+                  height: Get.height * 0.1,
+                  width: Get.width * 0.2,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(5),
+                    child: Image.network(
+                      controller.imgurl.value,
+                      fit: BoxFit.cover,
+                    ),
                   ),
                 ),
-                child: CachedNetworkImage(
-                  imageUrl: carousel[0],
-                  fit: BoxFit.cover,
-                ),
-              ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: 10,
-                children: [
-                  Text("Title"),
-                  Text("Description"),
-                  Row(
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    vertical: 5,
+                  ),
+                  child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: 10,
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    spacing: 5,
                     children: [
-                      Row(
-                        children: [
-                          Icon(
-                            Icons.star,
-                            color: Color(0xFFFCD400),
-                          ),
-                          Text("4.5")
-                        ],
+                      Text(
+                        controller.title.value,
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                          color: AppColor.secondaryColor,
+                        ),
                       ),
                       Row(
                         children: [
                           Icon(
                             Icons.alarm,
-                            color: Color(0xFF686868),
+                            color: AppColor.textSecondaryColor,
+                            size: 14,
                           ),
-                          Text("10m")
+                          Text(
+                            " រយៈពេល 10 នាទី",
+                            style: TextStyle(
+                              color: AppColor.textSecondaryColor,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Icon(
+                            Icons.star,
+                            color: Color(0xFFFCD400),
+                            size: 14,
+                          ),
+                          Text(
+                            "4.5",
+                            style: TextStyle(
+                              color: AppColor.textSecondaryColor,
+                              fontSize: 12,
+                            ),
+                          ),
                         ],
                       ),
                     ],
-                  )
-                ],
-              )
-            ],
+                  ),
+                ),
+              ],
+            ),
           ),
         );
       }
@@ -532,21 +561,51 @@ class HomeView extends StatelessWidget {
                     fontWeight: FontWeight.w500,
                   ),
                 ),
-                Text(
-                  "See all",
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
+                Bounceable(
+                  onTap: () => Get.toNamed(RoutesName.filterscreen),
+                  child: Text(
+                    "See all",
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
                 )
               ],
             ),
-            Column(
-              spacing: 10,
-              children: [
-                for (int i = 0; i < 10; i++) listCardItem(),
-              ],
-            )
+            EnhancedPaginatedView(
+              hasReachedMax: true,
+              onRefresh: () async {
+                await Future.delayed(const Duration(milliseconds: 300));
+                // Your refresh logic here
+                return Future.value();
+              },
+              onLoadMore: (page) async {
+                // Load more data
+                return Future.value();
+              },
+              itemsPerPage: 15,
+              delegate: EnhancedDelegate(
+                listOfData: List.generate(20, (index) => index),
+                status: EnhancedStatus.loaded,
+              ),
+              builder: (items, physics, reverse, shrinkWrap) {
+                return ListView.separated(
+                  itemCount: 10,
+                  physics: physics,
+                  shrinkWrap: shrinkWrap,
+                  reverse: reverse,
+                  itemBuilder: (context, index) {
+                    return listCardItem(controller);
+                  },
+                  separatorBuilder: (context, index) {
+                    return SizedBox(
+                      height: 10,
+                    );
+                  },
+                );
+              },
+            ),
           ],
         ),
       );
@@ -555,7 +614,7 @@ class HomeView extends StatelessWidget {
     return Container(
       width: Get.width,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColor.primaryColor,
         borderRadius: BorderRadius.only(
             topLeft: Radius.circular(18), topRight: Radius.circular(18)),
       ),

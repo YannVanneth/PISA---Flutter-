@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:pisa/features/authentication/views/login_screen.dart';
+import 'package:pisa/routes/app_routes.dart';
+import 'package:pisa/routes/screen_routes.dart';
 import 'package:pisa/translations/pisa_localizations.dart';
 
-// var item;
+import 'features/authentication/views/login_screen.dart';
 
 void main() => runApp(GetMaterialApp(
       home: const PISAapp(),
       translations: PISATranslations(),
       locale: PISATranslations.locale,
-
+      initialRoute: RoutesName.login,
+      getPages: appRoutes,
     ));
 
 class PISAapp extends StatefulWidget {
@@ -21,8 +23,8 @@ class PISAapp extends StatefulWidget {
 class _PISAappState extends State<PISAapp> {
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      home: LoginScreen(),
+    return Scaffold(
+      body: LoginScreen(),
     );
   }
 }
