@@ -205,7 +205,7 @@ class HomeView extends StatelessWidget {
       );
     }
 
-    Widget listCard({double width = 139, double height = 130}) {
+    Widget listCard({double width = 120, double height = 140}) {
       return Bounceable(
         onTap: () => Get.toNamed(RoutesName.details),
         child: Container(
@@ -221,6 +221,7 @@ class HomeView extends StatelessWidget {
             height: height,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 5,
               children: [
                 Expanded(
                   flex: 3,
@@ -238,19 +239,40 @@ class HomeView extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.start,
+                      spacing: 5,
                       children: [
-                        Text("Title1",
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w500,
-                            )),
                         Text(
-                          "description",
+                          "ម្ជូរសាច់គោ",
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 14,
                             fontWeight: FontWeight.w500,
+                            color: AppColor.secondaryColor,
                           ),
-                        )
+                        ),
+                        Row(
+                          children: [
+                            Icon(
+                              Icons.alarm,
+                              color: AppColor.textSecondaryColor,
+                              size: 14,
+                            ),
+                            Text(
+                              " រយៈពេល 10 នាទី",
+                              style: TextStyle(
+                                color: AppColor.textSecondaryColor,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ],
+                        ),
+                        // Text(
+                        //   "description",
+                        //   style: TextStyle(
+                        //     fontSize: 11,
+                        //     fontWeight: FontWeight.w500,
+                        //     color: AppColor.textSecondaryColor,
+                        //   ),
+                        // ),
                       ],
                     ),
                   ),
@@ -424,14 +446,14 @@ class HomeView extends StatelessWidget {
 
     Widget listCard2() {
       return Container(
-        padding: EdgeInsets.symmetric(vertical: 25),
+        padding: EdgeInsets.symmetric(vertical: 20),
         color: AppColor.secondaryColor,
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 16),
           child: Row(
             children: [
               SizedBox(
-                width: 100,
+                width: Get.width * 0.25,
                 child: Text(
                   "Khmer Food",
                   maxLines: 3,
@@ -444,7 +466,7 @@ class HomeView extends StatelessWidget {
               ),
               Expanded(
                 child: SizedBox(
-                  height: 150,
+                  height: Get.height * 0.22,
                   child: ListView.separated(
                     itemBuilder: (context, index) => listCard(),
                     separatorBuilder: (context, index) => SizedBox(
