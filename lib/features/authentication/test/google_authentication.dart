@@ -1,38 +1,79 @@
+import 'package:dio/dio.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
-class Authentication {
-  Authentication._();
+class AuthService {
+  final GoogleSignIn _googleSignIn = GoogleSignIn(
+    signInOption: SignInOption.standard,
+    scopes: ['email'],
+    clientId:
+        '131856609178-og931k22pckq207ispv595311ci5k527.apps.googleusercontent.com',
+    serverClientId:
+        '131856609178-2frfm5thrdbkm7p3u37jkbmhof5854o0.apps.googleusercontent.com',
+  );
+  final Dio _dio = Dio();
+  final _storage = const FlutterSecureStorage();
 
-  static Future<GoogleSignInAccount?> googleAuth() async {
+  final String baseUrl = "http://10.0.2.2:8000/api";
+
+  Future<bool> signInWithGoogle() async {
+    String? code;
+
     try {
-      const List<String> scopes = <String>[
-        'openid',
-        'https://www.googleapis.com/auth/userinfo.email',
-        'https://www.googleapis.com/auth/userinfo.profile',
-      ];
+      final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
+      if (googleUser == null) return false;
 
-      final GoogleSignIn googleSignIn = GoogleSignIn(
-        clientId:
-            "131856609178-e5ac9rut8puods2hjao23phh9eslv6co.apps.googleusercontent.com",
-        scopes: scopes,
-      );
+      final GoogleSignInAuthentication googleAuth =
+          await googleUser.authentication;
 
-      final GoogleSignInAccount? account = await googleSignIn.signIn();
-
-      if (account == null) {
-        print('Sign-in cancelled by user');
-        return null;
+      if (googleAuth.accessToken == null) {
+        throw Exception("Google Access Token is null");
       }
 
-      final GoogleSignInAuthentication auth = await account.authentication;
-      print('Access Token: ${auth.accessToken}');
-      print('ID Token: ${auth.idToken}');
+      var response = await _dio.post("$baseUrl/auth/google/callback",
+          data: {
+            'id_token': googleAuth.idToken,
+            'access_token': googleAuth.accessToken,
+          },
+          options: Options(
+            responseType: ResponseType.json,
+            headers: {
+              'Content-Type': 'application/json',
+            },
+          ));
 
-      return account;
-    } catch (error, stackTrace) {
-      print('Google Sign-In Error: $error');
-      print('Stack trace: $stackTrace');
-      return null;
+      if (response.statusCode == 200 && response.data['token'] != null) {
+        await _storage.write(
+            key: 'access_token', value: response.data['token']);
+        return true;
+      }
+
+      throw Exception("Failed to authenticate: ${googleAuth.idToken}");
+    } on DioException catch (e) {
+      print(
+          "Dio error: ${e.response?.statusCode} - ${e.response?.data} - client id : $code");
+      return false;
+    } catch (e) {
+      print("Unexpected error: $e");
+      return false;
     }
+  }
+
+  Future<void> logout() async {
+    await _googleSignIn.signOut();
+    await _storage.delete(key: 'access_token');
+  }
+
+  Future<String?> getToken() async {
+    return await _storage.read(key: 'access_token');
+  }
+
+  Future<Response> getSecureData(String endpoint) async {
+    final token = await getToken();
+    if (token == null) throw Exception("No authentication token found.");
+
+    _dio.options.headers["Authorization"] = "Bearer $token";
+
+    return await _dio.get("$baseUrl/$endpoint");
   }
 }

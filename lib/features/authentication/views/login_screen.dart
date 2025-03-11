@@ -93,10 +93,11 @@ class _LoginScreenState extends State<LoginScreen> {
                       onTap: () {},
                       child: Button(
                         onTap: () async {
-                          final account = await Authentication.googleAuth();
+                          final account =
+                              await AuthService().signInWithGoogle();
                           if (account != null) {
                             ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(content: Text('Signed in as ')),
+                              SnackBar(content: Text(account.toString())),
                             );
                           } else {
                             ScaffoldMessenger.of(context).showSnackBar(
