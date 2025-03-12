@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:pisa/widgets/main_button.dart';
-import 'package:pisa/widgets/text_field.dart';
-
+import 'package:pisa/widgets/pisa_text_field.dart';
 import './otp_screen.dart';
 
 class VerifyScreen extends StatelessWidget {
@@ -26,7 +25,7 @@ class VerifyScreen extends StatelessWidget {
               style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
             ),
             Text("We will send an OTP code Verication to you"),
-            TextFieldWidget(
+            PisaTextField(
                 labelText: "Enter your email or phone number",
                 icon: Icons.email),
             MainButton(
