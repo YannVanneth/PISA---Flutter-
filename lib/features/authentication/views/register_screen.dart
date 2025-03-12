@@ -35,7 +35,7 @@ class RegisterScreen extends StatelessWidget {
                 labelText: "Email or Phone Number ",
               ),
               PisaTextField(
-                icon: Icons.person,
+                icon: Icons.alternate_email,
                 labelText: "Username",
               ),
               PisaTextField(
@@ -60,8 +60,9 @@ class RegisterScreen extends StatelessWidget {
                   height: 50,
                   width: double.infinity,
                   decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12.0),
-                      color: Color(0xff00702D)),
+                    borderRadius: BorderRadius.circular(12.0),
+                    color: Color(0xff00702D),
+                  ),
                   child: Center(
                     child: Text(
                       'Register',
