@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:infinite_carousel/infinite_carousel.dart';
 import 'package:pisa/core/constants/pisa_styles.dart' as pisa_styles;
+import 'package:pisa/core/constants/pisa_styles.dart';
 import 'package:pisa/core/widgets/pisa_widgets.dart';
 import 'package:pisa/features/details/state/detail_state.dart';
 import 'package:pisa/translations/pisa_localizations.dart';
@@ -27,7 +28,10 @@ class _DetailScreenState extends State<DetailScreen> {
   Widget build(BuildContext context) {
     return GetBuilder(
       init: DetailState(),
-      builder: (controller) => Scaffold(
+      builder: (controller) {
+        var buildCarousel = _buildCarousel();
+        return Scaffold(
+          resizeToAvoidBottomInset: true,
           backgroundColor: Colors.white,
           appBar: AppBar(
             backgroundColor: Colors.white,
@@ -39,61 +43,115 @@ class _DetailScreenState extends State<DetailScreen> {
             ),
           ),
           body: SafeArea(
-            child: CustomScrollView(
-              slivers: [
-                SliverToBoxAdapter(
-                  child: _buildCarousel(),
+            child: Stack(
+              children: [
+                CustomScrollView(
+                  slivers: [
+                    SliverToBoxAdapter(
+                      child: SizedBox(
+                        height: Get.height * 0.30,
+                        child: buildCarousel,
+                      ),
+                    ),
+                    SliverToBoxAdapter(
+                      child: SizedBox(
+                        height: 20,
+                      ),
+                    ),
+                    SliverToBoxAdapter(
+                      child: _detailContents(
+                        isExpanded: controller.isExpanded,
+                        controller: controller,
+                      ),
+                    ),
+                    SliverToBoxAdapter(
+                      child: SizedBox(
+                        height: 5,
+                      ),
+                    ),
+                    SliverGrid.builder(
+                      itemCount: 10,
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 1,
+                        childAspectRatio: 6,
+                        mainAxisSpacing: 2,
+                      ),
+                      itemBuilder: (context, index) =>
+                          PisaWidgets.userComment(),
+                    ),
+                  ],
                 ),
-                SliverToBoxAdapter(
-                  child: SizedBox(
-                    height: 20,
+                Align(
+                  alignment: Alignment.bottomCenter,
+                  child: Container(
+                    color: AppColor.primaryColor,
+                    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                    child: commentwidget(),
                   ),
                 ),
-                SliverToBoxAdapter(
-                  child: _detailContents(
-                      isExpanded: controller.isExpanded,
-                      controller: controller),
-                )
               ],
-              // child: Column(
-              //   spacing: 20,
-              //   children: [
-              //     _buildCarousel(),
-              //     _detailContents(
-              //         isExpanded: controller.isExpanded,
-              //         controller: controller),
-              //   ],
-              // ),
             ),
-          )),
+          ),
+        );
+      },
     );
   }
 
+  // Widget _buildCarousel() {
+  //   return SizedBox(
+  //     height: Get.height * 0.30,
+  //     child: InfiniteCarousel.builder(
+  //       itemCount: 4,
+  //       itemExtent: 400,
+  //       center: true,
+  //       anchor: 0.5, // Ensure it's within the correct range
+  //       velocityFactor: 0.8,
+  //       onIndexChanged: (index) {},
+  //       controller: controller,
+  //       axisDirection: Axis.horizontal,
+  //       loop: true,
+  //       physics: const AlwaysScrollableScrollPhysics(),
+  //       itemBuilder: (context, itemIndex, realIndex) {
+  //         return KeyedSubtree(
+  //           key: ValueKey(realIndex),
+  //           child: _carouselCartItem(child: _detailFigures()),
+  //         );
+  //       },
+  //     ),
+  //   );
+  // }
   Widget _buildCarousel() {
-    return SizedBox(
-      height: Get.height * 0.30,
-      child: InfiniteCarousel.builder(
-        itemCount: 4,
-        itemExtent: 400,
-        center: true,
-        anchor: 0.0,
-        velocityFactor: 0.8,
-        onIndexChanged: (index) {},
-        controller: controller,
-        axisDirection: Axis.horizontal,
-        loop: true,
-        physics: AlwaysScrollableScrollPhysics(),
-        itemBuilder: (context, itemIndex, realIndex) {
-          return _carouselCartItem(child: _detailFigures());
-        },
-      ),
+    return Column(
+      // Ensuring Expanded is inside a Flex widget
+      children: [
+        Expanded(
+          child: InfiniteCarousel.builder(
+            itemCount: 4,
+            itemExtent: Get.width * 0.95,
+            center: true,
+            anchor: 0.5,
+            velocityFactor: 0.6,
+            onIndexChanged: (index) {},
+            controller: controller,
+            axisDirection: Axis.horizontal,
+            loop: true,
+            physics: const AlwaysScrollableScrollPhysics(),
+            itemBuilder: (context, itemIndex, realIndex) {
+              return KeyedSubtree(
+                key: ValueKey(realIndex),
+                child: _carouselCartItem(child: _detailFigures()),
+              );
+            },
+          ),
+        ),
+      ],
     );
   }
 
   Widget _carouselCartItem({required Widget? child}) {
     return Container(
-      width: double.infinity,
-      margin: EdgeInsets.symmetric(horizontal: 5),
+      width: Get.width,
+      margin: EdgeInsets.symmetric(horizontal: 16),
       decoration: BoxDecoration(
         image: DecorationImage(
             image: NetworkImage(dataURL[0]['food-01']), fit: BoxFit.cover),
@@ -152,7 +210,11 @@ class _DetailScreenState extends State<DetailScreen> {
             width: Get.width / 2,
             child: Text(
               title,
-              style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                fontSize: 28,
+                fontWeight: FontWeight.bold,
+                color: AppColor.secondaryColor,
+              ),
             ),
           ),
           rightSection(),
@@ -163,22 +225,26 @@ class _DetailScreenState extends State<DetailScreen> {
     Widget bodySection() {
       Widget contentSection() {
         Widget descriptions() {
-          return RichReadMoreText(
-            TextSpan(text: description),
-            settings: LengthModeSettings(
-                trimExpandedText: "detail_seeless".tr,
-                trimCollapsedText: "detail_seemore".tr,
-                onPressReadLess: () => controller.toggleExpanded(),
-                onPressReadMore: () => controller.toggleExpanded(),
-                lessStyle: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
-                    color: pisa_styles.AppColor.secondaryColor),
-                moreStyle: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
-                    color: pisa_styles.AppColor.secondaryColor),
-                trimLength: Get.locale == Language.english.lang ? 140 : 160),
+          return Container(
+            width: Get.width,
+            padding: EdgeInsets.symmetric(horizontal: 16),
+            child: RichReadMoreText(
+              TextSpan(text: description),
+              settings: LengthModeSettings(
+                  trimExpandedText: "detail_seeless".tr,
+                  trimCollapsedText: "detail_seemore".tr,
+                  onPressReadLess: () => controller.toggleExpanded(),
+                  onPressReadMore: () => controller.toggleExpanded(),
+                  lessStyle: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                      color: pisa_styles.AppColor.secondaryColor),
+                  moreStyle: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                      color: pisa_styles.AppColor.secondaryColor),
+                  trimLength: Get.locale == Language.english.lang ? 140 : 160),
+            ),
           );
         }
 
@@ -245,7 +311,10 @@ class _DetailScreenState extends State<DetailScreen> {
                   ),
                   Text(
                     "detail_cooking_instructions".tr,
-                    style: TextStyle(fontSize: 22),
+                    style: TextStyle(
+                      fontSize: 22,
+                      color: AppColor.secondaryColor,
+                    ),
                   ),
                 ],
               ),
@@ -272,7 +341,7 @@ class _DetailScreenState extends State<DetailScreen> {
                           children: [
                             Text("Step ${index + 1}"),
                             SizedBox(
-                              width: Get.width * 0.7,
+                              width: Get.width * 0.68,
                               child: Text(
                                   "ត្រីផ្លាធូ យកចេញក្បាល និងពោះ រួចលាងទឹកឱ្យស្អាត។ អាចចំហុយ ឬអាំងត្រីឱ្យឆ្អិន។ ខ្ទឹមស និងម្ទេសចិញ្ច្រាំឱ្យម៉ត់។​ យកកាពិទៅអាំង ឬដុតឱ្យមានក្លិនឈ្ងុយ។ ក្នុងចានធំមួយ ដាក់កាពិ ខ្ទឹមស ម្ទេស ស្ករស ទឹកត្រី និងទឹកក្រូចឆ្មារ រួចកូរឱ្យសព្វចូលគ្នា។ ភ្លក្សរសជាតិ និងកែសម្រួលតាមចំណូលចិត្ត។ ដាក់ត្រីផ្លាធូដែលបានចំហុយ ឬអាំងរួចចូលក្នុងចានទឹកជ្រលក់ រួចលាយថ្នមៗដើម្បីកុំឱ្យត្រីបែក។ "),
                             )
@@ -294,54 +363,6 @@ class _DetailScreenState extends State<DetailScreen> {
                       position: MarkerPosition.left,
                     ),
                   ),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: 10,
-                    children: [
-                      Text(
-                        "Rating",
-                        style: TextStyle(fontSize: 22),
-                      ),
-                      RatingBar.builder(
-                        initialRating: 3,
-                        itemCount: 5,
-                        itemBuilder: (context, index) {
-                          switch (index) {
-                            case 0:
-                              return Icon(
-                                Icons.sentiment_very_dissatisfied,
-                                color: Colors.red,
-                              );
-                            case 1:
-                              return Icon(
-                                Icons.sentiment_dissatisfied,
-                                color: Colors.redAccent,
-                              );
-                            case 2:
-                              return Icon(
-                                Icons.sentiment_neutral,
-                                color: Colors.amber,
-                              );
-                            case 3:
-                              return Icon(
-                                Icons.sentiment_satisfied,
-                                color: Colors.lightGreen,
-                              );
-                            case 4:
-                              return Icon(
-                                Icons.sentiment_very_satisfied,
-                                color: Colors.green,
-                              );
-                          }
-
-                          return Icon(Icons.sentiment_neutral);
-                        },
-                        onRatingUpdate: (rating) {
-                          throw (rating);
-                        },
-                      )
-                    ],
-                  )
                 ],
               )
             ],
@@ -398,6 +419,57 @@ class _DetailScreenState extends State<DetailScreen> {
       return contentSection();
     }
 
+    Widget rating() {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 10,
+        children: [
+          Text(
+            "Rating",
+            style: TextStyle(fontSize: 22),
+          ),
+          RatingBar.builder(
+            initialRating: 3,
+            itemCount: 5,
+            itemBuilder: (context, index) {
+              switch (index) {
+                case 0:
+                  return Icon(
+                    Icons.sentiment_very_dissatisfied,
+                    color: Colors.red,
+                  );
+                case 1:
+                  return Icon(
+                    Icons.sentiment_dissatisfied,
+                    color: Colors.redAccent,
+                  );
+                case 2:
+                  return Icon(
+                    Icons.sentiment_neutral,
+                    color: Colors.amber,
+                  );
+                case 3:
+                  return Icon(
+                    Icons.sentiment_satisfied,
+                    color: Colors.lightGreen,
+                  );
+                case 4:
+                  return Icon(
+                    Icons.sentiment_very_satisfied,
+                    color: Colors.green,
+                  );
+              }
+
+              return Icon(Icons.sentiment_neutral);
+            },
+            onRatingUpdate: (rating) {
+              throw (rating);
+            },
+          )
+        ],
+      );
+    }
+
     Widget lowerSection() {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -408,36 +480,38 @@ class _DetailScreenState extends State<DetailScreen> {
             style: TextStyle(fontSize: 18),
           ),
           SizedBox(
-            height: Get.height * 0.22,
-            child: ListView.separated(
-              itemBuilder: (context, index) => PisaWidgets.userComment(),
-              itemCount: 100,
-              separatorBuilder: (context, index) => SizedBox(
-                height: 15,
+            height: Get.height,
+            child: Expanded(
+              child: ListView.separated(
+                itemBuilder: (context, index) => PisaWidgets.userComment(),
+                itemCount: 10,
+                separatorBuilder: (context, index) => SizedBox(
+                  height: 15,
+                ),
               ),
             ),
           ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              SizedBox(
-                width: Get.width - 80,
-                height: 50,
-                child: Padding(
-                  padding: EdgeInsets.only(bottom: 0),
-                  child: TextField(
-                    decoration: InputDecoration(
-                      hintText: "detail_comment".tr,
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              Icon(Icons.comment),
-            ],
-          )
+          // Row(
+          //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          //   children: [
+          //     SizedBox(
+          //       width: Get.width - 80,
+          //       height: 50,
+          //       child: Padding(
+          //         padding: EdgeInsets.only(bottom: 0),
+          //         child: TextField(
+          //           decoration: InputDecoration(
+          //             hintText: "detail_comment".tr,
+          //             border: OutlineInputBorder(
+          //               borderRadius: BorderRadius.circular(6),
+          //             ),
+          //           ),
+          //         ),
+          //       ),
+          //     ),
+          //     Icon(Icons.comment),
+          //   ],
+          // ),
         ],
       );
     }
@@ -452,12 +526,52 @@ class _DetailScreenState extends State<DetailScreen> {
         children: [
           titleSection(),
           bodySection(),
+          rating(),
           Divider(),
-          lowerSection(),
+          // lowerSection(),
         ],
       ),
     );
   }
+}
+
+Widget commentwidget() {
+  return Row(
+    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    children: [
+      SizedBox(
+        width: Get.width - 80,
+        height: 50,
+        child: Padding(
+          padding: EdgeInsets.only(bottom: 0),
+          child: TextField(
+            decoration: InputDecoration(
+              hintText: "detail_comment".tr,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(6),
+                borderSide: BorderSide(
+                  width: 1,
+                  color: AppColor.textSecondaryColor,
+                ),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(6),
+                borderSide: BorderSide(
+                  width: 1,
+                  color: AppColor.secondaryColor,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+      Icon(
+        Icons.send,
+        size: 32,
+        color: AppColor.secondaryColor,
+      ),
+    ],
+  );
 }
 
 List<Map<String, dynamic>> dataURL = [
