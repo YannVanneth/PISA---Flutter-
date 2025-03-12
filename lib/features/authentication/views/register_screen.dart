@@ -1,7 +1,8 @@
 import 'package:bouncing_widget/bouncing_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:pisa/widgets/text_field.dart';
+import 'package:pisa/widgets/pisa_image_picker.dart';
+import 'package:pisa/widgets/pisa_text_field.dart';
 
 import './verify_screen.dart';
 
@@ -20,41 +21,28 @@ class RegisterScreen extends StatelessWidget {
           child: Column(
             spacing: 20,
             children: [
-              GestureDetector(
-                onTap: () async {
-                  final ImagePicker picker = ImagePicker();
-                  final XFile? image =
-                      await picker.pickImage(source: ImageSource.gallery);
-                  if (image != null) {
-                    // Handle the selected image
-                  }
-                },
-                child: CircleAvatar(
-                  maxRadius: 60,
-                  child: Icon(Icons.camera_alt, size: 40),
-                ),
-              ),
-              TextFieldWidget(
+              PisaImagePicker(),
+              PisaTextField(
                 icon: Icons.person,
                 labelText: "First Name",
               ),
-              TextFieldWidget(
+              PisaTextField(
                 icon: Icons.person,
                 labelText: "Last Name",
               ),
-              TextFieldWidget(
+              PisaTextField(
                 icon: Icons.email,
                 labelText: "Email or Phone Number ",
               ),
-              TextFieldWidget(
+              PisaTextField(
                 icon: Icons.person,
                 labelText: "Username",
               ),
-              TextFieldWidget(
+              PisaTextField(
                 icon: Icons.lock,
                 labelText: "Password",
               ),
-              TextFieldWidget(
+              PisaTextField(
                 icon: Icons.lock,
                 labelText: "Re-type Password",
               ),

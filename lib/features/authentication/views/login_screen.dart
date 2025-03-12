@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 import 'package:pisa/features/home_screen/views/home_view.dart';
 import 'package:pisa/widgets/button.dart';
 import 'package:pisa/widgets/main_button.dart';
-import 'package:pisa/widgets/text_field.dart';
+import 'package:pisa/widgets/pisa_text_field.dart';
 
 // import './create_new_password.dart';
 import '../controllers/google_authentication.dart';
@@ -49,9 +49,10 @@ class _LoginScreenState extends State<LoginScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 24.0),
                 child: Column(
                   children: [
-                    TextFieldWidget(labelText: "Email", icon: Icons.email),
+                    PisaTextField(
+                        labelText: "Username", icon: Icons.alternate_email),
                     SizedBox(height: 20),
-                    TextFieldWidget(labelText: "Password", icon: Icons.lock),
+                    PisaTextField(labelText: "Password", icon: Icons.lock),
                     SizedBox(
                       height: 20,
                     ),
