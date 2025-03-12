@@ -82,7 +82,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
     if (isEmailValid && isPasswordValid) {
       // Proceed with login
-      Get.off(HomeView());
+      Get.toNamed('/navigation');
     }
   }
 
