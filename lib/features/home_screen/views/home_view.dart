@@ -158,7 +158,7 @@ class HomeView extends StatelessWidget {
     Widget carouselFoodCard(
         {required String imageURL, String title = "សម្លកកូរ"}) {
       return SizedBox(
-        height: 300,
+        height: Get.height *0.3,
         child: Stack(
           children: [
             SoftEdgeBlur(
@@ -182,7 +182,7 @@ class HomeView extends StatelessWidget {
               ],
               child: CachedNetworkImage(
                 imageUrl: controller.imgurl.value,
-                height: 300,
+                height: Get.height * 0.3,
                 width: Get.width,
                 fit: BoxFit.cover,
               ),
@@ -213,7 +213,7 @@ class HomeView extends StatelessWidget {
           decoration: BoxDecoration(
             color: AppColor.primaryColor,
             borderRadius: BorderRadius.all(
-              Radius.circular(10),
+              Radius.circular(5),
             ),
           ),
           child: SizedBox(
@@ -257,10 +257,22 @@ class HomeView extends StatelessWidget {
                               size: 14,
                             ),
                             Text(
-                              " រយៈពេល 10 នាទី",
+                              " 10 នាទី",
                               style: TextStyle(
                                 color: AppColor.textSecondaryColor,
                                 fontSize: 12,
+                              ),
+                            ),
+                            Expanded(
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.end,
+                                children: [
+                                  Icon(
+                                    Icons.arrow_forward_ios_sharp,
+                                    color: AppColor.secondaryColor,
+                                    size: 14,
+                                  ),
+                                ],
                               ),
                             ),
                           ],
@@ -665,7 +677,7 @@ class HomeView extends StatelessWidget {
 }
 
 List<String> carousel = [
-  "https://i.pinimg.com/736x/a5/ca/8b/a5ca8b9e87534889376785579a280c32.jpg",
-  "https://i.pinimg.com/736x/aa/8f/6a/aa8f6ac5e9494aaeba3362e286d0a1fd.jpg",
-  "https://i.pinimg.com/736x/e0/f3/8d/e0f38d50bff326447e931b35e3aaba0c.jpg",
+  "https://mysiemreaptours.com/wp-content/uploads/2024/08/15-Must-Try-Khmer-Recipes-That-Will-Make-Your-Taste-Buds-Dance.jpg",
+  "https://restaurant-siemreap.com/wp-content/uploads/2019/03/khmer-food.jpg",
+  "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/10/8a/b0/49/shrim-crispy-noodle-salad.jpg?w=900&h=500&s=1",
 ];

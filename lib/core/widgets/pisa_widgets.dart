@@ -15,63 +15,67 @@ class PisaWidgets {
     isLoved = false,
     isReply = false,
   }) {
-    return Row(
-      spacing: 8,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Stack(
-          children: [
-            AnimatedAvatarStack(
-              width: size,
-              height: size,
-              avatars: [NetworkImage(imagesURL)],
-            ),
-            if (!isVerify)
-              Positioned(
-                  top: 0,
-                  right: 0,
-                  child: Container(
-                    decoration: BoxDecoration(
-                        color: Colors.white, shape: BoxShape.circle),
-                    child: Icon(
-                      Icons.verified,
-                      size: 18,
-                      color: Colors.blue,
-                    ),
-                  ))
-          ],
-        ),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              spacing: 5,
-              children: [
-                Text(
-                  "Username",
-                  style: TextStyle(fontWeight: FontWeight.bold),
-                ),
-                Text(
-                  createdAt,
-                  style: TextStyle(
-                    color: Colors.grey,
-                    fontSize: 12,
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 2,horizontal: 16),
+      child: Row(
+        spacing: 8,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Stack(
+            clipBehavior: Clip.none,
+            children: [
+              AnimatedAvatarStack(
+                width: size,
+                height: size,
+                avatars: [NetworkImage(imagesURL)],
+              ),
+              if (!isVerify)
+                Positioned(
+                    top: 0,
+                    right: 0,
+                    child: Container(
+                      decoration: BoxDecoration(
+                          color: Colors.white, shape: BoxShape.circle),
+                      child: Icon(
+                        Icons.verified,
+                        size: 18,
+                        color: Colors.blue,
+                      ),
+                    ))
+            ],
+          ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                spacing: 5,
+                children: [
+                  Text(
+                    "Username",
+                    style: TextStyle(fontWeight: FontWeight.bold),
                   ),
-                ),
-              ],
-            ),
-            Text("comment"),
-            Row(
-              children: [
-                isLiked
-                    ? Icon(Icons.favorite_border, color: Colors.red)
-                    : Icon(Icons.favorite_border),
-                isReply ? Icon(Icons.reply) : Icon(Icons.reply_all),
-              ],
-            )
-          ],
-        ),
-      ],
+                  Text(
+                    createdAt,
+                    style: TextStyle(
+                      color: Colors.grey,
+                      fontSize: 12,
+                    ),
+                  ),
+                ],
+              ),
+              Text("comment"),
+              Row(
+                children: [
+                  isLiked
+                      ? Icon(Icons.favorite_border, color: Colors.red)
+                      : Icon(Icons.favorite_border),
+                  isReply ? Icon(Icons.reply) : Icon(Icons.reply_all),
+                ],
+              )
+            ],
+          ),
+        ],
+      ),
     );
   }
 
