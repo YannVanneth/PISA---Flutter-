@@ -12,5 +12,5 @@ class RoutesName {
   static const wistlist = '/wistlist';
   static const updateinfo = '/updateinfo';
   static const verify = '/verify';
-  
+
 }
