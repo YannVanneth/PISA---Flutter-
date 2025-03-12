@@ -64,16 +64,21 @@ class _DetailScreenState extends State<DetailScreen> {
                         controller: controller,
                       ),
                     ),
-                    //               SliverGrid.builder(
-                    //                 itemCount: 10,
-                    //                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    //                     crossAxisCount: 1,
-                    //                     childAspectRatio: 0.2,
-                    //                     crossAxisSpacing: 10,
-                    // mainAxisSpacing: 10,
-                    //                     ),
-                    //                 itemBuilder: (context, index) => PisaWidgets.userComment(),
-                    //               ),
+                    SliverToBoxAdapter(
+                      child: SizedBox(
+                        height: 5,
+                      ),
+                    ),
+                    SliverGrid.builder(
+                      itemCount: 10,
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 1,
+                        childAspectRatio: 6,
+                        mainAxisSpacing: 2,
+                      ),
+                      itemBuilder: (context, index) =>
+                          PisaWidgets.userComment(),
+                    ),
                   ],
                 ),
                 Align(
@@ -122,10 +127,10 @@ class _DetailScreenState extends State<DetailScreen> {
         Expanded(
           child: InfiniteCarousel.builder(
             itemCount: 4,
-            itemExtent: 400,
+            itemExtent: Get.width * 0.95,
             center: true,
             anchor: 0.5,
-            velocityFactor: 0.8,
+            velocityFactor: 0.6,
             onIndexChanged: (index) {},
             controller: controller,
             axisDirection: Axis.horizontal,
@@ -523,7 +528,7 @@ class _DetailScreenState extends State<DetailScreen> {
           bodySection(),
           rating(),
           Divider(),
-          lowerSection(),
+          // lowerSection(),
         ],
       ),
     );
@@ -544,12 +549,27 @@ Widget commentwidget() {
               hintText: "detail_comment".tr,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(6),
+                borderSide: BorderSide(
+                  width: 1,
+                  color: AppColor.textSecondaryColor,
+                ),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(6),
+                borderSide: BorderSide(
+                  width: 1,
+                  color: AppColor.secondaryColor,
+                ),
               ),
             ),
           ),
         ),
       ),
-      Icon(Icons.comment),
+      Icon(
+        Icons.send,
+        size: 32,
+        color: AppColor.secondaryColor,
+      ),
     ],
   );
 }
