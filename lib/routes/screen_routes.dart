@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:pisa/features/authentication/views/login_screen.dart';
 import 'package:pisa/features/bottom_nav/nav_screen.dart';
 import 'package:pisa/features/details/detail_screen.dart';
 import 'package:pisa/features/filter_screen/filter_screen.dart';
@@ -16,4 +17,5 @@ var appRoutes = [
   GetPage(name: RoutesName.filterscreen, page: () => FilterScreen()),
   GetPage(name: RoutesName.navigation, page: () => NavigationBarScreen()),
   GetPage(name: RoutesName.wistlist, page: () => WistlistScreen()),
+  GetPage(name: RoutesName.login, page: () => LoginScreen()),
 ];
