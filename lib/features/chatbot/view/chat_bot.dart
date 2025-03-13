@@ -49,7 +49,7 @@ class ChatView extends GetView<ChatbotController> {
                   itemBuilder: (_, int index) {
                     if (!controller.isChatStarted.value) {
                       return Container(
-                        height: Get.height * 0.85,
+                        height: Get.height * 0.80,
                         padding: EdgeInsets.symmetric(horizontal: 20),
                         child: Column(
                           spacing: 10,
