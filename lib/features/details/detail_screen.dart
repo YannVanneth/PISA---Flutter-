@@ -69,20 +69,24 @@ class _DetailScreenState extends State<DetailScreen> {
                         height: 5,
                       ),
                     ),
-                    SliverGrid.builder(
-                      itemCount: 10,
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 1,
-                        childAspectRatio: 6,
-                        mainAxisSpacing: 2,
+                    SliverPadding(
+                      padding: EdgeInsets.only(bottom: Get.height * 0.07),
+                      sliver: SliverGrid.builder(
+                        itemCount: 10,
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 1,
+                          childAspectRatio: 4.5,
+                          mainAxisSpacing: 2,
+                        ),
+                        itemBuilder: (context, index) =>
+                            PisaWidgets.userComment(),
                       ),
-                      itemBuilder: (context, index) =>
-                          PisaWidgets.userComment(),
                     ),
                   ],
                 ),
                 Align(
                   alignment: Alignment.bottomCenter,
+
                   child: Container(
                     color: AppColor.primaryColor,
                     padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
@@ -541,7 +545,7 @@ Widget commentwidget() {
     children: [
       SizedBox(
         width: Get.width - 80,
-        height: 50,
+        height: Get.height * 0.07,
         child: Padding(
           padding: EdgeInsets.only(bottom: 0),
           child: TextField(
