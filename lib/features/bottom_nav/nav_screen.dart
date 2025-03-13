@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pisa/core/constants/pisa_styles.dart';
 import 'package:pisa/features/chatbot/view/chat_bot.dart';
-import 'package:pisa/features/details/detail_screen.dart';
 import 'package:pisa/features/home_screen/views/home_view.dart';
+import 'package:pisa/features/settings/setting_screen.dart';
 import 'package:pisa/features/wistlist_screen/wistlist_screen.dart';
 
 import 'controller/nav_controller.dart';
@@ -23,7 +23,7 @@ class _NavigationBarScreenState extends State<NavigationBarScreen> {
     HomeView(),
     WistlistScreen(),
     ChatView(),
-    DetailScreen(),
+    SettingScreen(),
   ];
 
   final Color _inactiveColor = AppColor.secondaryColor;
@@ -48,9 +48,9 @@ class _NavigationBarScreenState extends State<NavigationBarScreen> {
       tabColor: Colors.red,
     ),
     TabData(
-      key: const Key("Settings"),
-      iconData: Icons.settings,
-      title: "Settings",
+      key: const Key("Account"),
+      iconData: Icons.person,
+      title: "Account",
       tabColor: Colors.red,
     ),
   ];
