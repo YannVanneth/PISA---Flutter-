@@ -8,7 +8,7 @@ import 'package:pisa/widgets/main_button.dart';
 import 'package:pisa/widgets/text_field.dart';
 
 // import './create_new_password.dart';
-import '../test/google_authentication.dart';
+import '../controllers/google_authentication.dart';
 import './register_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -93,10 +93,11 @@ class _LoginScreenState extends State<LoginScreen> {
                       onTap: () {},
                       child: Button(
                         onTap: () async {
-                          final account = await Authentication.googleAuth();
-                          if (account != null) {
+                          final account =
+                              await AuthService().signInWithGoogle();
+                          if (!account) {
                             ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(content: Text('Signed in as ')),
+                              SnackBar(content: Text(account.toString())),
                             );
                           } else {
                             ScaffoldMessenger.of(context).showSnackBar(
