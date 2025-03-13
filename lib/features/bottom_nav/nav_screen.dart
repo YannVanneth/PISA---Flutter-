@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:cuberto_bottom_bar/cuberto_bottom_bar.dart';
 import 'package:pisa/core/constants/pisa_styles.dart';
 import 'package:pisa/features/details/detail_screen.dart';
-import 'package:pisa/features/filter_screen/filter_screen.dart';
 import 'package:pisa/features/home_screen/views/home_view.dart';
 import 'package:pisa/features/wistlist_screen/wistlist_screen.dart';
 
@@ -25,47 +23,35 @@ class _NavigationBarScreenState extends State<NavigationBarScreen> {
     DetailScreen(),
   ];
 
-  final Color _inactiveColor = AppColor.secondaryColor;
-
-  final List<TabData> tabs = [
-    TabData(
-      key: const Key("Home"),
-      iconData: Icons.home,
-      title: "Home",
-      tabColor: Colors.blue,
-    ),
-    TabData(
-      key: const Key("wistlist"),
-      iconData: Icons.favorite,
-      title: "Favorite",
-      tabColor: Colors.green,
-    ),
-    TabData(
-      key: const Key("Detail"),
-      iconData: Icons.details,
-      title: "Detail",
-      tabColor: Colors.red,
-    ),
-  ];
-
   @override
   Widget build(BuildContext context) {
     return Obx(
       () => Scaffold(
-        body: PageView(
-          controller: navController.pageController,
-          onPageChanged: (index) => navController.currentIndex.value = index,
+        body: IndexedStack(
+          index: navController.currentIndex.value,
           children: screens,
         ),
-        bottomNavigationBar: CubertoBottomBar(
-          key: const Key("BottomBar"),
-          inactiveIconColor: _inactiveColor,
-          tabStyle: CubertoTabStyle.styleNormal,
-          selectedTab: navController.currentIndex.value,
-          tabs: tabs,
-          onTabChangedListener: (position, title, color) {
-            navController.changePage(position);
-          },
+        bottomNavigationBar: BottomNavigationBar(
+          currentIndex: navController.currentIndex.value,
+          onTap: (index) => navController.changePage(index),
+          type: BottomNavigationBarType.fixed,
+          backgroundColor: Colors.white,
+          selectedItemColor: AppColor.secondaryColor,
+          unselectedItemColor: Colors.grey,
+          items: const [
+            BottomNavigationBarItem(
+              icon: Icon(Icons.home),
+              label: 'Home',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.favorite),
+              label: 'Favorite',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.settings),
+              label: 'Settings',
+            ),
+          ],
         ),
       ),
     );

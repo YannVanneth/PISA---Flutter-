@@ -5,9 +5,17 @@ import '../../home_screen/views/home_view.dart';
 import 'google_authentication.dart';
 
 class LoginScreenController extends GetxController {
-  final emailController = TextEditingController().obs;
-  final passwordController = TextEditingController().obs;
-  var passwordObsecure = true.obs;
+  var emailController =
+      TextEditingController().obs; // Rx<TextEditingController>
+  var passwordController =
+      TextEditingController().obs; // Rx<TextEditingController>
+  var firstNameController = TextEditingController().obs;
+  var lastNameController = TextEditingController().obs;
+  var passwordObsecure = true.obs; // RxBool
+  var emailError = ''.obs; // RxString
+  var passwordError = ''.obs; // RxString (fixed from String? .obs)
+  var firstNameError = ''.obs;
+  var lastNameError = ''.obs;
 
   void togglePasswordVisibility() {
     passwordObsecure.value = !passwordObsecure.value;
@@ -20,7 +28,6 @@ class LoginScreenController extends GetxController {
   Future<void> loginWithGoogle() async {
     try {
       final account = await AuthService().signInWithGoogle();
-
       if (account) {
         Get.offAll(() => HomeView());
       } else {
@@ -34,7 +41,6 @@ class LoginScreenController extends GetxController {
   Future<void> loginWithFacebook() async {
     try {
       final account = await AuthService().loginWithFacebook();
-
       if (account) {
         Get.offAll(() => HomeView());
       } else {
@@ -42,6 +48,76 @@ class LoginScreenController extends GetxController {
       }
     } catch (e) {
       Get.snackbar('Error', e.toString());
+    }
+  }
+
+  bool validateEmail() {
+    if (emailController.value.text.isEmpty) {
+      emailError.value = "Email cannot be empty";
+      return false;
+    } else if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
+        .hasMatch(emailController.value.text)) {
+      emailError.value = "Enter a valid email address";
+      return false;
+    }
+    emailError.value = ''; // Use empty string for no error
+    return true;
+  }
+
+  bool validateLastName() {
+    if (lastNameController.value.text.isEmpty) {
+      lastNameError.value = "Last name is empty";
+      return false;
+    } else if (RegExp(r'^[0-9]+$').hasMatch(lastNameController.value.text)) {
+      lastNameError.value = "Last name cannot be a number";
+      return false;
+    } else if (lastNameController.value.text.length < 2) {
+      lastNameError.value = "Last name must be at least 2 characters";
+      return false;
+    }
+    lastNameError.value = '';
+    return true;
+  }
+
+  bool validateFirstName() {
+    if (firstNameController.value.text.isEmpty) {
+      lastNameError.value = "Last name is empty";
+      return false;
+    } else if (RegExp(r'^[0-9]+$').hasMatch(firstNameController.value.text)) {
+      firstNameError.value = "Last name cannot be a number";
+      return false;
+    } else if (lastNameController.value.text.length < 2 &&
+        RegExp(r'^[a-z]+$').hasMatch(firstNameController.value.text)) {
+      firstNameError.value = "Last name must be at least 2 characters";
+      return false;
+    }
+    firstNameError.value = '';
+    return true;
+  }
+
+  bool validatePassword() {
+    if (passwordController.value.text.isEmpty) {
+      passwordError.value = "Password cannot be empty";
+      return false;
+    } else if (passwordController.value.text.length < 6) {
+      passwordError.value = "Password must be at least 6 characters";
+      return false;
+    }
+    passwordError.value = ''; // Use empty string for no error
+    return true;
+  }
+
+  void handleLogin() {
+    // Clear previous errors
+    emailError.value = '';
+    passwordError.value = '';
+
+    bool isEmailValid = validateEmail();
+    bool isPasswordValid = validatePassword();
+
+    if (isEmailValid && isPasswordValid) {
+      // Proceed with login
+      Get.toNamed('/navigation');
     }
   }
 }
