@@ -2,6 +2,8 @@ import 'package:get/get.dart';
 import 'package:pisa/features/authentication/binding/login_screen_binding.dart';
 import 'package:pisa/features/authentication/views/login_screen.dart';
 import 'package:pisa/features/bottom_nav/nav_screen.dart';
+import 'package:pisa/features/chatbot/binding/chatbot_binding.dart';
+import 'package:pisa/features/chatbot/view/chat_bot.dart';
 import 'package:pisa/features/details/detail_screen.dart';
 import 'package:pisa/features/filter_screen/filter_screen.dart';
 import 'package:pisa/features/home_screen/views/home_view.dart';
@@ -18,6 +20,11 @@ var appRoutes = [
   GetPage(name: RoutesName.filterscreen, page: () => FilterScreen()),
   GetPage(name: RoutesName.navigation, page: () => NavigationBarScreen()),
   GetPage(name: RoutesName.wistlist, page: () => WistlistScreen()),
+  GetPage(
+    name: RoutesName.chat,
+    page: () => ChatView(),
+    binding: ChatbotBinding(),
+  ),
   GetPage(
     name: RoutesName.login,
     page: () => LoginScreen(),
