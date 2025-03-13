@@ -34,30 +34,30 @@ class RegisterScreen extends StatelessWidget {
                   child: Icon(Icons.camera_alt, size: 40),
                 ),
               ),
-              TextFieldWidget(
-                icon: Icons.person,
-                labelText: "First Name",
-              ),
-              TextFieldWidget(
-                icon: Icons.person,
-                labelText: "Last Name",
-              ),
-              TextFieldWidget(
-                icon: Icons.email,
-                labelText: "Email or Phone Number ",
-              ),
-              TextFieldWidget(
-                icon: Icons.person,
-                labelText: "Username",
-              ),
-              TextFieldWidget(
-                icon: Icons.lock,
-                labelText: "Password",
-              ),
-              TextFieldWidget(
-                icon: Icons.lock,
-                labelText: "Re-type Password",
-              ),
+              // TextFieldWidget(
+              //   icon: Icons.person,
+              //   labelText: "First Name",
+              // ),
+              // TextFieldWidget(
+              //   icon: Icons.person,
+              //   labelText: "Last Name",
+              // ),
+              // TextFieldWidget(
+              //   icon: Icons.email,
+              //   labelText: "Email or Phone Number ",
+              // ),
+              // TextFieldWidget(
+              //   icon: Icons.person,
+              //   labelText: "Username",
+              // ),
+              // TextFieldWidget(
+              //   icon: Icons.lock,
+              //   labelText: "Password",
+              // ),
+              // TextFieldWidget(
+              //   icon: Icons.lock,
+              //   labelText: "Re-type Password",
+              // ),
               BouncingWidget(
                 scaleFactor: .4,
                 duration: Duration(milliseconds: 10),
