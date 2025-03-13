@@ -1,6 +1,5 @@
 import 'package:bouncing_widget/bouncing_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:pisa/widgets/pisa_image_picker.dart';
 import 'package:pisa/widgets/pisa_text_field.dart';
 
@@ -60,9 +59,8 @@ class RegisterScreen extends StatelessWidget {
                   height: 50,
                   width: double.infinity,
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(12.0),
-                    color: Color(0xff00702D),
-                  ),
+                      borderRadius: BorderRadius.circular(12.0),
+                      color: Color(0xff00702D)),
                   child: Center(
                     child: Text(
                       'Register',

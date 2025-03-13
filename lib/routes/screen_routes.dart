@@ -1,8 +1,5 @@
 import 'package:get/get.dart';
 import 'package:pisa/features/authentication/views/login_screen.dart';
-import 'package:pisa/features/authentication/views/setting_screen.dart';
-import 'package:pisa/features/authentication/views/update_information.dart';
-import 'package:pisa/features/authentication/views/verify_screen.dart';
 import 'package:pisa/features/bottom_nav/nav_screen.dart';
 import 'package:pisa/features/details/detail_screen.dart';
 import 'package:pisa/features/filter_screen/filter_screen.dart';
@@ -12,6 +9,11 @@ import 'package:pisa/features/search_screen/search_screen.dart';
 import 'package:pisa/features/wistlist_screen/wistlist_screen.dart';
 import 'package:pisa/routes/app_routes.dart';
 
+import '../features/authentication/binding/login_screen_binding.dart';
+import '../features/authentication/views/setting_screen.dart';
+import '../features/authentication/views/update_information.dart';
+import '../features/authentication/views/verify_screen.dart';
+
 var appRoutes = [
   GetPage(name: RoutesName.details, page: () => DetailScreen()),
   GetPage(name: RoutesName.search, page: () => SearchScreen()),
@@ -20,8 +22,12 @@ var appRoutes = [
   GetPage(name: RoutesName.filterscreen, page: () => FilterScreen()),
   GetPage(name: RoutesName.navigation, page: () => NavigationBarScreen()),
   GetPage(name: RoutesName.wistlist, page: () => WistlistScreen()),
-  GetPage(name: RoutesName.login, page: () => LoginScreen()),
   GetPage(name: RoutesName.updateinfo, page: () => UpdateInformation()),
   GetPage(name: RoutesName.verify, page: () => VerifyScreen()),
   GetPage(name: RoutesName.settings, page: () => SettingsScreen()),
+  GetPage(
+    name: RoutesName.login,
+    page: () => LoginScreen(),
+    binding: LoginScreenBinding(),
+  ),
 ];
