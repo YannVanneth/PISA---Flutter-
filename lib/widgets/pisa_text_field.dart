@@ -35,21 +35,16 @@ class PisaTextField extends StatefulWidget {
 
 class _PisaTextFieldState extends State<PisaTextField>
     with SingleTickerProviderStateMixin {
-  late bool _isSecret;
   late FocusNode _focusNode;
   late AnimationController _animationController;
   late Animation<double> _borderAnimation;
   bool _isFocused = false;
-  String? _errorText;
-  bool _hasBeenTouched = false;
 
   @override
   void initState() {
     super.initState();
-    _isSecret = widget.isSecret;
     _focusNode = FocusNode();
     _focusNode.addListener(_handleFocusChange);
-    _errorText = widget.errorText;
 
     _animationController = AnimationController(
       vsync: this,
@@ -67,28 +62,12 @@ class _PisaTextFieldState extends State<PisaTextField>
   void _handleFocusChange() {
     setState(() {
       _isFocused = _focusNode.hasFocus;
-
-      // Validate when field loses focus if it's been touched
-      if (!_focusNode.hasFocus && _hasBeenTouched && widget.validator != null) {
-        _errorText = widget.validator!(widget.controller?.text);
-      }
     });
 
     if (_focusNode.hasFocus) {
       _animationController.forward();
     } else {
       _animationController.reverse();
-    }
-  }
-
-  @override
-  void didUpdateWidget(PisaTextField oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    // Update error text if provided from parent
-    if (widget.errorText != oldWidget.errorText) {
-      setState(() {
-        _errorText = widget.errorText;
-      });
     }
   }
 
@@ -102,6 +81,9 @@ class _PisaTextFieldState extends State<PisaTextField>
 
   @override
   Widget build(BuildContext context) {
+    // Use widget.errorText directly for reactivity with GetX
+    bool hasError = widget.errorText != null && widget.errorText!.isNotEmpty;
+
     return AnimatedBuilder(
       animation: _animationController,
       builder: (context, child) {
@@ -113,28 +95,9 @@ class _PisaTextFieldState extends State<PisaTextField>
               child: TextFormField(
                 controller: widget.controller,
                 focusNode: _focusNode,
-                obscureText: widget.obscureText || _isSecret,
+                obscureText: widget.obscureText,
                 keyboardType: widget.keyboardType,
-                validator: (value) {
-                  if (widget.validator != null) {
-                    setState(() {
-                      _errorText = widget.validator!(value);
-                    });
-                    return _errorText;
-                  }
-                  return null;
-                },
-                onChanged: (value) {
-                  setState(() {
-                    _hasBeenTouched = true;
-                    if (widget.autovalidateMode && widget.validator != null) {
-                      _errorText = widget.validator!(value);
-                    }
-                  });
-                  if (widget.onChanged != null) {
-                    widget.onChanged!(value);
-                  }
-                },
+                onChanged: widget.onChanged,
                 style: const TextStyle(fontSize: 16),
                 cursorColor: AppColor.tertiaryColor,
                 decoration: InputDecoration(
@@ -146,30 +109,26 @@ class _PisaTextFieldState extends State<PisaTextField>
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12.0),
                     borderSide: BorderSide(
-                      color: _errorText != null
-                          ? Colors.red
-                          : Colors.grey.shade300,
+                      color: hasError ? Colors.red : Colors.green,
                       width: 1.0,
                     ),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12.0),
                     borderSide: BorderSide(
-                      color: _errorText != null
-                          ? Colors.red
-                          : Colors.grey.shade300,
+                      color: hasError ? Colors.red : Colors.grey,
                       width: 1.0,
                     ),
                   ),
                   focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(
-                        12.0 + _borderAnimation.value * 4),
+                    borderRadius: BorderRadius.circular(12.0),
                     borderSide: BorderSide(
-                      color: _errorText != null
-                          ? Colors.red
-                          : AppColor.tertiaryColor,
-                      width: 1.0 + _borderAnimation.value * 0.5,
-                    ),
+                        color: hasError
+                            ? Colors.red
+                            : _isFocused
+                                ? AppColor.tertiaryColor
+                                : Colors.grey,
+                        width: 1.5),
                   ),
                   errorBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12.0),
@@ -186,59 +145,25 @@ class _PisaTextFieldState extends State<PisaTextField>
                       width: 1.0 + _borderAnimation.value * 0.5,
                     ),
                   ),
-                  errorStyle: const TextStyle(
-                    color: Colors.red,
-                    fontSize: 12,
-                  ),
                   prefixIcon: widget.icon != null
                       ? Icon(
                           widget.icon,
-                          color: _errorText != null
+                          color: hasError
                               ? Colors.red
-                              : (_isFocused
+                              : _isFocused
                                   ? AppColor.tertiaryColor
-                                  : Colors.grey.shade600),
+                                  : Colors.grey,
                         )
                       : null,
-                  suffixIcon: widget.suffixIcon ??
-                      (widget.isSecret
-                          ? IconButton(
-                              icon: AnimatedSwitcher(
-                                duration: const Duration(milliseconds: 300),
-                                transitionBuilder: (Widget child,
-                                    Animation<double> animation) {
-                                  return ScaleTransition(
-                                    scale: animation,
-                                    child: child,
-                                  );
-                                },
-                                child: Icon(
-                                  _isSecret
-                                      ? Icons.visibility
-                                      : Icons.visibility_off,
-                                  key: ValueKey<bool>(_isSecret),
-                                  color: _errorText != null
-                                      ? Colors.red
-                                      : (_isFocused
-                                          ? AppColor.tertiaryColor
-                                          : Colors.grey.shade600),
-                                ),
-                              ),
-                              onPressed: () {
-                                setState(() {
-                                  _isSecret = !_isSecret;
-                                });
-                              },
-                            )
-                          : null),
+                  suffixIcon: widget.suffixIcon,
                 ),
               ),
             ),
-            if (_errorText != null)
+            if (widget.errorText != null && widget.errorText!.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.only(left: 16, top: 4),
                 child: Text(
-                  _errorText!,
+                  widget.errorText!,
                   style: const TextStyle(
                     color: Colors.red,
                     fontSize: 12,
