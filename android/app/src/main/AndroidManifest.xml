@@ -32,11 +32,9 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
-<<<<<<< HEAD
         <meta-data
             android:name="com.google.android.gms.version"
             android:value="@integer/google_play_services_version" />
-=======
 
         <!-- Google Services -->
 
@@ -64,8 +62,6 @@
                 <data android:scheme="@string/fb_login_protocol_scheme" />
             </intent-filter>
         </activity>
-
->>>>>>> dcef39e95a57d70dec0a4d9f6421a03fb960d997
     </application>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and
