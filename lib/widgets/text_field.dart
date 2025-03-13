@@ -4,12 +4,18 @@ import 'package:pisa/core/constants/pisa_styles.dart';
 class TextFieldWidget extends StatelessWidget {
   String labelText;
   IconData icon;
+  TextEditingController controller;
 
-  TextFieldWidget({super.key, required this.labelText, required this.icon});
+  TextFieldWidget(
+      {super.key,
+      required this.labelText,
+      required this.icon,
+      required this.controller});
 
   @override
   Widget build(BuildContext context) {
     return TextField(
+      controller: controller,
       decoration: InputDecoration(
         focusColor: AppColor.tertiaryColor,
         hintText: labelText,
