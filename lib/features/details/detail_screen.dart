@@ -86,11 +86,10 @@ class _DetailScreenState extends State<DetailScreen> {
                 ),
                 Align(
                   alignment: Alignment.bottomCenter,
-
                   child: Container(
                     color: AppColor.primaryColor,
                     padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                    child: commentwidget(),
+                    child: commentWidget(),
                   ),
                 ),
               ],
@@ -100,30 +99,6 @@ class _DetailScreenState extends State<DetailScreen> {
       },
     );
   }
-
-  // Widget _buildCarousel() {
-  //   return SizedBox(
-  //     height: Get.height * 0.30,
-  //     child: InfiniteCarousel.builder(
-  //       itemCount: 4,
-  //       itemExtent: 400,
-  //       center: true,
-  //       anchor: 0.5, // Ensure it's within the correct range
-  //       velocityFactor: 0.8,
-  //       onIndexChanged: (index) {},
-  //       controller: controller,
-  //       axisDirection: Axis.horizontal,
-  //       loop: true,
-  //       physics: const AlwaysScrollableScrollPhysics(),
-  //       itemBuilder: (context, itemIndex, realIndex) {
-  //         return KeyedSubtree(
-  //           key: ValueKey(realIndex),
-  //           child: _carouselCartItem(child: _detailFigures()),
-  //         );
-  //       },
-  //     ),
-  //   );
-  // }
   Widget _buildCarousel() {
     return Column(
       // Ensuring Expanded is inside a Flex widget
@@ -495,31 +470,9 @@ class _DetailScreenState extends State<DetailScreen> {
               ),
             ),
           ),
-          // Row(
-          //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          //   children: [
-          //     SizedBox(
-          //       width: Get.width - 80,
-          //       height: 50,
-          //       child: Padding(
-          //         padding: EdgeInsets.only(bottom: 0),
-          //         child: TextField(
-          //           decoration: InputDecoration(
-          //             hintText: "detail_comment".tr,
-          //             border: OutlineInputBorder(
-          //               borderRadius: BorderRadius.circular(6),
-          //             ),
-          //           ),
-          //         ),
-          //       ),
-          //     ),
-          //     Icon(Icons.comment),
-          //   ],
-          // ),
         ],
       );
     }
-
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 20),
       child: Column(
@@ -538,19 +491,19 @@ class _DetailScreenState extends State<DetailScreen> {
     );
   }
 }
-
-Widget commentwidget() {
+Widget commentWidget() {
   return Row(
     mainAxisAlignment: MainAxisAlignment.spaceBetween,
     children: [
       SizedBox(
         width: Get.width - 80,
-        height: Get.height * 0.07,
+        height: Get.height * 0.05,
         child: Padding(
           padding: EdgeInsets.only(bottom: 0),
           child: TextField(
             decoration: InputDecoration(
               hintText: "detail_comment".tr,
+              labelText: "detail_comment".tr,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(6),
                 borderSide: BorderSide(
