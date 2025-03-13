@@ -26,9 +26,9 @@ class VerifyScreen extends StatelessWidget {
               style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
             ),
             Text("We will send an OTP code Verication to you"),
-            TextFieldWidget(
-                labelText: "Enter your email or phone number",
-                icon: Icons.email),
+            // TextFieldWidget(
+            //     labelText: "Enter your email or phone number",
+            //     icon: Icons.email),
             MainButton(
               text: "OK",
               onPressed: () {
