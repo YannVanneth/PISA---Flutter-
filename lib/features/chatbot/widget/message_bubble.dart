@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:pisa/core/constants/pisa_styles.dart';
 import 'package:pretty_animated_text/pretty_animated_text.dart';
 
 import '../model/chat_message_model.dart';
@@ -49,7 +50,7 @@ class MessageBubble extends StatelessWidget {
             padding: const EdgeInsets.all(10.0),
             decoration: BoxDecoration(
               color: message.isUser
-                  ? Theme.of(context).primaryColor
+                  ? AppColor.secondaryColor
                   : isDarkMode
                       ? Colors.grey[800]
                       : Colors.grey[200],
