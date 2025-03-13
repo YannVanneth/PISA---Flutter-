@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:pisa/features/home_screen/views/home_view.dart';
 import 'package:pisa/widgets/button.dart';
 import 'package:pisa/widgets/main_button.dart';
 import 'package:pisa/widgets/pisa_text_field.dart';
