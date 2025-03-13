@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="facebook_app_id">605798668944093</string>
+    <string name="app_name">PISA</string>
+    <string name="fb_login_protocol_scheme">fb605798668944093</string>
+    <string name="facebook_client_token">a618d95e60c0e67268540dc21cdda409</string>
+</resources>

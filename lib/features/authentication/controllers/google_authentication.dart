@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
@@ -14,12 +15,16 @@ class AuthService {
   final Dio _dio = Dio();
   final _storage = const FlutterSecureStorage();
 
-  final String baseUrl = "http://10.0.2.2:8000/api";
+  final String baseUrl = "https://sheep-big-generally.ngrok-free.app/api";
 
   Future<bool> signInWithGoogle() async {
     String? code;
 
     try {
+      final isSignIn = await _googleSignIn.isSignedIn();
+
+      print("isSignIn = ==== $isSignIn");
+
       final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
       if (googleUser == null) return false;
 
@@ -42,13 +47,13 @@ class AuthService {
             },
           ));
 
-      if (response.statusCode == 200 && response.data['token'] != null) {
-        await _storage.write(
-            key: 'access_token', value: response.data['token']);
+      if (response.statusCode == 200 && response.data['access_token'] != null) {
+        // await _storage.write(
+        //     key: 'access_token', value: response.data['access_token']);
         return true;
       }
 
-      throw Exception("Failed to authenticate: ${googleAuth.idToken}");
+      return false;
     } on DioException catch (e) {
       print(
           "Dio error: ${e.response?.statusCode} - ${e.response?.data} - client id : $code");
@@ -75,5 +80,19 @@ class AuthService {
     _dio.options.headers["Authorization"] = "Bearer $token";
 
     return await _dio.get("$baseUrl/$endpoint");
+  }
+
+  Future<bool> loginWithFacebook() async {
+    try {
+      var facebookLogin = await FacebookAuth.instance.login();
+
+      return true;
+
+      print("FACEBOOK TOKEN: ${facebookLogin.accessToken}");
+    } catch (e) {
+
+      return false;
+      print(e);
+    }
   }
 }
