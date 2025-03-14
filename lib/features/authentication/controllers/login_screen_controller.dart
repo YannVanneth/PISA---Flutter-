@@ -11,6 +11,8 @@ class LoginScreenController extends GetxController {
       TextEditingController().obs; // Rx<TextEditingController>
   var firstNameController = TextEditingController().obs;
   var lastNameController = TextEditingController().obs;
+  var usernameController = TextEditingController();
+  var userNameError = ''.obs;
   var passwordObsecure = true.obs; // RxBool
   var emailError = ''.obs; // RxString
   var passwordError = ''.obs; // RxString (fixed from String? .obs)
@@ -104,6 +106,18 @@ class LoginScreenController extends GetxController {
       return false;
     }
     passwordError.value = ''; // Use empty string for no error
+    return true;
+  }
+
+  bool validateUsername() {
+    if (usernameController.value.text.isEmpty) {
+      userNameError.value = "Username cannot be empty";
+      return false;
+    } else if (usernameController.value.text.length < 3) {
+      userNameError.value = "Username must be at least 3 characters";
+      return false;
+    }
+    userNameError.value = ''; // Use empty string for no error
     return true;
   }
 

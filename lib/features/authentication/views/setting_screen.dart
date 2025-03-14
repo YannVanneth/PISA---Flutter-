@@ -44,7 +44,9 @@ class SettingsScreen extends GetView {
           const Spacer(),
           GestureDetector(
             onTap: () {
-              Get.offAll(() => LoginScreen()); // Replaces the current screen
+              Get.offAll(
+                () => LoginScreen(),
+              ); // Replaces the current screen
             },
             child: const Text(
               "Logout",
