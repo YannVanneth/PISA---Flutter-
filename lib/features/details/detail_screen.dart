@@ -502,7 +502,7 @@ Widget commentWidget() {
           padding: EdgeInsets.only(bottom: 0),
           child: TextField(
             decoration: InputDecoration(
-              hintText: "detail_comment".tr,
+              hintText: "label_comment".tr,
               labelText: "detail_comment".tr,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(6),
