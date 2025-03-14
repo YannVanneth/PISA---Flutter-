@@ -113,14 +113,14 @@ class LoginScreen extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Bounceable(
-                            onTap: () => controller.loginWithGoogle,
+                            onTap: controller.loginWithGoogle,
                             child: SvgPicture.asset(
                               './assets/images/svg/google.svg',
                               height: 50,
                             ),
                           ),
                           Bounceable(
-                            onTap: () => controller.loginWithFacebook,
+                            onTap: controller.loginWithFacebook,
                             child: SvgPicture.asset(
                               './assets/images/svg/facebook.svg',
                               height: 60,
