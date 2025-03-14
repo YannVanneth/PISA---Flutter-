@@ -107,7 +107,13 @@ class SettingScreen extends GetView<SettingScreenController> {
               backgroundColor: Colors.white,
               child: Icon(Icons.privacy_tip),
             ),
-            title: Text('Setting_Security&Privacy'.tr),
+            title: Text(
+              'Setting_Security&Privacy'.tr,
+              style: TextStyle(
+                color: Get.theme.textTheme.labelMedium!.color,
+                fontSize: Get.theme.textTheme.labelMedium!.fontSize,
+              ),
+            ),
           ),
           ListTile(
             onTap: controller.changeLanguage,
@@ -126,6 +132,7 @@ class SettingScreen extends GetView<SettingScreenController> {
             ),
           ),
           ListTile(
+            onTap: controller.changeTheme,
             leading: CircleAvatar(
               backgroundColor: Colors.white,
               child: Icon(
@@ -133,7 +140,9 @@ class SettingScreen extends GetView<SettingScreenController> {
               ),
             ),
             title: Text('Setting_theme'.tr),
-            trailing: Text("Light"),
+            trailing: Text(
+              controller.isDarkMode.value ? 'Dark' : 'Light',
+            ),
           ),
           ListTile(
             leading: CircleAvatar(
