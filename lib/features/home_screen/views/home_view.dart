@@ -205,7 +205,7 @@ class HomeView extends StatelessWidget {
       );
     }
 
-    Widget listCard({double width = 120, double height = 140}) {
+    Widget listCard() {
       return Bounceable(
         onTap: () => Get.toNamed(RoutesName.details),
         child: Container(
@@ -217,8 +217,8 @@ class HomeView extends StatelessWidget {
             ),
           ),
           child: SizedBox(
-            width: width,
-            height: height,
+            width: Get.width * 0.35,
+            height: Get.height * 0.25,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: 5,
@@ -228,8 +228,6 @@ class HomeView extends StatelessWidget {
                   child: CachedNetworkImage(
                     imageUrl: carousel[0],
                     fit: BoxFit.cover,
-                    height: height,
-                    width: width,
                   ),
                 ),
                 Expanded(
@@ -442,11 +440,24 @@ class HomeView extends StatelessWidget {
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
                   )),
-              Text("See all",
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
-                  )),
+              Row(
+                spacing: 5,
+                children: [
+                  Text(
+                    "See all",
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w500,
+                      color: AppColor.secondaryColor,
+                    ),
+                  ),
+                  Icon(
+                    Icons.arrow_forward_rounded,
+                    size: 24,
+                    color: AppColor.secondaryColor,
+                  ),
+                ],
+              ),
             ],
           ),
           SizedBox(
@@ -466,6 +477,7 @@ class HomeView extends StatelessWidget {
 
     Widget listCard2() {
       return Container(
+        height: Get.height * 0.3,
         padding: EdgeInsets.symmetric(vertical: 20),
         color: AppColor.secondaryColor,
         child: Padding(
@@ -486,7 +498,7 @@ class HomeView extends StatelessWidget {
               ),
               Expanded(
                 child: SizedBox(
-                  height: Get.height * 0.22,
+                  height: Get.height * 0.25,
                   child: ListView.separated(
                     itemBuilder: (context, index) => listCard(),
                     separatorBuilder: (context, index) => SizedBox(
@@ -614,12 +626,23 @@ class HomeView extends StatelessWidget {
                 ),
                 Bounceable(
                   onTap: () => Get.toNamed(RoutesName.filterscreen),
-                  child: Text(
-                    "See all",
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
-                    ),
+                  child: Row(
+                    spacing: 5,
+                    children: [
+                      Text(
+                        "See all",
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                          color: AppColor.secondaryColor,
+                        ),
+                      ),
+                      Icon(
+                        Icons.arrow_forward_rounded,
+                        size: 24,
+                        color: AppColor.secondaryColor,
+                      ),
+                    ],
                   ),
                 )
               ],
