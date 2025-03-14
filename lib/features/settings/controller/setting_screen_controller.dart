@@ -1,9 +1,12 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:pisa/core/constants/pisa_theme.dart';
 
 import '../../../translations/pisa_localizations.dart';
 
 class SettingScreenController extends GetxController {
   final count = 0.obs;
+  RxBool isDarkMode = (PisaTheme.themeMode == ThemeMode.dark).obs;
 
   final engLanguageURL =
       "https://lh3.googleusercontent.com/fife/ALs6j_GcrGGtGjJda-AaeHY3DYKwXpau9YhB1UDd0sn9-gaRLeKqghFPBxBl_No90bU04Jtu-UIMYQ7CuKhnUHHWSqEz3WgAVHgpC-X7DRgx6Sf8BXhrmlSs33GJ9kOm3_Smj-gs3dG8gApGLYV5WUfMsj2W7qIxKR6bGrciuZUIg0biWv3xzTctiReE3MV9sVyRXafd1f532tYZqyoO4nEGIs75VZkDF7q_Nv4MLLjcUZOHlPjp-VqaodvtpBEFT1pAY8s5vvUEGh-BsO-YD2T6hkc2wmHiLggCz5plq6GLaCMN1ryjp-cf4zHgtroxEns6Zb8KLVFo0s-MjQmQVM-B2KO1uFVSQf9Lm7xEoe5voRQXijEm8nXr2AIBiuMhrP7wu_m5kyqgmevKxAdqWqmd7DxHBB8obaJ_5RkEE6vbXOfw8sQcInBCde1SWrNYey663V8_9QVy8BKOxcJSt2dLosCMPAxzRxPEbRtURJ23e7nEyVKj3yugA23xRvMYeKQTMAE2q86ofYTsMbRv-I43PcwLVfc2cxYlXbXkDCifavY8yac7WOmO_JD6BTgsGILrnx02WDcOnbZa7r1jnsFuq8paYyaDpjqgoLEeWMwyTP8jZB0HeJgyoMz6sNh69bTa4-km9PXSrzrhio1bdmpPomAg7TVbnZaa136KOskvM45bAIfbVw9y_XZpzm6GWFLACzb26j0PZEHDMvuykPh8MwuQfTgVkoNpEkw8tQWu0gc1gOEzhhDARsHiIOk8l4Lck1hSfL2sOnpS3SQQkFR3I2zGBGaylQYxl2jl7ziAhafDuTDMiJIpm8DPnoL7GHvMbWSHWGBhAfhKgKgXken9wFO-ihZeX7YzjTGCaLHVJxoXQLPZLgi3H2eO3GJHX19ucg0PbI68I0h83XwPmJXZjOcXg1-8uKPJ7kRB08PWlV26koYOgkjUviLikpip8UNuAojD-LBmX14JxFit1zY1hMf_-4ybGWpcC-lGYv1i_Gpk6JIOfBnooGWc1NKvKyc_iZ6TggcP-WfHuF54XA1coqKiej_gk7GsY3V22R_X1BaH3WuFSxsuFjkWWQL6IuzSgEq2P5D-BmX4JCdmQUnTk75h3sz-Q3bwI18w4OR1kzYfPWQH38nVnxyV-EcfkiKg6O0VKNOhw7rLjiAGOS3FNCWX9uXpIPRlgVdQ8Wxae4J3d-UD7z1th_ro73rQIZW3pAR0HRtcW12VsTs4S3txv6lS6aGtDPdRWDhs8NB8e0QfHqyjNCIoxwsCVwdWYVnfY4K5QEtDYVVxDUfjKow8UECsEyF4950DzkLUegwsMMfxSmqlx0EYCOyFGAHC1rgszE7oPqJatLeVBxy3wB0Tv77pUi3sQCZHDCTg7LCRWFMp3ntPSYruU5No8vgmwMCyB0aHIsfGpp7jypeI727LyDTC6dzWU_sdGz0Zae66OeBQTFcwvsiLS1vG-lcM86iC7zWfWGR4XOn7CvtyAe9d3mfC4ls9lOCCdAEHfRaNBiYWXA27VlrjuIOebodSlUb1vnzIYHmcWrJJ4-Cp-TIlnwMs-B5eaAkB0oo6Ibnz311DlDDIl6c5G67MpFuFJQ3aUDgn9UjtYQbp4pATxzj4W8FHG9YV3RGZy6JTzft4ciMJ45ZLTCx7orqMNZ9pGgdtIhd8pmp-i8QKFzA5_t_rGN92p3WQNxu-NYmm-3W5Mqa8VP6bjIiofsprmwDEGw=w1470-h809";
@@ -16,5 +19,12 @@ class SettingScreenController extends GetxController {
         : Language.english;
 
     PISATranslations.changeLocale(lang);
+  }
+
+  void changeTheme() {
+    final theme = isDarkMode.value ? ThemeMode.light : ThemeMode.dark;
+    isDarkMode.value = !isDarkMode.value;
+
+    Get.changeThemeMode(theme);
   }
 }
