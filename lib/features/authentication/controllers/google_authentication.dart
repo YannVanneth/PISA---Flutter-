@@ -86,11 +86,30 @@ class AuthService {
     try {
       var facebookLogin = await FacebookAuth.instance.login();
 
+      if (facebookLogin.status == LoginStatus.success) {
+        var accessToken = facebookLogin.accessToken!.tokenString;
+
+        // final response = await _dio.post("$baseUrl/auth/facebook/callback",
+        //     data: {
+        //       'access_token': facebookLogin.accessToken!.tokenString,
+        //     },
+        //     options: Options(
+        //       responseType: ResponseType.json,
+        //       headers: {
+        //         'Content-Type': 'application/json',
+        //       },
+        //     ));
+
+        // if (response.statusCode == 200 &&
+        //     response.data['access_token'] != null) {
+        //   // await _storage.write(
+        //   //     key: 'access_token', value: response.data['access_token']);
+        //   return true;
+        // }
+      }
+
       return true;
-
-      print("FACEBOOK TOKEN: ${facebookLogin.accessToken}");
     } catch (e) {
-
       return false;
       print(e);
     }
