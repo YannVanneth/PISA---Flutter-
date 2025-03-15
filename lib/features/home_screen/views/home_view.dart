@@ -158,7 +158,7 @@ class HomeView extends StatelessWidget {
     Widget carouselFoodCard(
         {required String imageURL, String title = "សម្លកកូរ"}) {
       return SizedBox(
-        height: Get.height *0.3,
+        height: Get.height * 0.3,
         child: Stack(
           children: [
             SoftEdgeBlur(
@@ -205,7 +205,7 @@ class HomeView extends StatelessWidget {
       );
     }
 
-    Widget listCard({double width = 120, double height = 140}) {
+    Widget listCard() {
       return Bounceable(
         onTap: () => Get.toNamed(RoutesName.details),
         child: Container(
@@ -217,8 +217,8 @@ class HomeView extends StatelessWidget {
             ),
           ),
           child: SizedBox(
-            width: width,
-            height: height,
+            width: Get.width * 0.35,
+            height: Get.height * 0.25,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: 5,
@@ -228,8 +228,6 @@ class HomeView extends StatelessWidget {
                   child: CachedNetworkImage(
                     imageUrl: carousel[0],
                     fit: BoxFit.cover,
-                    height: height,
-                    width: width,
                   ),
                 ),
                 Expanded(
@@ -277,14 +275,6 @@ class HomeView extends StatelessWidget {
                             ),
                           ],
                         ),
-                        // Text(
-                        //   "description",
-                        //   style: TextStyle(
-                        //     fontSize: 11,
-                        //     fontWeight: FontWeight.w500,
-                        //     color: AppColor.textSecondaryColor,
-                        //   ),
-                        // ),
                       ],
                     ),
                   ),
@@ -344,16 +334,32 @@ class HomeView extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text("Popular",
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
-                  )),
-              Text("See all",
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
-                  ))
+              Text(
+                "Popular",
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
+                  color: AppColor.secondaryColor,
+                ),
+              ),
+              Row(
+                spacing: 5,
+                children: [
+                  Text(
+                    "See all",
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w500,
+                      color: AppColor.secondaryColor,
+                    ),
+                  ),
+                  Icon(
+                    Icons.arrow_forward_rounded,
+                    size: 24,
+                    color: AppColor.secondaryColor,
+                  ),
+                ],
+              ),
             ],
           ),
           SizedBox(
@@ -434,11 +440,24 @@ class HomeView extends StatelessWidget {
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
                   )),
-              Text("See all",
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
-                  )),
+              Row(
+                spacing: 5,
+                children: [
+                  Text(
+                    "See all",
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w500,
+                      color: AppColor.secondaryColor,
+                    ),
+                  ),
+                  Icon(
+                    Icons.arrow_forward_rounded,
+                    size: 24,
+                    color: AppColor.secondaryColor,
+                  ),
+                ],
+              ),
             ],
           ),
           SizedBox(
@@ -458,6 +477,7 @@ class HomeView extends StatelessWidget {
 
     Widget listCard2() {
       return Container(
+        height: Get.height * 0.3,
         padding: EdgeInsets.symmetric(vertical: 20),
         color: AppColor.secondaryColor,
         child: Padding(
@@ -478,7 +498,7 @@ class HomeView extends StatelessWidget {
               ),
               Expanded(
                 child: SizedBox(
-                  height: Get.height * 0.22,
+                  height: Get.height * 0.25,
                   child: ListView.separated(
                     itemBuilder: (context, index) => listCard(),
                     separatorBuilder: (context, index) => SizedBox(
@@ -509,70 +529,79 @@ class HomeView extends StatelessWidget {
             width: Get.width,
             height: Get.height * 0.1,
             child: Row(
-              spacing: 16,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                SizedBox(
-                  height: Get.height * 0.1,
-                  width: Get.width * 0.2,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(5),
-                    child: Image.network(
-                      controller.imgurl.value,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: EdgeInsets.symmetric(
-                    vertical: 5,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    spacing: 5,
-                    children: [
-                      Text(
-                        controller.title.value,
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w500,
-                          color: AppColor.secondaryColor,
+                Row(
+                  spacing: 16,
+                  children: [
+                    SizedBox(
+                      height: Get.height * 0.1,
+                      width: Get.width * 0.2,
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(5),
+                        child: Image.network(
+                          controller.imgurl.value,
+                          fit: BoxFit.cover,
                         ),
                       ),
-                      Row(
+                    ),
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                        vertical: 5,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        spacing: 5,
                         children: [
-                          Icon(
-                            Icons.alarm,
-                            color: AppColor.textSecondaryColor,
-                            size: 14,
-                          ),
                           Text(
-                            " រយៈពេល 10 នាទី",
+                            controller.title.value,
                             style: TextStyle(
-                              color: AppColor.textSecondaryColor,
-                              fontSize: 12,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w500,
+                              color: AppColor.secondaryColor,
                             ),
+                          ),
+                          Row(
+                            children: [
+                              Icon(
+                                Icons.alarm,
+                                color: AppColor.textSecondaryColor,
+                                size: 14,
+                              ),
+                              Text(
+                                " រយៈពេល 10 នាទី",
+                                style: TextStyle(
+                                  color: AppColor.textSecondaryColor,
+                                  fontSize: 12,
+                                ),
+                              ),
+                            ],
+                          ),
+                          Row(
+                            children: [
+                              Icon(
+                                Icons.star,
+                                color: Color(0xFFFCD400),
+                                size: 14,
+                              ),
+                              Text(
+                                "4.5",
+                                style: TextStyle(
+                                  color: AppColor.textSecondaryColor,
+                                  fontSize: 12,
+                                ),
+                              ),
+                            ],
                           ),
                         ],
                       ),
-                      Row(
-                        children: [
-                          Icon(
-                            Icons.star,
-                            color: Color(0xFFFCD400),
-                            size: 14,
-                          ),
-                          Text(
-                            "4.5",
-                            style: TextStyle(
-                              color: AppColor.textSecondaryColor,
-                              fontSize: 12,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
+                ),
+                Icon(
+                  Icons.arrow_forward_ios,
+                  color: AppColor.secondaryColor,
                 ),
               ],
             ),
@@ -597,12 +626,23 @@ class HomeView extends StatelessWidget {
                 ),
                 Bounceable(
                   onTap: () => Get.toNamed(RoutesName.filterscreen),
-                  child: Text(
-                    "See all",
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
-                    ),
+                  child: Row(
+                    spacing: 5,
+                    children: [
+                      Text(
+                        "See all",
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                          color: AppColor.secondaryColor,
+                        ),
+                      ),
+                      Icon(
+                        Icons.arrow_forward_rounded,
+                        size: 24,
+                        color: AppColor.secondaryColor,
+                      ),
+                    ],
                   ),
                 )
               ],

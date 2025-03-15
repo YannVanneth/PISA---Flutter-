@@ -13,4 +13,5 @@ class RoutesName {
   static const updateinfo = '/updateinfo';
   static const verify = '/verify';
   static const otp = '/otp';
+  static const chat = '/chat';
 }
