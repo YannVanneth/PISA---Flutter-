@@ -524,7 +524,16 @@ class HomeView extends StatelessWidget {
           child: Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(5),
-              color: AppColor.texttieraryColor.withOpacity(0.02),
+              color: AppColor.primaryColor,
+              boxShadow: [
+                BoxShadow(
+                  offset: Offset(0, 3),
+                  color: AppColor.textSecondaryColor.withOpacity(0.2),
+                  blurRadius: 1,
+                  // blurStyle: BlurStyle.outer
+                  spreadRadius: 0.1,
+                ),
+              ],
             ),
             width: Get.width,
             height: Get.height * 0.1,
@@ -674,7 +683,7 @@ class HomeView extends StatelessWidget {
                   },
                   separatorBuilder: (context, index) {
                     return SizedBox(
-                      height: 10,
+                      height: 15,
                     );
                   },
                 );

@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:pisa/features/authentication/views/login_screen.dart';
 import 'package:pisa/features/authentication/views/otp_screen.dart';
 import 'package:pisa/features/authentication/views/register_screen.dart';
+import 'package:pisa/features/boarding_screen/boarding1.dart';
 import 'package:pisa/features/bottom_nav/binding/home_binding.dart';
 import 'package:pisa/features/bottom_nav/nav_screen.dart';
 import 'package:pisa/features/chatbot/binding/chatbot_binding.dart';
@@ -48,6 +49,8 @@ var appRoutes = [
     page: () => LoginScreen(),
     binding: LoginScreenBinding(),
   ),
+  GetPage(name: RoutesName.boardingone, page: () => BoardingOne()),
+  GetPage(name: RoutesName.login, page: () => LoginScreen()),
   GetPage(
     name: RoutesName.settings,
     page: () => SettingScreen(),
