@@ -10,5 +10,9 @@ class RoutesName {
   static const notification = '/notification';
   static const navigation = '/navigation';
   static const wistlist = '/wistlist';
+  static const updateinfo = '/updateinfo';
+  static const verify = '/verify';
+  static const otp = '/otp';
+  static const boardingone = '/boardingone';
   static const chat = '/chat';
 }

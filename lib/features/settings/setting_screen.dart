@@ -92,6 +92,9 @@ class SettingScreen extends GetView<SettingScreenController> {
   }
 
   Widget _body() {
+    print("DEBUG: SettingScreen -> ${controller.heroBackgroundColor.value}");
+    print("DEBUG: ThemeMode -> ${controller.isDarkMode.value}");
+
     Widget itemlist() {
       return Row(
         children: [],
@@ -99,26 +102,23 @@ class SettingScreen extends GetView<SettingScreenController> {
     }
 
     return Container(
-      padding: EdgeInsets.symmetric(vertical: 10),
+      color: Get.theme.primaryColor,
+      padding: EdgeInsets.symmetric(vertical: 30),
       child: Column(
+        spacing: 10,
         children: [
           ListTile(
             leading: CircleAvatar(
-              backgroundColor: Colors.white,
+              backgroundColor: null,
               child: Icon(Icons.privacy_tip),
             ),
             title: Text(
               'Setting_Security&Privacy'.tr,
-              style: TextStyle(
-                color: Get.theme.textTheme.labelMedium!.color,
-                fontSize: Get.theme.textTheme.labelMedium!.fontSize,
-              ),
             ),
           ),
           ListTile(
             onTap: controller.changeLanguage,
             leading: CircleAvatar(
-              backgroundColor: Colors.white,
               child: Icon(Icons.language),
             ),
             title: Text('Setting_language'.tr),
@@ -134,7 +134,6 @@ class SettingScreen extends GetView<SettingScreenController> {
           ListTile(
             onTap: controller.changeTheme,
             leading: CircleAvatar(
-              backgroundColor: Colors.white,
               child: Icon(
                 Icons.dark_mode,
               ),
@@ -146,7 +145,6 @@ class SettingScreen extends GetView<SettingScreenController> {
           ),
           ListTile(
             leading: CircleAvatar(
-              backgroundColor: Colors.white,
               child: Icon(Icons.support),
             ),
             title: Text('Setting_Help&Support'.tr),
