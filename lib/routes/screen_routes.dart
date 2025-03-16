@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
-import 'package:pisa/features/authentication/binding/login_screen_binding.dart';
 import 'package:pisa/features/authentication/views/login_screen.dart';
+import 'package:pisa/features/authentication/views/otp_screen.dart';
+import 'package:pisa/features/authentication/views/register_screen.dart';
 import 'package:pisa/features/boarding_screen/boarding1.dart';
 import 'package:pisa/features/bottom_nav/binding/home_binding.dart';
 import 'package:pisa/features/bottom_nav/nav_screen.dart';
@@ -16,6 +17,11 @@ import 'package:pisa/features/settings/setting_screen.dart';
 import 'package:pisa/features/wistlist_screen/wistlist_screen.dart';
 import 'package:pisa/routes/app_routes.dart';
 
+import '../features/authentication/binding/login_screen_binding.dart';
+import '../features/authentication/views/setting_screen.dart';
+import '../features/authentication/views/update_information.dart';
+import '../features/authentication/views/verify_screen.dart';
+
 var appRoutes = [
   GetPage(name: RoutesName.details, page: () => DetailScreen()),
   GetPage(name: RoutesName.search, page: () => SearchScreen()),
@@ -28,6 +34,11 @@ var appRoutes = [
     binding: HomeBinding(),
   ),
   GetPage(name: RoutesName.wistlist, page: () => WistlistScreen()),
+  GetPage(name: RoutesName.updateinfo, page: () => UpdateInformation()),
+  GetPage(name: RoutesName.verify, page: () => VerifyScreen()),
+  GetPage(name: RoutesName.settings, page: () => SettingsScreen()),
+  GetPage(name: RoutesName.register, page: () => RegisterScreen()),
+  GetPage(name: RoutesName.otp, page: () => OtpScreen()),
   GetPage(
     name: RoutesName.chat,
     page: () => ChatView(),

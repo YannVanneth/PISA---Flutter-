@@ -13,35 +13,36 @@ class Button extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Bounceable(
-      scaleFactor: .4,
-      duration: Duration(milliseconds: 150),
+      scaleFactor: 0.98,
+      duration: Duration(milliseconds: 120),
       onTap: onTap,
       child: Container(
-        height: 50,
+        height: 48,
         width: double.infinity,
         decoration: BoxDecoration(
+          color: Colors.transparent,
           border: Border.all(
             color: Color(0xff2E9959),
             width: 1,
           ),
-          borderRadius: BorderRadius.circular(12.0),
+          borderRadius: BorderRadius.circular(8.0),
         ),
         child: Center(
           child: Row(
-            spacing: 20,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               SvgPicture.asset(
                 'assets/images/svg/$icon',
-                height: 24,
-                width: 24,
+                height: 20,
+                width: 20,
               ),
+              SizedBox(width: 10),
               Text(
                 text,
                 style: TextStyle(
-                  color: Colors.black,
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
+                  color: Color(0xff2E9959),
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
             ],
