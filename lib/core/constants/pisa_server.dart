@@ -47,9 +47,12 @@ class PisaServer {
     );
   }
 
-  final String _baseURL = "http://10.0.2.2:8000/api";
+  final String _baseURL = "https://sheep-big-generally.ngrok-free.app/api";
   final String _googleAndroidClientID =
       "131856609178-og931k22pckq207ispv595311ci5k527.apps.googleusercontent.com";
   final String _serverClientID =
       "131856609178-2frfm5thrdbkm7p3u37jkbmhof5854o0.apps.googleusercontent.com";
+
+  // Check internet Connectivity
+  void checkInternetConnection() {}
 }

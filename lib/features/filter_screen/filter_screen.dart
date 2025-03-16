@@ -55,18 +55,8 @@ class _FilterScreenState extends State<FilterScreen> {
                       return content();
                     },
                     separatorBuilder: (context, index) {
-                      return Column(
-                        children: [
-                          SizedBox(
-                            height: 5,
-                          ),
-                          Divider(
-                            color: AppColor.texttieraryColor,
-                          ),
-                          SizedBox(
-                            height: 5,
-                          ),
-                        ],
+                      return SizedBox(
+                        height: 16,
                       );
                     },
                   ),
@@ -80,92 +70,106 @@ class _FilterScreenState extends State<FilterScreen> {
   }
 
   Widget content() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 16,
-          children: [
-            Container(
-              height: Get.height * 0.1,
-              width: Get.width * 0.2,
-              clipBehavior: Clip.hardEdge,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(
-                  color: AppColor.texttieraryColor,
-                  width: 1,
-                ),
-              ),
-              child: CachedNetworkImage(
-                imageUrl:
-                    'https://images.squarespace-cdn.com/content/v1/5854c249bebafb497fb1865e/1613224791292-SEG956MV65X262I3QWP4/IMG_76361603601447181+2.jpg?format=2500w',
-                fit: BoxFit.cover,
-              ),
-            ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'ឆាឡុកឡាក់',
-                  style: TextStyle(
-                    fontSize: 18,
-                    color: AppColor.secondaryColor,
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10),
+        color: AppColor.primaryColor,
+        boxShadow: [
+          BoxShadow(
+            offset: Offset(0, 3),
+            color: AppColor.textSecondaryColor.withOpacity(0.2),
+            blurRadius: 1,
+            spreadRadius: 0.1,
+          ),
+        ],
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 16,
+            children: [
+              Container(
+                height: Get.height * 0.1,
+                width: Get.width * 0.2,
+                clipBehavior: Clip.hardEdge,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(
+                    color: AppColor.texttieraryColor,
+                    width: 1,
                   ),
                 ),
-                const SizedBox(
-                  height: 5,
+                child: CachedNetworkImage(
+                  imageUrl:
+                      'https://images.squarespace-cdn.com/content/v1/5854c249bebafb497fb1865e/1613224791292-SEG956MV65X262I3QWP4/IMG_76361603601447181+2.jpg?format=2500w',
+                  fit: BoxFit.cover,
                 ),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: 10,
-                  children: [
-                    Row(
-                      children: [
-                        Icon(
-                          Icons.star,
-                          color: Color(0xFFFCD400),
-                        ),
-                        Text("4.5")
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        Icon(
-                          Icons.alarm,
-                          color: AppColor.texttieraryColor,
-                        ),
-                        Text("10m")
-                      ],
-                    ),
-                  ],
-                ),
-                const SizedBox(
-                  height: 5,
-                ),
-                SizedBox(
-                  width: Get.width * 0.6,
-                  child: Text(
-                    'ឆ្ងុយឆ្ងាញ់ថែមទាំងមានបន្លែ',
-                    overflow: TextOverflow.ellipsis,
-                    maxLines: 1,
+              ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'ឆាឡុកឡាក់',
                     style: TextStyle(
-                      color: AppColor.textSecondaryColor,
-                      fontSize: 14,
+                      fontSize: 18,
+                      color: AppColor.secondaryColor,
                     ),
                   ),
-                ),
-              ],
-            ),
-          ],
-        ),
-        Icon(
-          Icons.arrow_forward_ios,
-          color: AppColor.secondaryColor,
-        ),
-      ],
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 10,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(
+                            Icons.star,
+                            color: Color(0xFFFCD400),
+                          ),
+                          Text("4.5")
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Icon(
+                            Icons.alarm,
+                            color: AppColor.texttieraryColor,
+                          ),
+                          Text("10m")
+                        ],
+                      ),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  SizedBox(
+                    width: Get.width * 0.6,
+                    child: Text(
+                      'ឆ្ងុយឆ្ងាញ់ថែមទាំងមានបន្លែ',
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 1,
+                      style: TextStyle(
+                        color: AppColor.textSecondaryColor,
+                        fontSize: 14,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          Icon(
+            Icons.arrow_forward_ios,
+            color: AppColor.secondaryColor,
+          ),
+        ],
+      ),
     );
   }
 }

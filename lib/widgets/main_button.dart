@@ -2,6 +2,7 @@ import 'package:bouncing_widget/bouncing_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:pisa/core/constants/pisa_styles.dart';
 
+// ignore: must_be_immutable
 class MainButton extends StatelessWidget {
   String text;
   VoidCallback onPressed;
