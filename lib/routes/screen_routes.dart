@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:pisa/features/authentication/binding/login_screen_binding.dart';
 import 'package:pisa/features/authentication/views/login_screen.dart';
+import 'package:pisa/features/boarding_screen/boarding1.dart';
 import 'package:pisa/features/bottom_nav/nav_screen.dart';
 import 'package:pisa/features/details/detail_screen.dart';
 import 'package:pisa/features/filter_screen/filter_screen.dart';
@@ -23,4 +24,6 @@ var appRoutes = [
     page: () => LoginScreen(),
     binding: LoginScreenBinding(),
   ),
+  GetPage(name: RoutesName.boardingone, page: () => BoardingOne()),
+  GetPage(name: RoutesName.login, page: () => LoginScreen()),
 ];

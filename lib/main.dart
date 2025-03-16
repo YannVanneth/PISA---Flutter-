@@ -10,7 +10,7 @@ void main() => runApp(GetMaterialApp(
       home: const PISAapp(),
       translations: PISATranslations(),
       locale: PISATranslations.locale,
-      initialRoute: RoutesName.login,
+      initialRoute: RoutesName.boardingone,
       getPages: appRoutes,
     ));
 

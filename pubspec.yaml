@@ -38,6 +38,8 @@ dependencies:
   carousel_slider: ^5.0.0
   enhanced_paginated_view: ^2.0.3
   cuberto_bottom_bar: ^3.1.0
+  introduction_screen: ^3.1.17
+  shared_preferences: ^2.5.2
 
   # getX
   get: ^4.7.2
@@ -106,6 +108,7 @@ flutter:
   assets:
     - assets/images/png/
     - assets/images/svg/
+    - assets/images/boarding/
     - assets/
     - assets/icons/
   #   - images/a_dot_burr.jpeg
