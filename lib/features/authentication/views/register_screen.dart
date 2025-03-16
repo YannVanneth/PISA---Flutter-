@@ -1,12 +1,14 @@
 import 'package:bouncing_widget/bouncing_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:image_picker/image_picker.dart';
-import 'package:pisa/widgets/text_field.dart';
-
-import './verify_screen.dart';
+import 'package:get/get.dart';
+import 'package:pisa/features/authentication/controllers/register_Screen_controller.dart';
+import 'package:pisa/widgets/pisa_image_picker.dart';
+import 'package:pisa/widgets/pisa_text_field.dart';
 
 class RegisterScreen extends StatelessWidget {
-  const RegisterScreen({super.key});
+  RegisterScreen({super.key});
+  final RegisterScreenController controller =
+      Get.find<RegisterScreenController>();
 
   @override
   Widget build(BuildContext context) {
@@ -14,93 +16,117 @@ class RegisterScreen extends StatelessWidget {
       appBar: AppBar(
         title: Text('Register'),
       ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20.0),
-        child: SingleChildScrollView(
-          child: Column(
-            spacing: 20,
-            children: [
-              GestureDetector(
-                onTap: () async {
-                  final ImagePicker picker = ImagePicker();
-                  final XFile? image =
-                      await picker.pickImage(source: ImageSource.gallery);
-                  if (image != null) {
-                    // Handle the selected image
-                  }
-                },
-                child: CircleAvatar(
-                  maxRadius: 60,
-                  child: Icon(Icons.camera_alt, size: 40),
-                ),
-              ),
-              // TextFieldWidget(
-              //   icon: Icons.person,
-              //   labelText: "First Name",
-              // ),
-              // TextFieldWidget(
-              //   icon: Icons.person,
-              //   labelText: "Last Name",
-              // ),
-              // TextFieldWidget(
-              //   icon: Icons.email,
-              //   labelText: "Email or Phone Number ",
-              // ),
-              // TextFieldWidget(
-              //   icon: Icons.person,
-              //   labelText: "Username",
-              // ),
-              // TextFieldWidget(
-              //   icon: Icons.lock,
-              //   labelText: "Password",
-              // ),
-              // TextFieldWidget(
-              //   icon: Icons.lock,
-              //   labelText: "Re-type Password",
-              // ),
-              BouncingWidget(
-                scaleFactor: .4,
-                duration: Duration(milliseconds: 10),
-                onPressed: () {
-                  Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => VerifyScreen(),
-                      ));
-                },
-                child: Container(
-                  height: 50,
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12.0),
-                      color: Color(0xff00702D)),
-                  child: Center(
-                    child: Text(
-                      'Register',
-                      style: TextStyle(color: Colors.white),
+      body: SafeArea(
+        child: Obx(
+          () => Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20.0),
+            child: SingleChildScrollView(
+              child: Column(
+                spacing: 20,
+                children: [
+                  PisaImagePicker(),
+                  PisaTextField(
+                    icon: Icons.person,
+                    labelText: "First Name",
+                    controller: controller.firstNameController,
+                    errorText: controller.firstNameError.value,
+                    onChanged: (val) => controller.validateFirstName(),
+                  ),
+                  PisaTextField(
+                    icon: Icons.person,
+                    labelText: "Last Name",
+                    controller: controller.lastNameController,
+                    errorText: controller.lastNameError.value,
+                    onChanged: (val) => controller.validateLastName(),
+                  ),
+                  PisaTextField(
+                    labelText: "Email or Phone Number",
+                    icon: Icons.email,
+                    controller: controller.emailController,
+                    errorText: controller.emailError.value,
+                    onChanged: (val) => controller.validateEmail(),
+                  ),
+                  PisaTextField(
+                    icon: Icons.alternate_email,
+                    labelText: "Username",
+                    controller: controller.usernameController,
+                    errorText: controller.userNameError.value,
+                    onChanged: (p0) => controller.validateUsername(),
+                  ),
+                  PisaTextField(
+                    labelText: "Password",
+                    icon: Icons.lock,
+                    controller: controller.passwordController,
+                    errorText: controller.passwordError.value,
+                    obscureText: controller.passwordObsecure.value,
+                    onChanged: (val) => controller.validatePassword(),
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        controller.passwordObsecure.value
+                            ? Icons.visibility_off
+                            : Icons.visibility,
+                        color: Colors.grey,
+                      ),
+                      onPressed: controller.togglePasswordVisibility,
                     ),
                   ),
-                ),
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text("Already have an account?"),
-                  GestureDetector(
-                    onTap: () {
-                      Navigator.pop(context);
-                    },
-                    child: Text(
-                      "Login",
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
+                  PisaTextField(
+                    icon: Icons.lock,
+                    labelText: "Re-type Password",
+                    controller: controller.confirmPasswordController,
+                    errorText: controller.confirmPasswordError.value,
+                    obscureText: controller.passwordObsecure.value,
+                    onChanged: (val) => controller.validateConfirmPassword(),
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        controller.passwordObsecure.value
+                            ? Icons.visibility_off
+                            : Icons.visibility,
+                        color: Colors.grey,
+                      ),
+                      onPressed: controller.togglePasswordVisibility,
+                    ),
+                  ),
+                  BouncingWidget(
+                    scaleFactor: .4,
+                    duration: Duration(milliseconds: 10),
+                    onPressed: controller.registerHandle,
+                    child: Container(
+                      height: 50,
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(12.0),
                         color: Color(0xff00702D),
                       ),
+                      child: Center(
+                        child: Text(
+                          'Register',
+                          style: TextStyle(color: Colors.white),
+                        ),
+                      ),
                     ),
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text("Already have an account?"),
+                      GestureDetector(
+                        onTap: () {
+                          Navigator.pop(context);
+                        },
+                        child: Text(
+                          "Login",
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xff00702D),
+                          ),
+                        ),
+                      )
+                    ],
                   )
                 ],
-              )
-            ],
+              ),
+            ),
           ),
         ),
       ),

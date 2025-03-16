@@ -1,6 +1,7 @@
 # Ignore the file might be conflict
 pubspec.lock
-lib/main.dart
+./lib/main.dart
+.\lib\main.dart
 .vscode/
 .idea/
 
