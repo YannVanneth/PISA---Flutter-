@@ -4,6 +4,7 @@ import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:pisa/features/authentication/controllers/login_screen_controller.dart';
+import 'package:pisa/routes/app_routes.dart';
 import 'package:pisa/widgets/button.dart';
 import 'package:pisa/widgets/main_button.dart';
 import 'package:pisa/widgets/pisa_text_field.dart';
@@ -134,12 +135,7 @@ class LoginScreen extends StatelessWidget {
                         children: [
                           Text("Don't have an account? "),
                           GestureDetector(
-                            onTap: () => Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => RegisterScreen(),
-                              ),
-                            ),
+                            onTap: () => Get.toNamed(RoutesName.register),
                             child: Text(
                               'Register',
                               style: TextStyle(

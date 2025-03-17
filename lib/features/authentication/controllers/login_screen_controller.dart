@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
+import '../../../routes/app_routes.dart';
 import '../../bottom_nav/nav_screen.dart';
 import '../../home_screen/views/home_view.dart';
 import 'google_authentication.dart';
@@ -32,7 +33,7 @@ class LoginScreenController extends GetxController {
     try {
       final account = await AuthService().signInWithGoogle();
       if (account) {
-        Get.offAll(() => HomeView());
+        Get.offAllNamed(RoutesName.navigation);
       } else {
         Get.snackbar('Error', 'Failed to login with Google');
       }
