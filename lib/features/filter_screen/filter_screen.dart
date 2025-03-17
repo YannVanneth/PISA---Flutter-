@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:pisa/core/constants/pisa_styles.dart';
+import 'package:pisa/routes/app_routes.dart';
+import 'package:pisa/widgets/pisa_food_item_card.dart';
 
 class FilterScreen extends StatefulWidget {
   const FilterScreen({super.key});
@@ -80,83 +82,94 @@ class _FilterScreenState extends State<FilterScreen> {
   }
 
   Widget content() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.start,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 16,
-      children: [
-        Container(
-          height: Get.height * 0.1,
-          width: Get.width * 0.2,
-          clipBehavior: Clip.hardEdge,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(
-              color: AppColor.texttieraryColor,
-              width: 1,
-            ),
-          ),
-          child: CachedNetworkImage(
-            imageUrl:
-                'https://images.squarespace-cdn.com/content/v1/5854c249bebafb497fb1865e/1613224791292-SEG956MV65X262I3QWP4/IMG_76361603601447181+2.jpg?format=2500w',
-            fit: BoxFit.cover,
-          ),
-        ),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'ឆាឡុកឡាក់',
-              style: TextStyle(
-                fontSize: 18,
-                color: AppColor.secondaryColor,
-              ),
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 10,
-              children: [
-                Row(
-                  children: [
-                    Icon(
-                      Icons.star,
-                      color: Color(0xFFFCD400),
-                    ),
-                    Text("4.5")
-                  ],
-                ),
-                Row(
-                  children: [
-                    Icon(
-                      Icons.alarm,
-                      color: AppColor.texttieraryColor,
-                    ),
-                    Text("10m")
-                  ],
-                ),
-              ],
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            SizedBox(
-              width: Get.width * 0.6,
-              child: Text(
-                'ឆ្ងុយឆ្ងាញ់ថែមទាំងមានបន្លែ',
-                overflow: TextOverflow.ellipsis,
-                maxLines: 1,
-                style: TextStyle(
-                  color: AppColor.textSecondaryColor,
-                  fontSize: 14,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ],
+    // return Row(
+    //   mainAxisAlignment: MainAxisAlignment.start,
+    //   crossAxisAlignment: CrossAxisAlignment.start,
+    //   spacing: 16,
+    //   children: [
+    //     Container(
+    //       height: Get.height * 0.1,
+    //       width: Get.width * 0.2,
+    //       clipBehavior: Clip.hardEdge,
+    //       decoration: BoxDecoration(
+    //         borderRadius: BorderRadius.circular(10),
+    //         border: Border.all(
+    //           color: AppColor.texttieraryColor,
+    //           width: 1,
+    //         ),
+    //       ),
+    //       child: CachedNetworkImage(
+    //         imageUrl:
+    //             'https://images.squarespace-cdn.com/content/v1/5854c249bebafb497fb1865e/1613224791292-SEG956MV65X262I3QWP4/IMG_76361603601447181+2.jpg?format=2500w',
+    //         fit: BoxFit.cover,
+    //       ),
+    //     ),
+    //     Column(
+    //       crossAxisAlignment: CrossAxisAlignment.start,
+    //       children: [
+    //         Text(
+    //           'ឆាឡុកឡាក់',
+    //           style: TextStyle(
+    //             fontSize: 18,
+    //             color: AppColor.secondaryColor,
+    //           ),
+    //         ),
+    //         const SizedBox(
+    //           height: 5,
+    //         ),
+    //         Row(
+    //           crossAxisAlignment: CrossAxisAlignment.start,
+    //           spacing: 10,
+    //           children: [
+    //             Row(
+    //               children: [
+    //                 Icon(
+    //                   Icons.star,
+    //                   color: Color(0xFFFCD400),
+    //                 ),
+    //                 Text("4.5")
+    //               ],
+    //             ),
+    //             Row(
+    //               children: [
+    //                 Icon(
+    //                   Icons.alarm,
+    //                   color: AppColor.texttieraryColor,
+    //                 ),
+    //                 Text("10m")
+    //               ],
+    //             ),
+    //           ],
+    //         ),
+    //         const SizedBox(
+    //           height: 5,
+    //         ),
+    //         SizedBox(
+    //           width: Get.width * 0.6,
+    //           child: Text(
+    //             'ឆ្ងុយឆ្ងាញ់ថែមទាំងមានបន្លែ',
+    //             overflow: TextOverflow.ellipsis,
+    //             maxLines: 1,
+    //             style: TextStyle(
+    //               color: AppColor.textSecondaryColor,
+    //               fontSize: 14,
+    //             ),
+    //           ),
+    //         ),
+    //       ],
+    //     ),
+    //   ],
+    // );
+    return PisaFoodItemCard(
+      onTap: () {
+        Get.toNamed(RoutesName.details);
+      },
+      heroTag: 'heroTag',
+      imageUrl:
+          'https://images.squarespace-cdn.com/content/v1/5854c249bebafb497fb1865e/1613224791292-SEG956MV65X262I3QWP4/IMG_76361603601447181+2.jpg?format=2500w',
+      name: 'ឆាឡុកឡាក់',
+      duration: 10,
+      rating: 4.5,
     );
   }
 }

@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:pisa/core/constants/pisa_styles.dart';
 import 'package:pisa/features/search_screen/controller/search_controller.dart';
 import 'package:pisa/routes/app_routes.dart';
+import 'package:pisa/widgets/pisa_food_item_card.dart';
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});
@@ -33,7 +34,17 @@ class _SearchScreenState extends State<SearchScreen> {
                 child: ListView.separated(
                   itemCount: 10,
                   itemBuilder: (context, index) {
-                    return listCardItem(controller);
+                    return PisaFoodItemCard(
+                      name: 'ឆាឡុកឡាក់',
+                      duration: 10,
+                      rating: 4.5,
+                      imageUrl:
+                          'https://images.squarespace-cdn.com/content/v1/5854c249bebafb497fb1865e/1613224791292-SEG956MV65X262I3QWP4/IMG_76361603601447181+2.jpg?format=2500w',
+                      onTap: () {
+                        Get.toNamed(RoutesName.details);
+                      },
+                      heroTag: 'heroTag',
+                    );
                   },
                   separatorBuilder: (context, index) {
                     return SizedBox(
@@ -97,84 +108,83 @@ class _SearchScreenState extends State<SearchScreen> {
     return Bounceable(
       onTap: () {
         Get.toNamed(RoutesName.details);
-       },
+      },
       child: Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(5),
-        color: AppColor.texttieraryColor.withOpacity(0.02),
-      ),
-      width: Get.width,
-      height: Get.height * 0.1,
-      child: Row(
-        spacing: 16,
-        children: [
-          SizedBox(
-            height: Get.height * 0.1,
-            width: Get.width * 0.2,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(5),
-              child: Image.network(
-                controller.imgurl.value,
-                fit: BoxFit.cover,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(5),
+          color: AppColor.texttieraryColor.withOpacity(0.02),
+        ),
+        width: Get.width,
+        height: Get.height * 0.1,
+        child: Row(
+          spacing: 16,
+          children: [
+            SizedBox(
+              height: Get.height * 0.1,
+              width: Get.width * 0.2,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(5),
+                child: Image.network(
+                  controller.imgurl.value,
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
-          ),
-          Padding(
-            padding: EdgeInsets.symmetric(
-              vertical: 5,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.start,
-              spacing: 5,
-              children: [
-                Text(
-                  controller.title.value,
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
-                    color: AppColor.secondaryColor,
+            Padding(
+              padding: EdgeInsets.symmetric(
+                vertical: 5,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.start,
+                spacing: 5,
+                children: [
+                  Text(
+                    controller.title.value,
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w500,
+                      color: AppColor.secondaryColor,
+                    ),
                   ),
-                ),
-                Row(
-                  children: [
-                    Icon(
-                      Icons.alarm,
-                      color: AppColor.textSecondaryColor,
-                      size: 14,
-                    ),
-                    Text(
-                      " រយៈពេល 10 នាទី",
-                      style: TextStyle(
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.alarm,
                         color: AppColor.textSecondaryColor,
-                        fontSize: 12,
+                        size: 14,
                       ),
-                    ),
-                  ],
-                ),
-
-                Row(
-                  children: [
-                    Icon(
-                      Icons.star,
-                      color: Color(0xFFFCD400),
-                      size: 14,
-                    ),
-                    Text(
-                      "4.5",
-                      style: TextStyle(
-                        color: AppColor.textSecondaryColor,
-                        fontSize: 12,
+                      Text(
+                        " រយៈពេល 10 នាទី",
+                        style: TextStyle(
+                          color: AppColor.textSecondaryColor,
+                          fontSize: 12,
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-              ],
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.star,
+                        color: Color(0xFFFCD400),
+                        size: 14,
+                      ),
+                      Text(
+                        "4.5",
+                        style: TextStyle(
+                          color: AppColor.textSecondaryColor,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
-    ),
     );
   }
 }
