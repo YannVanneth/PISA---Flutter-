@@ -12,17 +12,19 @@ import 'package:pisa/widgets/pisa_food_item_card.dart';
 import 'package:soft_edge_blur/soft_edge_blur.dart';
 
 import '../controller/home_controller.dart';
+import '../model/user_model.dart';
 
-class HomeView extends StatelessWidget {
-  const HomeView({super.key});
+class HomeView extends GetView<HomeController> {
+  UserModel account;
+  HomeView({super.key, UserModel? account}) : account = account ?? UserModel();
 
   @override
   Widget build(BuildContext context) {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
-
+    controller.greetingTime();
     return GetBuilder(
-      init: HomeController(),
-      builder: (controller) => Scaffold(
+      init: controller,
+      builder: (_) => Scaffold(
         backgroundColor: isDarkMode ? Colors.black : AppColor.secondaryColor,
         body: SafeArea(
           child: Padding(
@@ -137,7 +139,7 @@ class HomeView extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  "Good Morning",
+                  controller.greeting.value,
                   style: TextStyle(
                       color: isDarkMode ? Colors.white : AppColor.primaryColor),
                 ),
@@ -151,7 +153,7 @@ class HomeView extends StatelessWidget {
               ],
             ),
             Text(
-              "User !",
+              "${account.firstName ?? "User"} !",
               style: TextStyle(
                 fontSize: 28,
                 color: isDarkMode ? Colors.white : AppColor.primaryColor,

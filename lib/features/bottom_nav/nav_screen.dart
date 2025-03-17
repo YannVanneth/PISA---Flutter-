@@ -1,45 +1,37 @@
-import 'package:cuberto_bottom_bar/cuberto_bottom_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pisa/core/constants/pisa_styles.dart';
-import 'package:pisa/features/authentication/views/setting_screen.dart';
-import 'package:pisa/features/details/detail_screen.dart';
-import 'package:pisa/features/chatbot/view/chat_bot.dart';
-import 'package:pisa/features/home_screen/views/home_view.dart';
-import 'package:pisa/features/settings/setting_screen.dart';
-import 'package:pisa/features/wistlist_screen/wistlist_screen.dart';
 
+import '../authentication/views/setting_screen.dart';
+import '../home_screen/views/home_view.dart';
+import '../wistlist_screen/wistlist_screen.dart';
 import 'controller/nav_controller.dart';
 
-class NavigationBarScreen extends StatefulWidget {
+class NavigationBarScreen extends GetView<NavController> {
   const NavigationBarScreen({super.key});
-
-  @override
-  State<NavigationBarScreen> createState() => _NavigationBarScreenState();
-}
-
-class _NavigationBarScreenState extends State<NavigationBarScreen> {
-  final NavController navController = Get.put(NavController());
-
-  final List<Widget> screens = [
-    HomeView(),
-    WistlistScreen(),
-    SettingsScreen(),
-  ];
 
   @override
   Widget build(BuildContext context) {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
 
-    return Obx(
-      () => Scaffold(
+    return GetX(
+      init: controller,
+      builder: (_) => Scaffold(
         body: IndexedStack(
-          index: navController.currentIndex.value,
-          children: screens,
+          index: controller.currentIndex.value,
+          children: [
+            HomeView(
+              account: controller.account.value,
+            ),
+            WistlistScreen(),
+            SettingsScreen(
+              account: controller.account.value,
+            ),
+          ],
         ),
         bottomNavigationBar: BottomNavigationBar(
-          currentIndex: navController.currentIndex.value,
-          onTap: (index) => navController.changePage(index),
+          currentIndex: controller.currentIndex.value,
+          onTap: (index) => controller.changePage(index),
           type: BottomNavigationBarType.fixed,
           backgroundColor: isDarkMode ? Colors.black : Colors.white,
           selectedItemColor: AppColor.secondaryColor,

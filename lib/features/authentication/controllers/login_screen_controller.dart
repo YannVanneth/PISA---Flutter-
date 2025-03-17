@@ -1,8 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
+import '../../../core/constants/pisa_server.dart';
 import '../../../routes/app_routes.dart';
 import '../../bottom_nav/nav_screen.dart';
+import '../../home_screen/model/user_model.dart';
 import '../../home_screen/views/home_view.dart';
 import 'google_authentication.dart';
 
@@ -32,8 +34,14 @@ class LoginScreenController extends GetxController {
   Future<void> loginWithGoogle() async {
     try {
       final account = await AuthService().signInWithGoogle();
-      if (account) {
-        Get.offAllNamed(RoutesName.navigation);
+      if (!account.containsKey('error')) {
+        final user = await PisaServer().dio.get(
+            '${PisaServer().baseURL}/v1/userProfile/${account['user_profile_id']}');
+
+        Get.offAllNamed(
+          RoutesName.navigation,
+          arguments: UserModel.fromJson(user.data),
+        );
       } else {
         Get.snackbar('Error', 'Failed to login with Google');
       }

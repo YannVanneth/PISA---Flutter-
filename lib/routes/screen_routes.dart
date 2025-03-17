@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:pisa/features/Splash%20Screen/view/splash_screen.dart';
 import 'package:pisa/features/authentication/binding/RegisterScreenBinding.dart';
 import 'package:pisa/features/authentication/views/login_screen.dart';
 import 'package:pisa/features/authentication/views/otp_screen.dart';
@@ -26,7 +27,11 @@ import '../features/authentication/views/verify_screen.dart';
 var appRoutes = [
   GetPage(name: RoutesName.details, page: () => DetailScreen()),
   GetPage(name: RoutesName.search, page: () => SearchScreen()),
-  GetPage(name: RoutesName.home, page: () => HomeView()),
+  GetPage(
+    name: RoutesName.home,
+    page: () => HomeView(),
+    binding: HomeBinding(),
+  ),
   GetPage(name: RoutesName.notification, page: () => NotificationScreen()),
   GetPage(name: RoutesName.filterscreen, page: () => FilterScreen()),
   GetPage(
@@ -61,4 +66,5 @@ var appRoutes = [
     page: () => SettingScreen(),
     binding: SettingBinding(),
   ),
+  GetPage(name: RoutesName.splashScreen, page: () => SplashScreen()),
 ];
