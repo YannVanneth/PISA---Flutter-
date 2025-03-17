@@ -10,7 +10,6 @@ class SettingScreen extends GetView<SettingScreenController> {
 
   @override
   Widget build(BuildContext context) {
-    var count = controller.count.value;
     return GetX(
       init: controller,
       builder: (_) => Scaffold(
@@ -24,8 +23,6 @@ class SettingScreen extends GetView<SettingScreenController> {
   }
 
   PreferredSize _appBar() {
-    var count = controller.count.value;
-
     Widget hero() {
       return Container(
         width: Get.width,
@@ -92,15 +89,6 @@ class SettingScreen extends GetView<SettingScreenController> {
   }
 
   Widget _body() {
-    print("DEBUG: SettingScreen -> ${controller.heroBackgroundColor.value}");
-    print("DEBUG: ThemeMode -> ${controller.isDarkMode.value}");
-
-    Widget itemlist() {
-      return Row(
-        children: [],
-      );
-    }
-
     return Container(
       color: Get.theme.primaryColor,
       padding: EdgeInsets.symmetric(vertical: 30),

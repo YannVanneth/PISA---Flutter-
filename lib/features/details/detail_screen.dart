@@ -179,7 +179,7 @@ class _DetailScreenState extends State<DetailScreen> {
                                             ),
                                             SizedBox(height: 8),
                                             Text(
-                                              'This is a great recipe! I tried it yesterday and it turned out perfect. The instructions were clear and easy to follow.',
+                                              'This is a great recipe! I tried it yesterday and it turned out perfect. The instructions were clear and easy to follow.This is a great recipe! I tried it yesterday and it turned out perfect. The instructions were clear and easy to follow.',
                                               style: TextStyle(
                                                 color: Theme.of(context)
                                                     .textTheme
