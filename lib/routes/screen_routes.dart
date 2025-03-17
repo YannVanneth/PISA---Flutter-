@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:pisa/features/authentication/binding/register_binding.dart';
 import 'package:pisa/features/authentication/views/login_screen.dart';
 import 'package:pisa/features/authentication/views/otp_screen.dart';
 import 'package:pisa/features/authentication/views/register_screen.dart';
@@ -37,7 +38,7 @@ var appRoutes = [
   GetPage(name: RoutesName.updateinfo, page: () => UpdateInformation()),
   GetPage(name: RoutesName.verify, page: () => VerifyScreen()),
   GetPage(name: RoutesName.settings, page: () => SettingsScreen()),
-  GetPage(name: RoutesName.register, page: () => RegisterScreen()),
+  GetPage(name: RoutesName.register, page: () => RegisterScreen(),binding: RegisterBinding(),),
   GetPage(name: RoutesName.otp, page: () => OtpScreen()),
   GetPage(
     name: RoutesName.chat,
