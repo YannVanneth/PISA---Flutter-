@@ -109,83 +109,83 @@ class _SearchScreenState extends State<SearchScreen> {
       onTap: () {
         Get.toNamed(RoutesName.details);
       },
-      },
       child: Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(5),
-          color: AppColor.texttieraryColor.withOpacity(0.02),
-        ),
-        width: Get.width,
-        height: Get.height * 0.1,
-        child: Row(
-          spacing: 16,
-          children: [
-            SizedBox(
-              height: Get.height * 0.1,
-              width: Get.width * 0.2,
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(5),
-                child: Image.network(
-                  controller.imgurl.value,
-                  fit: BoxFit.cover,
-                ),
-              ),
-            ),
-            Padding(
-              padding: EdgeInsets.symmetric(
-                vertical: 5,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.start,
-                spacing: 5,
-                children: [
-                  Text(
-                    controller.title.value,
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
-                      color: AppColor.secondaryColor,
-                    ),
-                  ),
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.alarm,
-                        color: AppColor.textSecondaryColor,
-                        size: 14,
-                      ),
-                      Text(
-                        " រយៈពេល 10 នាទី",
-                        style: TextStyle(
-                          color: AppColor.textSecondaryColor,
-                          fontSize: 12,
-                        ),
-                      ),
-                    ],
-                  ),
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.star,
-                        color: Color(0xFFFCD400),
-                        size: 14,
-                      ),
-                      Text(
-                        "4.5",
-                        style: TextStyle(
-                          color: AppColor.textSecondaryColor,
-                          fontSize: 12,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(5),
+        color: AppColor.texttieraryColor.withOpacity(0.02),
       ),
+      width: Get.width,
+      height: Get.height * 0.1,
+      child: Row(
+        spacing: 16,
+        children: [
+          SizedBox(
+            height: Get.height * 0.1,
+            width: Get.width * 0.2,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(5),
+              child: Image.network(
+                controller.imgurl.value,
+                fit: BoxFit.cover,
+              ),
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.symmetric(
+              vertical: 5,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.start,
+              spacing: 5,
+              children: [
+                Text(
+                  controller.title.value,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                    color: AppColor.secondaryColor,
+                  ),
+                ),
+                Row(
+                  children: [
+                    Icon(
+                      Icons.alarm,
+                      color: AppColor.textSecondaryColor,
+                      size: 14,
+                    ),
+                    Text(
+                      " រយៈពេល 10 នាទី",
+                      style: TextStyle(
+                        color: AppColor.textSecondaryColor,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
+
+                Row(
+                  children: [
+                    Icon(
+                      Icons.star,
+                      color: Color(0xFFFCD400),
+                      size: 14,
+                    ),
+                    Text(
+                      "4.5",
+                      style: TextStyle(
+                        color: AppColor.textSecondaryColor,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
     );
   }
 }
