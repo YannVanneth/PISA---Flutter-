@@ -107,3 +107,23 @@ class MessageBubble extends StatelessWidget {
     return '${timestamp.hour}:${timestamp.minute.toString().padLeft(2, '0')}';
   }
 }
+
+// Add custom message type to handle AI typing indicator
+class TypingIndicator extends Message {
+  const TypingIndicator({
+    required super.id,
+    required super.author,
+    required super.createdAt,
+  });
+}
+
+// In controller
+void showTypingIndicator() {
+  messages.insert(
+      0,
+      TypingIndicator(
+        id: UniqueKey().toString(),
+        author: controller.bot,
+        createdAt: DateTime.now().millisecondsSinceEpoch,
+      ));
+}
