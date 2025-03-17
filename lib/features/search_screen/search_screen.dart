@@ -67,7 +67,7 @@ class _SearchScreenState extends State<SearchScreen> {
         child: AbsorbPointer(
           child: Container(
             decoration: BoxDecoration(
-              color: AppColor.primaryColor,
+              color: AppColor.textSecondaryColor,
               borderRadius: BorderRadius.circular(16),
             ),
             child: TextField(
