@@ -57,18 +57,8 @@ class _FilterScreenState extends State<FilterScreen> {
                       return content();
                     },
                     separatorBuilder: (context, index) {
-                      return Column(
-                        children: [
-                          SizedBox(
-                            height: 5,
-                          ),
-                          Divider(
-                            color: AppColor.texttieraryColor,
-                          ),
-                          SizedBox(
-                            height: 5,
-                          ),
-                        ],
+                      return SizedBox(
+                        height: 16,
                       );
                     },
                   ),

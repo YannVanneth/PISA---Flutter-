@@ -133,7 +133,6 @@ class _DetailScreenState extends State<DetailScreen> {
       },
     );
   }
-
   Widget _buildCarousel() {
     return Column(
       children: [
@@ -554,7 +553,6 @@ class _DetailScreenState extends State<DetailScreen> {
         ],
       );
     }
-
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 20),
       child: Column(

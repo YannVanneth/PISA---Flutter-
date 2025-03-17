@@ -12,6 +12,7 @@ import 'package:pisa/main.dart';
 void main() {
   testWidgets('Counter increments smoke test', (WidgetTester tester) async {
     // Build our app and trigger a frame.
+    // await tester.pumpWidget(PISAapp());
     await tester.pumpWidget(PISAapp());
 
     // Verify that our counter starts at 0.

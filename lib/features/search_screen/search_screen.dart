@@ -109,6 +109,7 @@ class _SearchScreenState extends State<SearchScreen> {
       onTap: () {
         Get.toNamed(RoutesName.details);
       },
+      },
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(5),
