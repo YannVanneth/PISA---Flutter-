@@ -4,6 +4,7 @@ import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:pisa/features/authentication/controllers/login_screen_controller.dart';
+import 'package:pisa/routes/app_routes.dart';
 import 'package:pisa/widgets/button.dart';
 import 'package:pisa/widgets/main_button.dart';
 import 'package:pisa/widgets/pisa_text_field.dart';
@@ -16,6 +17,7 @@ class LoginScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final LoginScreenController controller = Get.find<LoginScreenController>();
     final formKey = GlobalKey<FormState>();
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
       body: SafeArea(
@@ -24,11 +26,17 @@ class LoginScreen extends StatelessWidget {
             children: [
               SizedBox(height: 60.5),
               Center(
-                child: SvgPicture.asset(
-                  'assets/images/svg/PISA - Logo.svg',
-                  height: 78,
-                  width: 117,
-                ),
+                child: isDarkMode
+                    ? SvgPicture.asset(
+                        'assets/images/svg/pisa_logo_dark.svg',
+                        height: 78,
+                        width: 117,
+                      )
+                    : SvgPicture.asset(
+                        'assets/images/svg/PISA - Logo.svg',
+                        height: 78,
+                        width: 117,
+                      ),
               ),
               SizedBox(height: 50),
               Padding(
@@ -134,12 +142,7 @@ class LoginScreen extends StatelessWidget {
                         children: [
                           Text("Don't have an account? "),
                           GestureDetector(
-                            onTap: () => Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => RegisterScreen(),
-                              ),
-                            ),
+                            onTap: () => Get.toNamed(RoutesName.register),
                             child: Text(
                               'Register',
                               style: TextStyle(
