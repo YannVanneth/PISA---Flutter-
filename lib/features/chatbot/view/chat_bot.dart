@@ -79,6 +79,12 @@ class ChatView extends GetView<ChatbotController> {
                         ),
                       );
                     } else {
+                      // return Chat(
+                      //   messages: [],
+                      //   onSendPressed: (value) {},
+                      //   user: types.User(id: 'asasdsad'),
+                      // );
+
                       return MessageBubble(
                         index: index,
                         message: controller.messages[index],

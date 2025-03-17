@@ -60,7 +60,7 @@ class _PisaImagePicker extends State<PisaImagePicker> {
             Center(
               child: _selectedImage == null
                   ? Icon(
-                      Icons.image,
+                      Icons.person,
                       size: 50,
                       color: Colors.grey.shade600,
                     )
