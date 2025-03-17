@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
+import '../../bottom_nav/nav_screen.dart';
 import '../../home_screen/views/home_view.dart';
 import 'google_authentication.dart';
 
@@ -24,7 +25,7 @@ class LoginScreenController extends GetxController {
   }
 
   void accountLogin() {
-    Get.offAll(() => HomeView());
+    Get.offAll(() => NavigationBarScreen());
   }
 
   Future<void> loginWithGoogle() async {

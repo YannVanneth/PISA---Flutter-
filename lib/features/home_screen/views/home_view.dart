@@ -183,6 +183,7 @@ class HomeView extends StatelessWidget {
         {required String imageURL, String title = "សម្លកកូរ"}) {
       return SizedBox(
         height: Get.height * 0.3,
+        height: Get.height * 0.3,
         child: Stack(
           children: [
             SoftEdgeBlur(
@@ -230,7 +231,7 @@ class HomeView extends StatelessWidget {
       );
     }
 
-    Widget listCard({double width = 120, double height = 140}) {
+    Widget listCard() {
       return Bounceable(
         onTap: () => Get.toNamed(RoutesName.details),
         child: Container(
@@ -245,8 +246,8 @@ class HomeView extends StatelessWidget {
                 : null,
           ),
           child: SizedBox(
-            width: width,
-            height: height,
+            width: Get.width * 0.35,
+            height: Get.height * 0.25,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: 10,
@@ -256,8 +257,6 @@ class HomeView extends StatelessWidget {
                   child: CachedNetworkImage(
                     imageUrl: carousel[0],
                     fit: BoxFit.cover,
-                    height: height,
-                    width: width,
                   ),
                 ),
                 Expanded(
@@ -491,6 +490,7 @@ class HomeView extends StatelessWidget {
 
     Widget listCard2() {
       return Container(
+        height: Get.height * 0.3,
         padding: EdgeInsets.symmetric(vertical: 20),
         color: isDarkMode ? Colors.black : AppColor.secondaryColor,
         child: Padding(
@@ -511,7 +511,7 @@ class HomeView extends StatelessWidget {
               ),
               Expanded(
                 child: SizedBox(
-                  height: Get.height * 0.22,
+                  height: Get.height * 0.25,
                   child: ListView.separated(
                     itemBuilder: (context, index) => listCard(),
                     separatorBuilder: (context, index) => SizedBox(
@@ -599,7 +599,7 @@ class HomeView extends StatelessWidget {
                   },
                   separatorBuilder: (context, index) {
                     return SizedBox(
-                      height: 10,
+                      height: 15,
                     );
                   },
                 );

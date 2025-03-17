@@ -38,6 +38,8 @@ dependencies:
   carousel_slider: ^5.0.0
   enhanced_paginated_view: ^2.0.3
   cuberto_bottom_bar: ^3.1.0
+  introduction_screen: ^3.1.17
+  shared_preferences: ^2.5.2
 
   # getX
   get: ^4.7.2
@@ -85,6 +87,12 @@ dependencies:
   image_picker: ^1.1.2
   flutter_secure_storage: ^9.2.4
 
+
+  # Gemini
+  google_generative_ai: ^0.4.6
+  typewritertext: ^3.0.9
+  pretty_animated_text: ^2.0.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -106,6 +114,7 @@ flutter:
   assets:
     - assets/images/png/
     - assets/images/svg/
+    - assets/images/boarding/
     - assets/
     - assets/icons/
   #   - images/a_dot_burr.jpeg
