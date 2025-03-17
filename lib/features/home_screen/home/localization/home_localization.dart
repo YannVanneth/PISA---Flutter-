@@ -7,7 +7,11 @@ class HomeLocalization implements PISALocalizations {
       "HomeScreen_Text": "Home Screen",
       "HomeScreen_btn": "Change Language",
       "Go_To_Detail_Screen": "Go to detail screen",
-      "Detail_Screen_Text": "Detail Screen"
+      "Detail_Screen_Text": "Detail Screen",
+      "HomeScreen_Good_Morning": "Good Morning",
+      "HomeScreen_Good_Afternoon": "Good Afternoon",
+      "HomeScreen_Good_Evening": "Good Evening",
+      "HomeScreen_Good_Night": "Good Night",
     };
   }
 
@@ -17,7 +21,11 @@ class HomeLocalization implements PISALocalizations {
       "HomeScreen_Text": "ទំព័រដើម",
       "HomeScreen_btn": "ប្ដូរភាសារ",
       "Go_To_Detail_Screen": "ទៅកាន់ទំព័រមីនុយ",
-      "Detail_Screen_Text": "ទំព័រមីនុយ"
+      "Detail_Screen_Text": "ទំព័រមីនុយ",
+      "HomeScreen_Good_Morning": "អរុណសួស្តី",
+      "HomeScreen_Good_Afternoon": "ទិវារសួស្តី",
+      "HomeScreen_Good_Evening": "សាយណ្ណសួស្ដី ",
+      "HomeScreen_Good_Night": "រាត្រីសួស្តី",
     };
   }
 }
