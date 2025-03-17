@@ -63,11 +63,7 @@ class HomeView extends StatelessWidget {
 
     return GestureDetector(
       onTap: () {
-        Get.to(
-          () => SearchScreen(),
-          transition: Transition.fadeIn,
-          duration: Duration(milliseconds: 500),
-        );
+        Get.toNamed(RoutesName.search);
       },
       child: Hero(
         tag: 'search',
