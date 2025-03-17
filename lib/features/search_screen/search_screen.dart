@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:get/get.dart';
@@ -108,7 +107,6 @@ class _SearchScreenState extends State<SearchScreen> {
     return Bounceable(
       onTap: () {
         Get.toNamed(RoutesName.details);
-      },
       },
       child: Container(
         decoration: BoxDecoration(

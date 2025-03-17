@@ -183,7 +183,6 @@ class HomeView extends StatelessWidget {
         {required String imageURL, String title = "សម្លកកូរ"}) {
       return SizedBox(
         height: Get.height * 0.3,
-        height: Get.height * 0.3,
         child: Stack(
           children: [
             SoftEdgeBlur(

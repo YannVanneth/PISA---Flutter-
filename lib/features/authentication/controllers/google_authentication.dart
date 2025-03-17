@@ -23,8 +23,6 @@ class AuthService {
     try {
       final isSignIn = await _googleSignIn.isSignedIn();
 
-      print("isSignIn = ==== $isSignIn");
-
       final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
       if (googleUser == null) return false;
 

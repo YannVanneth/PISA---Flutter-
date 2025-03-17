@@ -26,6 +26,22 @@ class AppColor extends PisaStyles {
   static const Color textSecondaryColor = Color(0xFF111827);
   static const Color texttieraryColor = Color(0x34343434);
   static const Color errorColor = Color(0xFFFF3333);
+
+  // Dark theme colors
+  static const Color darkPrimaryColor = Color(0xFF121212);
+  static const Color darkSecondaryColor =
+      Color(0xFF2E9959); // Lighter green for better visibility
+  static const Color darkTertiaryColor = Color(0xFF3FAB6E);
+  static const Color darkTextPrimaryColor = Color(0xFFFFFFFF);
+  static const Color darkTextSecondaryColor = Color(0xFFE0E0E0);
+  static const Color darkTexttieraryColor =
+      Color(0x99FFFFFF); // Semi-transparent white
+
+  // Helper method to get color based on brightness
+  static Color getColor(
+      Color lightColor, Color darkColor, Brightness brightness) {
+    return brightness == Brightness.light ? lightColor : darkColor;
+  }
 }
 
 class AppFonts extends PisaStyles {
