@@ -62,66 +62,68 @@ class HomeView extends StatelessWidget {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
 
     return GestureDetector(
-      onTap: () {
-        Get.to(
-          () => SearchScreen(),
-          transition: Transition.fadeIn,
-          duration: Duration(milliseconds: 500),
-        );
-      },
-      child: Hero(
-        tag: 'search',
-        child: Material(
-          type: MaterialType.transparency,
-          child: AbsorbPointer(
-            child: Container(
-              decoration: BoxDecoration(
-                color:
-                    isDarkMode ? Colors.grey.shade900 : AppColor.primaryColor,
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: TextField(
-                autofocus: true,
-                readOnly: true,
-                decoration: InputDecoration(
-                  hintText: 'Search',
-                  hintStyle: TextStyle(
-                    color: isDarkMode ? Colors.grey.shade400 : null,
+        onTap: () {
+          Get.to(
+            () => SearchScreen(),
+            transition: Transition.fadeIn,
+            duration: Duration(milliseconds: 500),
+          );
+        },
+        child: Hero(
+          tag: 'search',
+          child: Material(
+            type: MaterialType.transparency,
+            child: AbsorbPointer(
+              child: Container(
+                decoration: BoxDecoration(
+                  color: isDarkMode ? Colors.grey[800] : AppColor.primaryColor,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: TextField(
+                  autofocus: true,
+                  style: TextStyle(
+                    color: isDarkMode ? Colors.white : AppColor.secondaryColor,
                   ),
-                  prefixIcon: Icon(
-                    Icons.search,
-                    weight: 0.1,
-                    color: isDarkMode ? Colors.grey.shade400 : null,
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16),
-                    borderSide: BorderSide(
+                  decoration: InputDecoration(
+                    hintText: 'Search',
+                    hintStyle: TextStyle(
                       color: isDarkMode
-                          ? Colors.grey.shade800
-                          : AppColor.primaryColor,
+                          ? Colors.grey[400]
+                          : AppColor.textSecondaryColor,
                     ),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16),
-                    borderSide: BorderSide(
-                      color: isDarkMode
-                          ? Colors.grey.shade800
-                          : AppColor.primaryColor,
+                    prefixIcon: Icon(
+                      Icons.search,
+                      weight: 0.1,
+                      color: isDarkMode ? Colors.grey[400] : null,
                     ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(16),
+                      borderSide: BorderSide(
+                        color: isDarkMode
+                            ? Colors.grey[600]!
+                            : AppColor.texttieraryColor,
+                      ),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(16),
+                      borderSide: BorderSide(
+                        color: isDarkMode
+                            ? Colors.grey[600]!
+                            : AppColor.texttieraryColor,
+                      ),
+                    ),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    filled: true,
+                    fillColor:
+                        isDarkMode ? Colors.grey[800] : AppColor.primaryColor,
                   ),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  filled: true,
-                  fillColor:
-                      isDarkMode ? Colors.grey.shade900 : AppColor.primaryColor,
                 ),
               ),
             ),
           ),
-        ),
-      ),
-    );
+        ));
   }
 
   Widget _appBar(BuildContext context) {
@@ -327,7 +329,7 @@ class HomeView extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text("Popular",
+              Text("home_popular_recipe".tr,
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
@@ -335,7 +337,7 @@ class HomeView extends StatelessWidget {
                   )),
               Bounceable(
                 onTap: () => Get.toNamed(RoutesName.filterscreen),
-                child: Text("See all",
+                child: Text("home_see_all".tr,
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
@@ -371,13 +373,13 @@ class HomeView extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text("Popular",
+              Text("home_popular_recipe".tr,
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
                     color: isDarkMode ? Colors.white : Colors.black,
                   )),
-              Text("See all",
+              Text("home_see_all".tr,
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
@@ -495,34 +497,36 @@ class HomeView extends StatelessWidget {
         color: isDarkMode ? Colors.black : AppColor.secondaryColor,
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 16),
-          child: Row(
-            children: [
-              SizedBox(
-                width: Get.width * 0.25,
-                child: Text(
-                  "Khmer Food",
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: isDarkMode ? Colors.white : AppColor.primaryColor,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-              Expanded(
-                child: SizedBox(
-                  height: Get.height * 0.25,
-                  child: ListView.separated(
-                    itemBuilder: (context, index) => listCard(),
-                    separatorBuilder: (context, index) => SizedBox(
-                      width: 10,
+          child: SingleChildScrollView(
+            child: Row(
+              children: [
+                SizedBox(
+                  width: Get.width * 0.25,
+                  child: Text(
+                    "home_khmer_food".tr,
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: isDarkMode ? Colors.white : AppColor.primaryColor,
+                      fontWeight: FontWeight.bold,
                     ),
-                    itemCount: 10,
-                    scrollDirection: Axis.horizontal,
                   ),
                 ),
-              ),
-            ],
+                Expanded(
+                  child: SizedBox(
+                    height: Get.height * 0.25,
+                    child: ListView.separated(
+                      itemBuilder: (context, index) => listCard(),
+                      separatorBuilder: (context, index) => SizedBox(
+                        width: 10,
+                      ),
+                      itemCount: 10,
+                      scrollDirection: Axis.horizontal,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       );
