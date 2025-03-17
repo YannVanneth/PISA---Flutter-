@@ -8,6 +8,7 @@ import 'package:pisa/core/constants/pisa_styles.dart';
 import 'package:pisa/features/details/detail_screen.dart';
 import 'package:pisa/features/search_screen/search_screen.dart';
 import 'package:pisa/routes/app_routes.dart';
+import 'package:pisa/widgets/pisa_food_item_card.dart';
 import 'package:soft_edge_blur/soft_edge_blur.dart';
 
 import '../controller/home_controller.dart';
@@ -17,10 +18,12 @@ class HomeView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+
     return GetBuilder(
       init: HomeController(),
       builder: (controller) => Scaffold(
-        backgroundColor: AppColor.secondaryColor,
+        backgroundColor: isDarkMode ? Colors.black : AppColor.secondaryColor,
         body: SafeArea(
           child: Padding(
             padding: EdgeInsets.only(top: 15, bottom: 0),
@@ -30,7 +33,7 @@ class HomeView extends StatelessWidget {
                 child: CustomScrollView(
                   slivers: [
                     SliverToBoxAdapter(
-                      child: _appBar(),
+                      child: _appBar(context),
                     ),
                     SliverToBoxAdapter(
                       child: SizedBox(
@@ -38,7 +41,7 @@ class HomeView extends StatelessWidget {
                       ),
                     ),
                     SliverToBoxAdapter(
-                      child: _body(controller),
+                      child: _body(controller, context),
                     ),
                     SliverToBoxAdapter(
                       child: SizedBox(
@@ -55,7 +58,9 @@ class HomeView extends StatelessWidget {
     );
   }
 
-  Widget _searchField() {
+  Widget _searchField(BuildContext context) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+
     return GestureDetector(
       onTap: () {
         Get.to(
@@ -71,7 +76,8 @@ class HomeView extends StatelessWidget {
           child: AbsorbPointer(
             child: Container(
               decoration: BoxDecoration(
-                color: AppColor.primaryColor,
+                color:
+                    isDarkMode ? Colors.grey.shade900 : AppColor.primaryColor,
                 borderRadius: BorderRadius.circular(16),
               ),
               child: TextField(
@@ -79,27 +85,36 @@ class HomeView extends StatelessWidget {
                 readOnly: true,
                 decoration: InputDecoration(
                   hintText: 'Search',
+                  hintStyle: TextStyle(
+                    color: isDarkMode ? Colors.grey.shade400 : null,
+                  ),
                   prefixIcon: Icon(
                     Icons.search,
                     weight: 0.1,
+                    color: isDarkMode ? Colors.grey.shade400 : null,
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
                     borderSide: BorderSide(
-                      color: AppColor.primaryColor,
+                      color: isDarkMode
+                          ? Colors.grey.shade800
+                          : AppColor.primaryColor,
                     ),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
                     borderSide: BorderSide(
-                      color: AppColor.primaryColor,
+                      color: isDarkMode
+                          ? Colors.grey.shade800
+                          : AppColor.primaryColor,
                     ),
                   ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
                   ),
                   filled: true,
-                  fillColor: AppColor.primaryColor,
+                  fillColor:
+                      isDarkMode ? Colors.grey.shade900 : AppColor.primaryColor,
                 ),
               ),
             ),
@@ -109,7 +124,9 @@ class HomeView extends StatelessWidget {
     );
   }
 
-  Widget _appBar() {
+  Widget _appBar(BuildContext context) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+
     Widget header() {
       return Padding(
         padding: EdgeInsets.symmetric(horizontal: 16),
@@ -121,20 +138,25 @@ class HomeView extends StatelessWidget {
               children: [
                 Text(
                   "Good Morning",
-                  style: TextStyle(color: AppColor.primaryColor),
+                  style: TextStyle(
+                      color: isDarkMode ? Colors.white : AppColor.primaryColor),
                 ),
                 Bounceable(
                   onTap: () => Get.toNamed(RoutesName.notification),
                   child: Icon(
                     Icons.notifications_none,
-                    color: AppColor.primaryColor,
+                    color: isDarkMode ? Colors.white : AppColor.primaryColor,
                   ),
                 )
               ],
             ),
             Text(
               "User !",
-              style: TextStyle(fontSize: 28, color: AppColor.primaryColor),
+              style: TextStyle(
+                fontSize: 28,
+                color: isDarkMode ? Colors.white : AppColor.primaryColor,
+                fontWeight: isDarkMode ? FontWeight.w600 : FontWeight.normal,
+              ),
             ),
           ],
         ),
@@ -148,17 +170,19 @@ class HomeView extends StatelessWidget {
         header(),
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 13),
-          child: _searchField(),
+          child: _searchField(context),
         ),
       ],
     );
   }
 
-  Widget _body(HomeController controller) {
+  Widget _body(HomeController controller, BuildContext context) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+
     Widget carouselFoodCard(
         {required String imageURL, String title = "សម្លកកូរ"}) {
       return SizedBox(
-        height: Get.height *0.3,
+        height: Get.height * 0.3,
         child: Stack(
           children: [
             SoftEdgeBlur(
@@ -196,6 +220,7 @@ class HomeView extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 28,
                     color: Colors.white,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
               ),
@@ -211,17 +236,20 @@ class HomeView extends StatelessWidget {
         child: Container(
           clipBehavior: Clip.hardEdge,
           decoration: BoxDecoration(
-            color: AppColor.primaryColor,
+            color: isDarkMode ? Colors.grey.shade900 : AppColor.primaryColor,
             borderRadius: BorderRadius.all(
               Radius.circular(5),
             ),
+            border: isDarkMode
+                ? Border.all(color: Colors.grey.shade800, width: 0.5)
+                : null,
           ),
           child: SizedBox(
             width: width,
             height: height,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 5,
+              spacing: 10,
               children: [
                 Expanded(
                   flex: 3,
@@ -246,20 +274,26 @@ class HomeView extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w500,
-                            color: AppColor.secondaryColor,
+                            color: isDarkMode
+                                ? Colors.white
+                                : AppColor.secondaryColor,
                           ),
                         ),
                         Row(
                           children: [
                             Icon(
                               Icons.alarm,
-                              color: AppColor.textSecondaryColor,
+                              color: isDarkMode
+                                  ? Colors.grey.shade400
+                                  : AppColor.textSecondaryColor,
                               size: 14,
                             ),
                             Text(
                               " 10 នាទី",
                               style: TextStyle(
-                                color: AppColor.textSecondaryColor,
+                                color: isDarkMode
+                                    ? Colors.grey.shade400
+                                    : AppColor.textSecondaryColor,
                                 fontSize: 12,
                               ),
                             ),
@@ -277,14 +311,6 @@ class HomeView extends StatelessWidget {
                             ),
                           ],
                         ),
-                        // Text(
-                        //   "description",
-                        //   style: TextStyle(
-                        //     fontSize: 11,
-                        //     fontWeight: FontWeight.w500,
-                        //     color: AppColor.textSecondaryColor,
-                        //   ),
-                        // ),
                       ],
                     ),
                   ),
@@ -307,6 +333,7 @@ class HomeView extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
+                    color: isDarkMode ? Colors.white : Colors.black,
                   )),
               Bounceable(
                 onTap: () => Get.toNamed(RoutesName.filterscreen),
@@ -314,6 +341,8 @@ class HomeView extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
+                      color:
+                          isDarkMode ? AppColor.secondaryColor : Colors.black,
                     )),
               )
             ],
@@ -348,11 +377,13 @@ class HomeView extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
+                    color: isDarkMode ? Colors.white : Colors.black,
                   )),
               Text("See all",
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
+                    color: isDarkMode ? AppColor.secondaryColor : Colors.black,
                   ))
             ],
           ),
@@ -433,11 +464,13 @@ class HomeView extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
+                    color: isDarkMode ? Colors.white : Colors.black,
                   )),
               Text("See all",
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
+                    color: isDarkMode ? AppColor.secondaryColor : Colors.black,
                   )),
             ],
           ),
@@ -459,7 +492,7 @@ class HomeView extends StatelessWidget {
     Widget listCard2() {
       return Container(
         padding: EdgeInsets.symmetric(vertical: 20),
-        color: AppColor.secondaryColor,
+        color: isDarkMode ? Colors.black : AppColor.secondaryColor,
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 16),
           child: Row(
@@ -471,7 +504,7 @@ class HomeView extends StatelessWidget {
                   maxLines: 3,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: AppColor.primaryColor,
+                    color: isDarkMode ? Colors.white : AppColor.primaryColor,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -497,86 +530,15 @@ class HomeView extends StatelessWidget {
 
     Widget listCard3() {
       Widget listCardItem(HomeController controller) {
-        return Bounceable(
+        return PisaFoodItemCard(
           onTap: () {
             Get.toNamed(RoutesName.details);
           },
-          child: Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(5),
-              color: AppColor.texttieraryColor.withOpacity(0.02),
-            ),
-            width: Get.width,
-            height: Get.height * 0.1,
-            child: Row(
-              spacing: 16,
-              children: [
-                SizedBox(
-                  height: Get.height * 0.1,
-                  width: Get.width * 0.2,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(5),
-                    child: Image.network(
-                      controller.imgurl.value,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: EdgeInsets.symmetric(
-                    vertical: 5,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    spacing: 5,
-                    children: [
-                      Text(
-                        controller.title.value,
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w500,
-                          color: AppColor.secondaryColor,
-                        ),
-                      ),
-                      Row(
-                        children: [
-                          Icon(
-                            Icons.alarm,
-                            color: AppColor.textSecondaryColor,
-                            size: 14,
-                          ),
-                          Text(
-                            " រយៈពេល 10 នាទី",
-                            style: TextStyle(
-                              color: AppColor.textSecondaryColor,
-                              fontSize: 12,
-                            ),
-                          ),
-                        ],
-                      ),
-                      Row(
-                        children: [
-                          Icon(
-                            Icons.star,
-                            color: Color(0xFFFCD400),
-                            size: 14,
-                          ),
-                          Text(
-                            "4.5",
-                            style: TextStyle(
-                              color: AppColor.textSecondaryColor,
-                              fontSize: 12,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
+          heroTag: "heroTag",
+          imageUrl: carousel[0],
+          name: "ម្ជូរសាច់គោ",
+          duration: 10,
+          rating: 4.5,
         );
       }
 
@@ -593,6 +555,7 @@ class HomeView extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
+                    color: isDarkMode ? Colors.white : Colors.black,
                   ),
                 ),
                 Bounceable(
@@ -602,6 +565,8 @@ class HomeView extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
+                      color:
+                          isDarkMode ? AppColor.secondaryColor : Colors.black,
                     ),
                   ),
                 )
@@ -648,9 +613,12 @@ class HomeView extends StatelessWidget {
     return Container(
       width: Get.width,
       decoration: BoxDecoration(
-        color: AppColor.primaryColor,
+        color: isDarkMode ? Colors.black : AppColor.primaryColor,
         borderRadius: BorderRadius.only(
             topLeft: Radius.circular(18), topRight: Radius.circular(18)),
+        border: isDarkMode
+            ? Border.all(color: Colors.grey.shade900, width: 0.5)
+            : null,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,

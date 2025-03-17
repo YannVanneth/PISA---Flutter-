@@ -90,86 +90,89 @@ class _PisaTextFieldState extends State<PisaTextField>
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              margin: const EdgeInsets.only(top: 8),
-              child: TextFormField(
-                controller: widget.controller,
-                focusNode: _focusNode,
-                obscureText: widget.obscureText,
-                keyboardType: widget.keyboardType,
-                onChanged: widget.onChanged,
-                style: const TextStyle(fontSize: 16),
-                cursorColor: AppColor.tertiaryColor,
-                decoration: InputDecoration(
-                  hintText: widget.labelText,
-                  fillColor: _isFocused ? Colors.white : Colors.grey.shade50,
-                  filled: true,
-                  contentPadding:
-                      const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12.0),
-                    borderSide: BorderSide(
-                      color: hasError ? Colors.red : Colors.green,
-                      width: 1.0,
-                    ),
+            TextFormField(
+              controller: widget.controller,
+              focusNode: _focusNode,
+              obscureText: widget.obscureText,
+              keyboardType: widget.keyboardType,
+              onChanged: widget.onChanged,
+              style: TextStyle(
+                  fontSize: 16,
+                  color: Theme.of(context).textTheme.bodyLarge?.color),
+              cursorColor: AppColor.tertiaryColor,
+              decoration: InputDecoration(
+                hintText: widget.labelText,
+                hintStyle: TextStyle(color: Colors.grey),
+                fillColor: _isFocused
+                    ? Theme.of(context).cardColor
+                    : Theme.of(context).canvasColor,
+                filled: true,
+                contentPadding:
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12.0),
+                  borderSide: BorderSide(
+                    color: hasError ? Colors.red : Theme.of(context).cardColor,
+                    width: 1.0,
                   ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12.0),
-                    borderSide: BorderSide(
-                      color: hasError ? Colors.red : Colors.grey,
-                      width: 1.0,
-                    ),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12.0),
+                  borderSide: BorderSide(
+                    color: hasError ? Colors.red : Colors.grey,
+                    width: 1.0,
                   ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12.0),
-                    borderSide: BorderSide(
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12.0),
+                  borderSide: BorderSide(
+                    color: hasError ? Colors.red : AppColor.tertiaryColor,
+                    width: 1.5,
+                  ),
+                ),
+                errorBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12.0),
+                  borderSide: const BorderSide(
+                    color: Colors.red,
+                    width: 1.0,
+                  ),
+                ),
+                focusedErrorBorder: OutlineInputBorder(
+                  borderRadius:
+                      BorderRadius.circular(12.0 + _borderAnimation.value * 4),
+                  borderSide: BorderSide(
+                    color: Colors.red,
+                    width: 1.0 + _borderAnimation.value * 0.5,
+                  ),
+                ),
+                prefixIcon: widget.icon != null
+                    ? Icon(
+                        widget.icon,
                         color: hasError
                             ? Colors.red
                             : _isFocused
                                 ? AppColor.tertiaryColor
                                 : Colors.grey,
-                        width: 1.5),
-                  ),
-                  errorBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12.0),
-                    borderSide: const BorderSide(
-                      color: Colors.red,
-                      width: 1.0,
-                    ),
-                  ),
-                  focusedErrorBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(
-                        12.0 + _borderAnimation.value * 4),
-                    borderSide: BorderSide(
-                      color: Colors.red,
-                      width: 1.0 + _borderAnimation.value * 0.5,
-                    ),
-                  ),
-                  prefixIcon: widget.icon != null
-                      ? Icon(
-                          widget.icon,
-                          color: hasError
-                              ? Colors.red
-                              : _isFocused
-                                  ? AppColor.tertiaryColor
-                                  : Colors.grey,
-                        )
-                      : null,
-                  suffixIcon: widget.suffixIcon,
-                ),
+                      )
+                    : null,
+                suffixIcon: widget.suffixIcon,
               ),
             ),
-            if (widget.errorText != null && widget.errorText!.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(left: 16, top: 4),
-                child: Text(
-                  widget.errorText!,
-                  style: const TextStyle(
-                    color: Colors.red,
-                    fontSize: 12,
-                  ),
-                ),
-              ),
+            SizedBox(
+              height: 20, // Fixed height for error text area
+              child: widget.errorText != null && widget.errorText!.isNotEmpty
+                  ? Padding(
+                      padding: const EdgeInsets.only(left: 16, top: 4),
+                      child: Text(
+                        widget.errorText!,
+                        style: const TextStyle(
+                          color: Colors.red,
+                          fontSize: 12,
+                        ),
+                      ),
+                    )
+                  : null, // Empty when no error
+            ),
           ],
         );
       },
