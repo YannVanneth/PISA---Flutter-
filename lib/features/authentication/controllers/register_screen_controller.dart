@@ -78,14 +78,10 @@ class RegisterScreenController extends GetxController {
   }
 
   bool validateConfirmPassword() {
-    if (confirmPasswordController.value.text.isEmpty) {
+    if (confirmPasswordController.text.isEmpty) {
       confirmPasswordError.value = "Confirm password cannot be empty";
       return false;
-    } else if (passwordController.value.text.length < 6) {
-      passwordError.value = "Password must be at least 6 characters";
-      return false;
-    } else if (confirmPasswordController.value.text !=
-        passwordController.value.text) {
+    } else if (confirmPasswordController.text != passwordController.text) {
       confirmPasswordError.value = "Passwords do not match";
       return false;
     }
