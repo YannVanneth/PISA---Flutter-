@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pisa/core/constants/pisa_styles.dart';
+import 'package:pisa/features/chat/chat_screen.dart';
 
 import '../authentication/views/setting_screen.dart';
 import '../home_screen/views/home_view.dart';
@@ -24,6 +25,7 @@ class NavigationBarScreen extends GetView<NavController> {
               account: controller.account.value,
             ),
             WistlistScreen(),
+            ChatScreen(),
             SettingsScreen(
               account: controller.account.value,
             ),
@@ -46,6 +48,10 @@ class NavigationBarScreen extends GetView<NavController> {
             BottomNavigationBarItem(
               icon: Icon(Icons.favorite),
               label: 'favorite'.tr,
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.chat),
+              label: 'chat'.tr,
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.settings),

@@ -7,8 +7,7 @@ import 'package:pisa/features/authentication/views/register_screen.dart';
 import 'package:pisa/features/boarding_screen/boarding1.dart';
 import 'package:pisa/features/bottom_nav/binding/home_binding.dart';
 import 'package:pisa/features/bottom_nav/nav_screen.dart';
-import 'package:pisa/features/chatbot/binding/chatbot_binding.dart';
-import 'package:pisa/features/chatbot/view/chat_bot.dart';
+import 'package:pisa/features/chat/chat_screen.dart';
 import 'package:pisa/features/details/detail_screen.dart';
 import 'package:pisa/features/filter_screen/filter_screen.dart';
 import 'package:pisa/features/home_screen/views/home_view.dart';
@@ -51,8 +50,7 @@ var appRoutes = [
   GetPage(name: RoutesName.otp, page: () => OtpScreen()),
   GetPage(
     name: RoutesName.chat,
-    page: () => ChatView(),
-    binding: ChatbotBinding(),
+    page: () => const ChatScreen(),
   ),
   GetPage(
     name: RoutesName.login,

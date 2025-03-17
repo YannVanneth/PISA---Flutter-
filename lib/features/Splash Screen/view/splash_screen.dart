@@ -14,7 +14,7 @@ class SplashScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: FlutterSplashScreen(
-        duration: Duration(seconds: 10),
+        duration: Duration(seconds: 3),
         onEnd: () => Get.offAllNamed(RoutesName.boardingone),
         backgroundColor: AppColor.primaryColor,
         splashScreenBody: Center(

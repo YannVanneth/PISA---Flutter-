@@ -9,3 +9,13 @@ class ChatMessage {
     required this.timestamp,
   });
 }
+
+class User {
+  final String id;
+  final String firstName;
+
+  const User({
+    required this.id,
+    this.firstName = '',
+  });
+}
