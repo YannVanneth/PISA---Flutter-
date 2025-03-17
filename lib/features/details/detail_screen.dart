@@ -12,6 +12,7 @@ import 'package:pisa/features/details/state/detail_state.dart';
 import 'package:pisa/translations/pisa_localizations.dart';
 import 'package:rich_readmore/rich_readmore.dart';
 import 'package:timeline_list/timeline_list.dart';
+import 'package:pisa/widgets/pisa_text_field.dart';
 
 class DetailScreen extends StatefulWidget {
   const DetailScreen({super.key});
@@ -32,14 +33,21 @@ class _DetailScreenState extends State<DetailScreen> {
         var buildCarousel = _buildCarousel();
         return Scaffold(
           resizeToAvoidBottomInset: true,
-          backgroundColor: Colors.white,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           appBar: AppBar(
-            backgroundColor: Colors.white,
-            surfaceTintColor: Colors.white,
-            title: Text("detail_title".tr),
+            backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
+            surfaceTintColor: Theme.of(context).appBarTheme.backgroundColor,
+            title: Text(
+              "detail_title".tr,
+              style: TextStyle(
+                  color: Theme.of(context).textTheme.titleLarge?.color),
+            ),
             leading: GestureDetector(
               onTap: () => Get.back(),
-              child: Icon(Icons.arrow_back),
+              child: Icon(
+                Icons.arrow_back,
+                color: Theme.of(context).iconTheme.color,
+              ),
             ),
           ),
           body: SafeArea(
@@ -69,39 +77,64 @@ class _DetailScreenState extends State<DetailScreen> {
                         height: 5,
                       ),
                     ),
-                    SliverPadding(
-                      padding: EdgeInsets.only(bottom: Get.height * 0.07),
-                      sliver: SliverGrid.builder(
-                        itemCount: 10,
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 1,
-                          childAspectRatio: 4.5,
-                          mainAxisSpacing: 2,
+                    SliverToBoxAdapter(
+                      child: Padding(
+                        padding: EdgeInsets.fromLTRB(20, 20, 20, 10),
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.comment,
+                              color: Theme.of(context).iconTheme.color,
+                              size: 24,
+                            ),
+                            SizedBox(width: 10),
+                            Text(
+                              "detail_comment".tr,
+                              style: TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.bold,
+                                color: Theme.of(context)
+                                    .textTheme
+                                    .titleLarge
+                                    ?.color,
+                              ),
+                            ),
+                          ],
                         ),
-                        itemBuilder: (context, index) =>
-                            PisaWidgets.userComment(),
+                      ),
+                    ),
+                    SliverList(
+                      delegate: SliverChildBuilderDelegate(
+                        (context, index) {
+                          if (index < 10) {
+                            return Padding(
+                              padding: EdgeInsets.symmetric(
+                                  vertical: 4, horizontal: 16),
+                              child: PisaWidgets.userComment(),
+                            );
+                          }
+                          return null;
+                        },
+                        childCount: 10,
+                      ),
+                    ),
+                    SliverToBoxAdapter(
+                      child: SizedBox(
+                        height: 80,
                       ),
                     ),
                   ],
                 ),
-                Align(
-                  alignment: Alignment.bottomCenter,
-                  child: Container(
-                    color: AppColor.primaryColor,
-                    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                    child: commentWidget(),
-                  ),
-                ),
               ],
             ),
           ),
+          bottomNavigationBar: commentwidget(context),
         );
       },
     );
   }
   Widget _buildCarousel() {
     return Column(
-      // Ensuring Expanded is inside a Flex widget
       children: [
         Expanded(
           child: InfiniteCarousel.builder(
@@ -168,7 +201,9 @@ class _DetailScreenState extends State<DetailScreen> {
             ),
             Text(
               ratingValue.toString(),
-              style: TextStyle(fontSize: 16),
+              style: TextStyle(
+                  fontSize: 16,
+                  color: Theme.of(context).textTheme.bodyLarge?.color),
             ),
           ],
         );
@@ -177,7 +212,13 @@ class _DetailScreenState extends State<DetailScreen> {
       Widget rightSection() {
         return Row(
           spacing: 10,
-          children: [ratingSection(), Icon(Icons.bookmark)],
+          children: [
+            ratingSection(),
+            Icon(
+              Icons.bookmark,
+              color: Theme.of(context).iconTheme.color,
+            ),
+          ],
         );
       }
 
@@ -192,7 +233,7 @@ class _DetailScreenState extends State<DetailScreen> {
               style: TextStyle(
                 fontSize: 28,
                 fontWeight: FontWeight.bold,
-                color: AppColor.secondaryColor,
+                color: Theme.of(context).textTheme.titleLarge?.color,
               ),
             ),
           ),
@@ -247,7 +288,9 @@ class _DetailScreenState extends State<DetailScreen> {
                     decoration: BoxDecoration(
                       shape: BoxShape.rectangle,
                       borderRadius: BorderRadius.circular(8),
-                      color: Colors.blueGrey[50],
+                      color: Theme.of(context).brightness == Brightness.dark
+                          ? Theme.of(context).cardColor
+                          : Colors.blueGrey[50],
                     ),
                     child: CachedNetworkImage(
                       imageUrl: imageURL ??
@@ -259,11 +302,22 @@ class _DetailScreenState extends State<DetailScreen> {
                     left: 20,
                     child: Container(
                       padding: EdgeInsets.symmetric(horizontal: 3, vertical: 1),
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).cardColor,
+                        borderRadius: BorderRadius.circular(4),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.1),
+                            blurRadius: 2,
+                            offset: Offset(0, 1),
+                          ),
+                        ],
+                      ),
                       child: Text(
                         name,
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          color: pisa_styles.AppColor.secondaryColor,
+                          color: Theme.of(context).textTheme.bodyLarge?.color,
                         ),
                       ),
                     ),
@@ -271,7 +325,12 @@ class _DetailScreenState extends State<DetailScreen> {
                 ],
               ),
               SizedBox(width: 10),
-              Text("$quantity $unit"),
+              Text(
+                "$quantity $unit",
+                style: TextStyle(
+                  color: Theme.of(context).textTheme.bodyLarge?.color,
+                ),
+              ),
             ],
           );
         }
@@ -287,12 +346,13 @@ class _DetailScreenState extends State<DetailScreen> {
                     "assets/icons/icon-cooking.svg",
                     width: 32,
                     height: 32,
+                    color: Theme.of(context).iconTheme.color,
                   ),
                   Text(
                     "detail_cooking_instructions".tr,
                     style: TextStyle(
                       fontSize: 22,
-                      color: AppColor.secondaryColor,
+                      color: Theme.of(context).textTheme.titleLarge?.color,
                     ),
                   ),
                 ],
@@ -318,12 +378,25 @@ class _DetailScreenState extends State<DetailScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text("Step ${index + 1}"),
+                            Text(
+                              "Step \\${index + 1}",
+                              style: TextStyle(
+                                  color: Theme.of(context)
+                                      .textTheme
+                                      .bodyLarge
+                                      ?.color),
+                            ),
                             SizedBox(
                               width: Get.width * 0.68,
                               child: Text(
-                                  "ត្រីផ្លាធូ យកចេញក្បាល និងពោះ រួចលាងទឹកឱ្យស្អាត។ អាចចំហុយ ឬអាំងត្រីឱ្យឆ្អិន។ ខ្ទឹមស និងម្ទេសចិញ្ច្រាំឱ្យម៉ត់។​ យកកាពិទៅអាំង ឬដុតឱ្យមានក្លិនឈ្ងុយ។ ក្នុងចានធំមួយ ដាក់កាពិ ខ្ទឹមស ម្ទេស ស្ករស ទឹកត្រី និងទឹកក្រូចឆ្មារ រួចកូរឱ្យសព្វចូលគ្នា។ ភ្លក្សរសជាតិ និងកែសម្រួលតាមចំណូលចិត្ត។ ដាក់ត្រីផ្លាធូដែលបានចំហុយ ឬអាំងរួចចូលក្នុងចានទឹកជ្រលក់ រួចលាយថ្នមៗដើម្បីកុំឱ្យត្រីបែក។ "),
-                            )
+                                "ត្រីផ្លាធូ យកចេញក្បាល និងពោះ រួចលាងទឹកឱ្យស្អាត។ អាចចំហុយ ឬអាំងត្រីឱ្យឆ្អិន។ ខ្ទឹមស និងម្ទេសចិញ្ច្រាំឱ្យម៉ត់។​ យកកាពិទៅអាំង ឬដុតឱ្យមានក្លិនឈ្ងុយ។ ក្នុងចានធំមួយ ដាក់កាពិ ខ្ទឹមស ម្ទេស ស្ករស ទឹកត្រី និងទឹកក្រូចឆ្មារ រួចកូរឱ្យសព្វចូលគ្នា។ ភ្លក្សរសជាតិ និងកែសម្រួលតាមចំណូលចិត្ត។ ដាក់ត្រីផ្លាធូដែលបានចំហុយ ឬអាំងរួចចូលក្នុងចានទឹកជ្រលក់ រួចលាយថ្នមៗដើម្បីកុំឱ្យត្រីបែក។ ",
+                                style: TextStyle(
+                                    color: Theme.of(context)
+                                        .textTheme
+                                        .bodyLarge
+                                        ?.color),
+                              ),
+                            ),
                           ],
                         ),
                       ),
@@ -331,8 +404,9 @@ class _DetailScreenState extends State<DetailScreen> {
                         height: 42,
                         width: 42,
                         decoration: BoxDecoration(
-                            color: Colors.green,
-                            borderRadius: BorderRadius.circular(3)),
+                          color: Colors.green,
+                          borderRadius: BorderRadius.circular(3),
+                        ),
                         child: Icon(
                           Icons.person,
                           size: 20,
@@ -366,7 +440,10 @@ class _DetailScreenState extends State<DetailScreen> {
                   SizedBox(width: 10),
                   Text(
                     "detail_ingredient".tr,
-                    style: TextStyle(fontSize: 22),
+                    style: TextStyle(
+                      fontSize: 22,
+                      color: Theme.of(context).textTheme.titleLarge?.color,
+                    ),
                   ),
                 ],
               ),
@@ -405,7 +482,10 @@ class _DetailScreenState extends State<DetailScreen> {
         children: [
           Text(
             "Rating",
-            style: TextStyle(fontSize: 22),
+            style: TextStyle(
+              fontSize: 22,
+              color: Theme.of(context).textTheme.titleLarge?.color,
+            ),
           ),
           RatingBar.builder(
             initialRating: 3,
@@ -485,49 +565,48 @@ class _DetailScreenState extends State<DetailScreen> {
           bodySection(),
           rating(),
           Divider(),
-          // lowerSection(),
         ],
       ),
     );
   }
 }
-Widget commentWidget() {
-  return Row(
-    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-    children: [
-      SizedBox(
-        width: Get.width - 80,
-        height: Get.height * 0.05,
-        child: Padding(
-          padding: EdgeInsets.only(bottom: 0),
-          child: TextField(
-            decoration: InputDecoration(
-              hintText: "label_comment".tr,
+
+Widget commentwidget(BuildContext context) {
+  final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+
+  return Container(
+    height: 90,
+    decoration: BoxDecoration(
+      color: Theme.of(context).cardColor,
+      boxShadow: [
+        BoxShadow(
+          color: Colors.black.withOpacity(isDarkMode ? 0.2 : 0.05),
+          blurRadius: 3,
+          offset: Offset(0, -1),
+        ),
+      ],
+    ),
+    padding: EdgeInsets.symmetric(horizontal: 16),
+    child: Center(
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Expanded(
+            child: PisaTextField(
               labelText: "detail_comment".tr,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(6),
-                borderSide: BorderSide(
-                  width: 1,
-                  color: AppColor.textSecondaryColor,
-                ),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(6),
-                borderSide: BorderSide(
-                  width: 1,
-                  color: AppColor.secondaryColor,
-                ),
+              controller: TextEditingController(),
+              onChanged: (value) {},
+              keyboardType: TextInputType.text,
+              suffixIcon: Icon(
+                Icons.send,
+                color: AppColor.secondaryColor,
               ),
             ),
           ),
-        ),
+        ],
       ),
-      Icon(
-        Icons.send,
-        size: 32,
-        color: AppColor.secondaryColor,
-      ),
-    ],
+    ),
   );
 }
 

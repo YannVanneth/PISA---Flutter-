@@ -2,6 +2,7 @@ import 'package:cuberto_bottom_bar/cuberto_bottom_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pisa/core/constants/pisa_styles.dart';
+import 'package:pisa/features/authentication/views/setting_screen.dart';
 import 'package:pisa/features/details/detail_screen.dart';
 import 'package:pisa/features/chatbot/view/chat_bot.dart';
 import 'package:pisa/features/home_screen/views/home_view.dart';
@@ -23,41 +24,13 @@ class _NavigationBarScreenState extends State<NavigationBarScreen> {
   final List<Widget> screens = [
     HomeView(),
     WistlistScreen(),
-    ChatView(),
-    SettingScreen(),
-  ];
-
-  final Color _inactiveColor = AppColor.secondaryColor;
-
-  final List<TabData> tabs = [
-    TabData(
-      key: const Key("Home"),
-      iconData: Icons.home,
-      title: "Home",
-      tabColor: Colors.blue,
-    ),
-    TabData(
-      key: const Key("wistlist"),
-      iconData: Icons.favorite,
-      title: "Favorite",
-      tabColor: Colors.green,
-    ),
-    TabData(
-      key: const Key("Chat"),
-      iconData: Icons.chat,
-      title: "PISA-Chat",
-      tabColor: Colors.red,
-    ),
-    TabData(
-      key: const Key("Account"),
-      iconData: Icons.person,
-      title: "Account",
-      tabColor: Colors.red,
-    ),
+    SettingsScreen(),
   ];
 
   @override
   Widget build(BuildContext context) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+
     return Obx(
       () => Scaffold(
         body: IndexedStack(
@@ -68,21 +41,23 @@ class _NavigationBarScreenState extends State<NavigationBarScreen> {
           currentIndex: navController.currentIndex.value,
           onTap: (index) => navController.changePage(index),
           type: BottomNavigationBarType.fixed,
-          backgroundColor: Colors.white,
+          backgroundColor: isDarkMode ? Colors.black : Colors.white,
           selectedItemColor: AppColor.secondaryColor,
-          unselectedItemColor: Colors.grey,
-          items: const [
+          unselectedItemColor:
+              isDarkMode ? Colors.grey.shade600 : Colors.grey.shade400,
+          elevation: isDarkMode ? 0 : 8,
+          items: [
             BottomNavigationBarItem(
               icon: Icon(Icons.home),
-              label: 'Home',
+              label: 'home'.tr,
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.favorite),
-              label: 'Favorite',
+              label: 'favorite'.tr,
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.settings),
-              label: 'Settings',
+              label: 'settings'.tr,
             ),
           ],
         ),

@@ -1,7 +1,7 @@
 import 'dart:ui';
 
 import 'package:get/get.dart';
-import 'package:pisa/features/settings/localization/setting_localization.dart';
+import 'package:pisa/features/authentication/localization/settings_localization.dart';
 import 'package:pisa/translations/pisa_localization.dart';
 
 import '../features/details/localization/detail_localization.dart';
@@ -13,7 +13,7 @@ class PISATranslations extends Translations {
   final List<PISALocalizations> localizations = [
     HomeLocalization(),
     DetailLocalization(),
-    SettingLocalization(),
+    SettingsLocalization(),
   ];
 
   @override
@@ -54,7 +54,7 @@ class PISATranslations extends Translations {
   }
 
   PISATranslations();
-  PISATranslations.changeLocale(Language language) {
+  static void changeLocale(Language language) {
     locale = language.lang;
     Get.updateLocale(locale);
   }

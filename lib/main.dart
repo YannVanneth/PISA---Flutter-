@@ -1,32 +1,91 @@
 import 'package:flutter/material.dart';
-import 'package:get/get_navigation/src/root/get_material_app.dart';
+import 'package:get/get.dart';
+import 'package:pisa/controller/theme_controller.dart';
+import 'package:pisa/core/constants/pisa_styles.dart';
+import 'package:pisa/features/authentication/controllers/login_screen_controller.dart';
+import 'package:pisa/features/authentication/controllers/register_Screen_controller.dart';
 import 'package:pisa/routes/app_routes.dart';
 import 'package:pisa/routes/screen_routes.dart';
 import 'package:pisa/translations/pisa_localizations.dart';
 
-import 'features/authentication/views/login_screen.dart';
+void main() {
+  // Initialize controllers
+  Get.put(ThemeController(), permanent: true);
+  Get.lazyPut(() => LoginScreenController());
+  Get.lazyPut(() => RegisterScreenController());
 
-void main() => runApp(GetMaterialApp(
-      home: const PISAapp(),
-      translations: PISATranslations(),
-      locale: PISATranslations.locale,
-      initialRoute: RoutesName.boardingone,
-      getPages: appRoutes,
-    ));
-
-class PISAapp extends StatefulWidget {
-  const PISAapp({super.key});
-  @override
-  State<PISAapp> createState() => _PISAappState();
+  runApp(const PISAapp());
 }
 
-class _PISAappState extends State<PISAapp> {
+class PISAapp extends StatelessWidget {
+  const PISAapp({super.key});
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: LoginScreen(),
-    );
+    final themeController = Get.find<ThemeController>();
+
+    return Obx(() => GetMaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: 'PISA App',
+          themeMode: themeController.themeMode.value,
+          theme: ThemeData(
+            primaryColor: AppColor.secondaryColor,
+            scaffoldBackgroundColor: AppColor.primaryColor,
+            appBarTheme: AppBarTheme(
+              backgroundColor: AppColor.secondaryColor,
+              foregroundColor: Colors.white,
+              elevation: 0,
+            ),
+            colorScheme: ColorScheme.light(
+              primary: AppColor.secondaryColor,
+              secondary: AppColor.tertiaryColor,
+            ),
+            elevatedButtonTheme: ElevatedButtonThemeData(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColor.secondaryColor,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+            ),
+          ),
+          darkTheme: ThemeData.dark().copyWith(
+            primaryColor: AppColor.secondaryColor,
+            scaffoldBackgroundColor: Colors.black,
+            appBarTheme: AppBarTheme(
+              backgroundColor: Colors.black,
+              foregroundColor: Colors.white,
+              elevation: 0,
+            ),
+            colorScheme: ColorScheme.dark(
+              primary: AppColor.secondaryColor,
+              secondary: AppColor.tertiaryColor,
+              surface: const Color(0xFF121212),
+              background: Colors.black,
+            ),
+            cardColor: const Color(0xFF121212),
+            elevatedButtonTheme: ElevatedButtonThemeData(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColor.secondaryColor,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+            ),
+            dialogBackgroundColor: Colors.black,
+            bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+              backgroundColor: Colors.black,
+            ),
+          ),
+          translations: PISATranslations(),
+          locale: PISATranslations.locale,
+          initialRoute: RoutesName.login,
+          getPages: appRoutes,
+        ));
   }
 }
 
 // void main() => runApp(const MyApp());
+}

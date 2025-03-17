@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:pisa/core/constants/pisa_styles.dart';
+import 'package:pisa/routes/app_routes.dart';
+import 'package:pisa/widgets/pisa_food_item_card.dart';
 
 import 'controller/wistlist_controller.dart';
 
@@ -17,8 +18,20 @@ class _WistlistScreenState extends State<WistlistScreen> {
     return GetX(
       init: WistlistController(),
       builder: (controller) => Scaffold(
+        appBar: AppBar(
+          title: Text(
+            'favorite'.tr,
+            style: const TextStyle(
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          centerTitle: true,
+        ),
         body: Padding(
-          padding: EdgeInsets.symmetric(horizontal: controller.padding.value),
+          padding: EdgeInsets.symmetric(
+            horizontal: controller.padding.value,
+            vertical: 16,
+          ),
           child: body(controller),
         ),
       ),
@@ -29,99 +42,22 @@ class _WistlistScreenState extends State<WistlistScreen> {
     return SizedBox(
       width: Get.width,
       child: ListView.separated(
+        physics: const BouncingScrollPhysics(),
         itemBuilder: (context, index) {
-          return listCardItem(controller);
+          return PisaFoodItemCard(
+            imageUrl: controller.imageUrl.value,
+            name: controller.name.value,
+            duration: 10,
+            rating: 4.5,
+            onTap: () {
+              Get.toNamed(RoutesName.details);
+            },
+            onFavoritePressed: (value) {},
+            heroTag: 'wishlist_${controller.imageUrl.value}_$index',
+          );
         },
-        separatorBuilder: (context, index) => SizedBox(height: 15),
+        separatorBuilder: (context, index) => const SizedBox(height: 16),
         itemCount: 10,
-      ),
-    );
-  }
-
-  Widget listCardItem(WistlistController controller) {
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(5),
-        color: AppColor.texttieraryColor.withOpacity(0.02),
-      ),
-      width: Get.width,
-      height: Get.height * 0.1,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Row(
-            spacing: 16,
-            children: [
-              SizedBox(
-                height: Get.height * 0.1,
-                width: Get.width * 0.2,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(5),
-                  child: Image.network(
-                    controller.imageUrl.value,
-                    fit: BoxFit.cover,
-                  ),
-                ),
-              ),
-              Padding(
-                padding: EdgeInsets.symmetric(
-                  vertical: 5,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  spacing: 5,
-                  children: [
-                    Text(
-                      controller.name.value,
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w500,
-                        color: AppColor.secondaryColor,
-                      ),
-                    ),
-                    Row(
-                      children: [
-                        Icon(
-                          Icons.alarm,
-                          color: AppColor.textSecondaryColor,
-                          size: 14,
-                        ),
-                        Text(
-                          " រយៈពេល 10 នាទី",
-                          style: TextStyle(
-                            color: AppColor.textSecondaryColor,
-                            fontSize: 12,
-                          ),
-                        ),
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        Icon(
-                          Icons.star,
-                          color: Color(0xFFFCD400),
-                          size: 14,
-                        ),
-                        Text(
-                          "4.5",
-                          style: TextStyle(
-                            color: AppColor.textSecondaryColor,
-                            fontSize: 12,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          Icon(
-            Icons.arrow_forward_ios,
-            color: AppColor.secondaryColor,
-          ),
-        ],
       ),
     );
   }
