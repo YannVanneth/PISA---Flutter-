@@ -5,7 +5,7 @@ import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:get/get.dart';
 import 'package:m3_carousel/m3_carousel.dart';
 import 'package:pisa/core/constants/pisa_styles.dart';
-import 'package:pisa/features/details/detail_screen.dart';
+import 'package:pisa/features/details/detail_screen.dart' as detail;
 import 'package:pisa/features/search_screen/search_screen.dart';
 import 'package:pisa/routes/app_routes.dart';
 import 'package:pisa/widgets/pisa_food_item_card.dart';
@@ -394,7 +394,8 @@ class HomeView extends StatelessWidget {
                 width: 15,
               ),
               itemBuilder: (context, index) => Bounceable(
-                  onTap: () => Get.to(DetailScreen()), child: listCard()),
+                  onTap: () => Get.to(detail.DetailScreen()),
+                  child: listCard()),
             ),
           ),
         ],
