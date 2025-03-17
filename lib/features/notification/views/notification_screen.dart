@@ -7,15 +7,18 @@ class NotificationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        surfaceTintColor: Colors.white,
+        surfaceTintColor: theme.scaffoldBackgroundColor,
         leading:
             Bounceable(onTap: () => Get.back(), child: Icon(Icons.arrow_back)),
         title: Text('Notification'),
         centerTitle: true,
-        backgroundColor: Colors.white,
+        backgroundColor: theme.appBarTheme.backgroundColor,
       ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16),
@@ -23,7 +26,7 @@ class NotificationScreen extends StatelessWidget {
           child: Column(
             spacing: 5,
             children: [
-              for (int i = 0; i < 30; i++) messageCard(),
+              for (int i = 0; i < 30; i++) messageCard(context),
             ],
           ),
         ),
@@ -31,13 +34,15 @@ class NotificationScreen extends StatelessWidget {
     );
   }
 
-  Widget messageCard(
+  Widget messageCard(BuildContext context,
       {String title = "title",
       String description = "description",
       String date = "19-09-2022",
       String time = "10:49 PM"}) {
+    final theme = Theme.of(context);
+
     return Card(
-        color: Colors.white,
+        color: theme.cardColor,
         child: Container(
           padding: EdgeInsets.all(15),
           child: Row(
@@ -51,10 +56,13 @@ class NotificationScreen extends StatelessWidget {
                   Container(
                     padding: EdgeInsets.all(10),
                     decoration: BoxDecoration(
-                      color: Colors.green,
+                      color: theme.colorScheme.primary,
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(Icons.add_reaction_sharp),
+                    child: Icon(
+                      Icons.add_reaction_sharp,
+                      color: theme.colorScheme.onPrimary,
+                    ),
                   ),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
