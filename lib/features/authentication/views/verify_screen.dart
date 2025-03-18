@@ -15,14 +15,17 @@ class VerifyScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: SvgPicture.asset(
-          'assets/images/svg/PISA - Logo.svg',
-          height: 50,
-          colorFilter: isDarkMode
-              ? const ColorFilter.mode(Colors.white, BlendMode.srcIn)
-              : null,
+        // title: SvgPicture.asset(
+        //   'assets/images/svg/PISA - Logo.svg',
+        //   height: 50,
+        //   colorFilter: isDarkMode
+        //       ? const ColorFilter.mode(Colors.white, BlendMode.srcIn)
+        //       : null,
+
+        leading: GestureDetector(
+          onTap: () => Get.back(),
+          child: Icon(Icons.arrow_back_ios),
         ),
-        centerTitle: true,
       ),
       body: SafeArea(
         child: SingleChildScrollView(
