@@ -171,18 +171,6 @@ class SettingsScreen extends GetView {
                     );
                   },
                 ),
-                Tile(
-                  title: 'Change Font Size',
-                  icon: Icons.info_outline_rounded,
-                  onTap: () {
-                    // Handle change information action
-                    Get.snackbar(
-                      'change_info'.tr,
-                      'Feature coming soon!',
-                      snackPosition: SnackPosition.BOTTOM,
-                    );
-                  },
-                ),
 
                 // Logout tile
                 Tile(
