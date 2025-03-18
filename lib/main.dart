@@ -20,7 +20,6 @@ class PISAapp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.find<PISAappController>();
     final themeController = Get.find<ThemeController>();
 
     return Obx(
@@ -81,7 +80,7 @@ class PISAapp extends StatelessWidget {
         ),
         translations: PISATranslations(),
         locale: PISATranslations.locale,
-        initialRoute: RoutesName.boardingone,
+        initialRoute: RoutesName.navigation,
         getPages: appRoutes,
       ),
     );
