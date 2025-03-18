@@ -33,8 +33,10 @@ class _BoardingOneState extends State<BoardingOne> {
       ),
       bodyPadding: EdgeInsets.symmetric(vertical: 5),
       pageColor: AppColor.primaryColor,
-      imagePadding: EdgeInsets.only(bottom: 18.0),
-      imageFlex: 2,
+      imagePadding: EdgeInsets.only(
+        top: 18.0,
+      ),
+      imageFlex: 1,
       bodyFlex: 1,
     );
 
@@ -45,25 +47,31 @@ class _BoardingOneState extends State<BoardingOne> {
         allowImplicitScrolling: true,
         autoScrollDuration: 5000,
         infiniteAutoScroll: true,
-        globalFooter: Container(
-          width: Get.width,
-          height: 60,
-          margin: const EdgeInsets.symmetric(horizontal: 16,vertical: 24),
-          child: ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColor.secondaryColor,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8.0),
+          controlsPadding: EdgeInsets.only(bottom: Get.height * 0.01 , top: Get.height * 0.01) ,
+        globalFooter: Padding(
+          padding: EdgeInsets.only(bottom: Get.height * 0.16),
+          child: Container(
+            width: Get.width,
+            height: Get.height * 0.06,
+            margin: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                maximumSize: Size(Get.width,Get.height * 0.06),
+                backgroundColor: AppColor.secondaryColor,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8.0),
+                ),
               ),
-            ),
-            child: const Text(
-              "Get Started",
-              style: TextStyle(
+              child: const Text(
+                "Get Started",
+                style: TextStyle(
                   fontSize: 16.0,
                   fontWeight: FontWeight.bold,
-                  color: Colors.white),
+                  color: AppColor.primaryColor,
+                ),
+              ),
+              onPressed: () => _onIntroEnd(),
             ),
-            onPressed: () => _onIntroEnd(),
           ),
         ),
         pages: [
@@ -111,6 +119,7 @@ class _BoardingOneState extends State<BoardingOne> {
               fontWeight: FontWeight.bold, color: AppColor.secondaryColor),
         ),
         onDone: () => _onIntroEnd(),
+        dotsFlex: 1,
         dotsDecorator: DotsDecorator(
           size: const Size.square(10.0),
           activeSize: const Size(20.0, 10.0),
