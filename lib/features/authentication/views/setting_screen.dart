@@ -1,14 +1,19 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pisa/controller/theme_controller.dart';
-import 'package:pisa/core/constants/pisa_styles.dart';
-import 'package:pisa/features/authentication/views/login_screen.dart';
 import 'package:pisa/translations/pisa_localizations.dart';
 import 'package:pisa/widgets/setting_tile.dart';
 import 'package:pisa/widgets/tile.dart';
 
-class SettingsScreen extends GetView {
-  const SettingsScreen({super.key});
+import '../../../core/constants/pisa_styles.dart';
+import '../../home_screen/model/user_model.dart';
+import '../controllers/setting_screen_controller.dart';
+
+class SettingsScreen extends GetView<SettingScreenController> {
+  UserModel account;
+  SettingsScreen({super.key, UserModel? account})
+      : account = account ?? UserModel();
 
   @override
   Widget build(BuildContext context) {
@@ -59,11 +64,22 @@ class SettingsScreen extends GetView {
                 CircleAvatar(
                   radius: 30,
                   backgroundColor: AppColor.secondaryColor.withOpacity(0.1),
-                  child: Icon(
-                    Icons.person,
-                    size: 36,
-                    color: AppColor.secondaryColor,
-                  ),
+                  child: account.imageURL != null
+                      ? Container(
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            image: DecorationImage(
+                              image:
+                                  CachedNetworkImageProvider(account.imageURL!),
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                        )
+                      : Icon(
+                          Icons.person,
+                          size: 36,
+                          color: AppColor.secondaryColor,
+                        ),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
@@ -71,7 +87,8 @@ class SettingsScreen extends GetView {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "profile_name".tr,
+                        // "profile_name".tr,
+                        "${account.firstName} ${account.lastName}",
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
@@ -82,7 +99,8 @@ class SettingsScreen extends GetView {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        "profile_email".tr,
+                        // "profile_email".tr,
+                        account.email.toString(),
                         style: TextStyle(
                           fontSize: 14,
                           color: (isDarkMode
@@ -177,7 +195,6 @@ class SettingsScreen extends GetView {
                   title: 'logout'.tr,
                   icon: Icons.logout_rounded,
                   onTap: () {
-                    // Show confirmation dialog
                     Get.dialog(
                       AlertDialog(
                         title: Text('logout'.tr),
@@ -188,10 +205,7 @@ class SettingsScreen extends GetView {
                             child: Text('cancel'.tr),
                           ),
                           TextButton(
-                            onPressed: () {
-                              Get.back();
-                              Get.offAll(() => const LoginScreen());
-                            },
+                            onPressed: controller.logout,
                             child: Text(
                               'logout'.tr,
                               style: const TextStyle(color: Colors.red),

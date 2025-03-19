@@ -4,6 +4,7 @@ pubspec.lock
 .\lib\main.dart
 .vscode/
 .idea/
+*.env
 
 # Miscellaneous
 *.class

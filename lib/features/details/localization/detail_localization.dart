@@ -10,7 +10,7 @@ class DetailLocalization implements PISALocalizations {
       "detail_seemore": "See More",
       "detail_seeless": "See Less",
       "detail_ingredient": "Ingredient",
-      "detail_cooking_instructions": "Cooking Instructions",
+      "detail_cooking_instructions": "Cooking Instructions"
     };
   }
 
@@ -23,8 +23,7 @@ class DetailLocalization implements PISALocalizations {
       "detail_seemore": "មើលលម្អិត",
       "detail_seeless": "មើលតិច",
       "detail_ingredient": "គ្រឿងផ្សំ",
-      "detail_cooking_instructions": "វិធីធ្វើ",
-      "home_popular_recipe": "ពេញនិយម",
+      "detail_cooking_instructions": "វិធីធ្វើ"
     };
   }
 }
