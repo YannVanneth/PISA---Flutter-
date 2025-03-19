@@ -39,10 +39,11 @@ class LoginScreenController extends GetxController {
         final user = await PisaServer().dio.get(
             '${PisaServer().baseURL}/v1/userProfile/${account['user_profile_id']}');
 
-        Get.offAllNamed(
-          RoutesName.navigation,
-          arguments: UserModel.fromJson(user.data),
-        );
+        Get.offAllNamed(RoutesName.navigation, arguments: {
+          'account': UserModel.fromJson(user.data),
+          'fromRegistration': false,
+          'firstName': user.data['first_name'],
+        });
       } else {
         Get.snackbar('Error', 'Failed to login with Google');
       }

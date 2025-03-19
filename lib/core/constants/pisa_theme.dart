@@ -1,9 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:pisa/core/constants/pisa_styles.dart';
+
+import '../../translations/pisa_localizations.dart';
 
 class PisaTheme {
   static ThemeData lightTheme = ThemeData(
     primaryColor: AppColor.secondaryColor,
+    fontFamily: PISATranslations.locale == Language.english.lang
+        ? GoogleFonts.poppins().fontFamily
+        : GoogleFonts.kantumruyPro(
+      fontWeight: FontWeight.w500
+    ).fontFamily,
     scaffoldBackgroundColor: AppColor.primaryColor,
     appBarTheme: AppBarTheme(
       backgroundColor: AppColor.secondaryColor,
