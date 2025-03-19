@@ -1,0 +1,57 @@
+class UserModel {
+  int? userProfileId;
+  String? firstName;
+  String? lastName;
+  String? imageURL;
+  String? email;
+  String? phoneNumber;
+  bool? isVerified;
+  String? otpCode;
+  String? otpCodeExpireAt;
+  String? createdAt;
+  String? updatedAt;
+
+  UserModel({
+    this.userProfileId,
+    this.firstName,
+    this.lastName,
+    this.imageURL,
+    this.email,
+    this.phoneNumber,
+    this.isVerified,
+    this.otpCode,
+    this.otpCodeExpireAt,
+    this.createdAt,
+    this.updatedAt,
+  });
+
+  UserModel.fromJson(Map<String, dynamic> json) {
+    userProfileId = json['user_profile_id'] ?? '';
+    firstName = json['first_name'] ?? '';
+    lastName = json['last_name'] ?? '';
+    imageURL = json['imageURL'] ?? '';
+    email = json['email'] ?? '';
+    phoneNumber = json['phone_number'] ?? '';
+    isVerified = json['is_verified'] == 0 ? false : true;
+    otpCode = json['otp_code'] ?? '';
+    otpCodeExpireAt = json['otp_code_expire_at'] ?? '';
+    createdAt = json['created_at'] ?? '';
+    updatedAt = json['updated_at'] ?? '';
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'user_profile_id': userProfileId,
+      'first_name': firstName,
+      'last_name': lastName,
+      'imageURL': imageURL,
+      'email': email,
+      'phone_number': phoneNumber,
+      'is_verified': isVerified,
+      'otp_code': otpCode,
+      'otp_code_expire_at': otpCodeExpireAt,
+      'created_at': createdAt,
+      'updated_at': updatedAt,
+    };
+  }
+}
