@@ -85,7 +85,7 @@ class HomeView extends StatelessWidget {
                     color: isDarkMode ? Colors.white : AppColor.secondaryColor,
                   ),
                   decoration: InputDecoration(
-                    hintText: 'Search',
+                    hintText: 'home_search'.tr,
                     hintStyle: TextStyle(
                       color: isDarkMode
                           ? Colors.grey[400]
@@ -555,7 +555,7 @@ class HomeView extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  "Khmer Food",
+                  "home_khmer_food".tr,
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
@@ -565,7 +565,7 @@ class HomeView extends StatelessWidget {
                 Bounceable(
                   onTap: () => Get.toNamed(RoutesName.filterscreen),
                   child: Text(
-                    "See all",
+                    "home_see_all".tr,
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w500,

@@ -83,7 +83,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 color: isDarkMode ? Colors.white : AppColor.secondaryColor,
               ),
               decoration: InputDecoration(
-                hintText: 'Search',
+                hintText: 'search_hint'.tr,
                 hintStyle: TextStyle(
                   color: isDarkMode
                       ? Colors.grey[400]
