@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get/get.dart';
 import 'package:pisa/core/constants/pisa_theme.dart';
 
@@ -25,6 +26,14 @@ class SettingScreenController extends GetxController {
         : Language.english;
 
     PISATranslations.changeLocale(lang);
+  }
+
+  void logout() {
+    final storage = FlutterSecureStorage(
+        aOptions: AndroidOptions(encryptedSharedPreferences: true));
+
+    storage.write(key: 'IS_LOGIN', value: 'false');
+    storage.delete(key: 'USER_ACCOUNT');
   }
 
   void changeTheme() {

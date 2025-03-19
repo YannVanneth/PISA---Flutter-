@@ -26,17 +26,17 @@ class UserModel {
   });
 
   UserModel.fromJson(Map<String, dynamic> json) {
-    userProfileId = json['user_profile_id'];
-    firstName = json['first_name'];
-    lastName = json['last_name'];
-    imageURL = json['imageURL'];
-    email = json['email'];
-    phoneNumber = json['phone_number'];
+    userProfileId = json['user_profile_id'] ?? '';
+    firstName = json['first_name'] ?? '';
+    lastName = json['last_name'] ?? '';
+    imageURL = json['imageURL'] ?? '';
+    email = json['email'] ?? '';
+    phoneNumber = json['phone_number'] ?? '';
     isVerified = json['is_verified'] == 0 ? false : true;
-    otpCode = json['otp_code'];
-    otpCodeExpireAt = json['otp_code_expire_at'];
-    createdAt = json['created_at'];
-    updatedAt = json['updated_at'];
+    otpCode = json['otp_code'] ?? '';
+    otpCodeExpireAt = json['otp_code_expire_at'] ?? '';
+    createdAt = json['created_at'] ?? '';
+    updatedAt = json['updated_at'] ?? '';
   }
 
   Map<String, dynamic> toJson() {
