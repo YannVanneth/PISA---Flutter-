@@ -1,8 +1,11 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
+import '../../../core/constants/pisa_server.dart';
 import '../../../routes/app_routes.dart';
 import '../../bottom_nav/nav_screen.dart';
+import '../../home_screen/model/user_model.dart';
 import '../../home_screen/views/home_view.dart';
 import 'google_authentication.dart';
 
@@ -32,8 +35,14 @@ class LoginScreenController extends GetxController {
   Future<void> loginWithGoogle() async {
     try {
       final account = await AuthService().signInWithGoogle();
-      if (account) {
-        Get.offAllNamed(RoutesName.navigation);
+      if (!account.containsKey('error')) {
+        final user = await PisaServer().dio.get(
+            '${PisaServer().baseURL}/v1/userProfile/${account['user_profile_id']}');
+
+        Get.offAllNamed(
+          RoutesName.navigation,
+          arguments: UserModel.fromJson(user.data),
+        );
       } else {
         Get.snackbar('Error', 'Failed to login with Google');
       }
@@ -123,17 +132,50 @@ class LoginScreenController extends GetxController {
     return true;
   }
 
-  void handleLogin() {
+  void handleLogin() async {
     // Clear previous errors
     emailError.value = '';
     passwordError.value = '';
 
-    bool isEmailValid = validateEmail();
+    bool isEmailValid = true;
     bool isPasswordValid = validatePassword();
 
     if (isEmailValid && isPasswordValid) {
-      // Proceed with login
-      Get.toNamed('/navigation');
+      final login = await PisaServer()
+          .dio
+          .post('${PisaServer().baseURL}/auth/login', data: {
+        'username': emailController.value.text,
+        'password': passwordController.value.text,
+      }, options: Options(
+        validateStatus: (status) {
+          if (status != 200) {
+            Get.snackbar('Login', 'Invalid username or password');
+            return false;
+          }
+
+          return true;
+        },
+      ));
+
+      Get.snackbar('Login', login.data['message']);
+      final user = await PisaServer().dio.get(
+            '${PisaServer().baseURL}/v1/userProfile/${login.data['user_profile_id']}',
+          );
+
+      Future.delayed(
+        Duration(milliseconds: 1500),
+      ).then(
+        (_) {
+          Get.offAllNamed(
+            RoutesName.welcomeSplashScreen,
+            arguments: {
+              'account': UserModel.fromJson(user.data),
+              'fromRegistration': false,
+              'firstName': user.data['first_name'],
+            },
+          );
+        },
+      );
     }
   }
 }
