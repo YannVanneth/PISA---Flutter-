@@ -3,6 +3,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get/get.dart';
 import 'package:pisa/core/constants/pisa_theme.dart';
 
+import '../../../routes/app_routes.dart';
 import '../../../translations/pisa_localizations.dart';
 import '../../home_screen/model/user_model.dart';
 
@@ -18,7 +19,6 @@ class SettingScreenController extends GetxController {
   late Rx<Color> heroBackgroundColor = Colors.white.obs;
 
   final Rx<UserModel> account = UserModel().obs;
-
   // methods
   void changeLanguage() {
     final lang = PISATranslations.locale == Language.english.lang
@@ -34,6 +34,8 @@ class SettingScreenController extends GetxController {
 
     storage.write(key: 'IS_LOGIN', value: 'false');
     storage.delete(key: 'USER_ACCOUNT');
+
+    Get.offAllNamed(RoutesName.login);
   }
 
   void changeTheme() {
