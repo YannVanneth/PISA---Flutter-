@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
+import 'package:flutter_timer_countdown/flutter_timer_countdown.dart';
 import 'package:get/get.dart';
 import 'package:pisa/widgets/main_button.dart';
 
@@ -12,6 +14,10 @@ class OtpScreen extends GetView<OptScreenController> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        leading: Bounceable(
+          onTap: controller.backToRegister,
+          child: Icon(Icons.arrow_back),
+        ),
         title: Text('OTP Verification'),
       ),
       body: Padding(
@@ -36,7 +42,35 @@ class OtpScreen extends GetView<OptScreenController> {
                 }
               },
             ),
-            Text('Send code again'),
+            Obx(
+              () => controller.isTimeOut.value
+                  ? Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      spacing: 10,
+                      children: [
+                        Text('Resend code in '),
+                        TimerCountdown(
+                          enableDescriptions: false,
+                          format: CountDownTimerFormat.minutesSeconds,
+                          endTime: DateTime.now().add(
+                            Duration(
+                              days: 0,
+                              hours: 0,
+                              minutes: 0,
+                              seconds: 10,
+                            ),
+                          ),
+                          onEnd: () {
+                            controller.isTimeOut(false);
+                          },
+                        )
+                      ],
+                    )
+                  : Bounceable(
+                      onTap: () => controller.resendOtpCode(),
+                      child: Text('Resend code'),
+                    ),
+            ),
             MainButton(
               text: "Confirm",
               onPressed: () => controller.verifyOtpCode(),

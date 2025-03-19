@@ -103,6 +103,7 @@ dependencies:
 
   animate_do: ^4.2.0
   flutter_dotenv: ^5.2.1
+  flutter_timer_countdown: ^1.0.7
 
 
 dev_dependencies:
