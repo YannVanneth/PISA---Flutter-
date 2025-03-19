@@ -1,5 +1,6 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
 import 'package:pisa/controller/theme_controller.dart';
 import 'package:pisa/core/constants/pisa_theme.dart';
@@ -7,7 +8,8 @@ import 'package:pisa/routes/app_routes.dart';
 import 'package:pisa/routes/screen_routes.dart';
 import 'package:pisa/translations/pisa_localizations.dart';
 
-void main() {
+Future main() async {
+  await dotenv.load(fileName: ".env");
   runApp(const PISAapp());
   Get.put<PISAappController>(PISAappController(), permanent: true);
   Get.lazyPut(
