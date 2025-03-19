@@ -11,6 +11,7 @@ class HomeLocalization implements PISALocalizations {
       "home_popular_recipe": "Popular",
       "home_see_all": "See All",
       "home_khmer_food": "Khmer Food",
+      "home_search": "Search",
     };
   }
 
@@ -24,6 +25,7 @@ class HomeLocalization implements PISALocalizations {
       "home_popular_recipe": "ពេញនិយម",
       "home_see_all": "មើលទាំងអស់",
       "home_khmer_food": "ម្ហូបខ្មែរ",
+      "home_search": "ស្វែងរក",
     };
   }
 }

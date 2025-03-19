@@ -17,8 +17,8 @@ class NotificationScreen extends StatelessWidget {
           onTap: () => Get.back(),
           child: const Icon(Icons.arrow_back_ios_new_rounded),
         ),
-        title: const Text(
-          'Notifications',
+        title: Text(
+          'noti_notification'.tr,
           style: TextStyle(
             fontWeight: FontWeight.w600,
           ),
