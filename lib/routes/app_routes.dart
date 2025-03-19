@@ -13,6 +13,8 @@ class RoutesName {
   static const updateinfo = '/updateinfo';
   static const verify = '/verify';
   static const otp = '/otp';
+  static const splashScreen = '/splashScreen';
+  static const welcomeSplashScreen = '/welcomeSplashScreen';
   static const boardingone = '/boardingone';
   static const chat = '/chat';
 }

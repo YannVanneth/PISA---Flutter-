@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 /*
 
@@ -47,10 +48,12 @@ class PisaServer {
     );
   }
 
-  final String _baseURL = "https://sheep-big-generally.ngrok-free.app/api";
-  final String _googleAndroidClientID =
+  final String _baseURL =
+      dotenv.env['API_URL'] ?? 'https://sheep-big-generally.ngrok-free.app/api';
+  // final String _baseURL = "https://10.0.2.2:8000/api";
+  final String _googleAndroidClientID = dotenv.env['GOOGLE_CLIENT'] ??
       "131856609178-og931k22pckq207ispv595311ci5k527.apps.googleusercontent.com";
-  final String _serverClientID =
+  final String _serverClientID = dotenv.env['SERVER_CLIENT'] ??
       "131856609178-2frfm5thrdbkm7p3u37jkbmhof5854o0.apps.googleusercontent.com";
 
   // Check internet Connectivity

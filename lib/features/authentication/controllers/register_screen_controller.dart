@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:pisa/core/constants/pisa_server.dart';
+
+import '../../../routes/app_routes.dart';
 
 class RegisterScreenController extends GetxController {
   var emailController = TextEditingController();
@@ -27,7 +30,8 @@ class RegisterScreenController extends GetxController {
       emailError.value = "Enter a valid email address";
       return false;
     }
-    emailError.value = ''; // Use empty string for no error
+
+    emailError.value = '';
     return true;
   }
 
@@ -101,7 +105,7 @@ class RegisterScreenController extends GetxController {
     return true;
   }
 
-  void registerHandle() {
+  void registerHandle() async {
     // Clear previous errors
     emailError.value = '';
     passwordError.value = '';
@@ -120,8 +124,60 @@ class RegisterScreenController extends GetxController {
         isFirstNameValid &&
         isLastNameValid &&
         isUsernameValid) {
-      // Proceed with registration
-      Get.toNamed('/otp');
+      final login = await PisaServer().dio.post(
+        '${PisaServer().baseURL}/auth/register',
+        data: {
+          'username': usernameController.text,
+          'email': emailController.text,
+          'first_name': firstNameController.text,
+          'last_name': lastNameController.text,
+          'password': passwordController.text,
+        },
+      );
+
+      if (login.data['is_available']) {
+        Get.snackbar(
+          'Success',
+          duration: Duration(seconds: 2),
+          login.data['message'],
+          backgroundColor: Colors.green,
+          messageText: Text(
+            login.data['message'],
+            style: TextStyle(color: Colors.white),
+          ),
+        );
+
+        // send OTP MAIL
+        PisaServer()
+            .dio
+            .post('${PisaServer().baseURL}/auth/RegisterVerifyOTP', data: {
+          'email': emailController.text,
+        });
+
+        Future.delayed(Duration(seconds: 2)).then(
+          (_) {
+            Get.toNamed(
+              RoutesName.otp,
+              arguments: {
+                'email': emailController.text,
+                'firstName': firstNameController.text,
+              },
+            );
+          },
+        );
+      } else {
+        Get.snackbar(
+          'Error',
+          login.data['message'],
+          duration: Duration(seconds: 2),
+          backgroundColor: Colors.red[700],
+          colorText: Colors.white,
+          messageText: Text(
+            login.data['error'],
+            style: TextStyle(color: Colors.white),
+          ),
+        );
+      }
     }
   }
 }
