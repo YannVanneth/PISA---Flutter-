@@ -135,7 +135,7 @@ class RegisterScreenController extends GetxController {
         },
       );
 
-      if (login.data['register_status']) {
+      if (login.data['is_available']) {
         Get.snackbar(
           'Success',
           duration: Duration(seconds: 2),
