@@ -25,6 +25,9 @@ class _SearchScreenState extends State<SearchScreen> {
           padding: EdgeInsets.symmetric(horizontal: controller.padding.value),
           child: Column(
             children: [
+              SizedBox(
+                height: 20,
+              ),
               _searchField(),
               SizedBox(
                 height: 20,
@@ -60,6 +63,9 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   Widget _searchField() {
+    final brightness = Theme.of(context).brightness;
+    final isDarkMode = brightness == Brightness.dark;
+
     return Hero(
       tag: 'search',
       child: Material(
@@ -67,34 +73,48 @@ class _SearchScreenState extends State<SearchScreen> {
         child: AbsorbPointer(
           child: Container(
             decoration: BoxDecoration(
-              color: AppColor.primaryColor,
+              color: isDarkMode ? Colors.grey[800] : AppColor.primaryColor,
               borderRadius: BorderRadius.circular(16),
             ),
             child: TextField(
               autofocus: true,
+              style: TextStyle(
+                color: isDarkMode ? Colors.white : AppColor.secondaryColor,
+              ),
               decoration: InputDecoration(
                 hintText: 'Search',
+                hintStyle: TextStyle(
+                  color: isDarkMode
+                      ? Colors.grey[400]
+                      : AppColor.textSecondaryColor,
+                ),
                 prefixIcon: Icon(
                   Icons.search,
                   weight: 0.1,
+                  color: isDarkMode ? Colors.grey[400] : null,
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16),
                   borderSide: BorderSide(
-                    color: AppColor.texttieraryColor,
+                    color: isDarkMode
+                        ? Colors.grey[600]!
+                        : AppColor.texttieraryColor,
                   ),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16),
                   borderSide: BorderSide(
-                    color: AppColor.texttieraryColor,
+                    color: isDarkMode
+                        ? Colors.grey[600]!
+                        : AppColor.texttieraryColor,
                   ),
                 ),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16),
                 ),
                 filled: true,
-                fillColor: AppColor.primaryColor,
+                fillColor:
+                    isDarkMode ? Colors.grey[800] : AppColor.primaryColor,
               ),
             ),
           ),
@@ -186,10 +206,11 @@ class _SearchScreenState extends State<SearchScreen> {
       ),
     );
   }
-}
+// }
 
-List<String> carousel = [
-  "https://i.pinimg.com/736x/a5/ca/8b/a5ca8b9e87534889376785579a280c32.jpg",
-  "https://i.pinimg.com/736x/aa/8f/6a/aa8f6ac5e9494aaeba3362e286d0a1fd.jpg",
-  "https://i.pinimg.com/736x/e0/f3/8d/e0f38d50bff326447e931b35e3aaba0c.jpg",
-];
+  List<String> carousel = [
+    "https://i.pinimg.com/736x/a5/ca/8b/a5ca8b9e87534889376785579a280c32.jpg",
+    "https://i.pinimg.com/736x/aa/8f/6a/aa8f6ac5e9494aaeba3362e286d0a1fd.jpg",
+    "https://i.pinimg.com/736x/e0/f3/8d/e0f38d50bff326447e931b35e3aaba0c.jpg",
+  ];
+}

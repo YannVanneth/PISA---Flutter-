@@ -6,7 +6,7 @@ class DetailLocalization implements PISALocalizations {
     return {
       "detail_title": "Detail Screen",
       "detail_comment": "Comment",
-      "label_comment":"Add comment...",
+      "label_comment": "Add comment...",
       "detail_seemore": "See More",
       "detail_seeless": "See Less",
       "detail_ingredient": "Ingredient",
@@ -19,7 +19,7 @@ class DetailLocalization implements PISALocalizations {
     return {
       "detail_title": "មីនុយម្ហូម",
       "detail_comment": "មតិយោបល់",
-      "label_comment":"បញ្ចូលមតិយោបល",
+      "label_comment": "បញ្ចូលមតិយោបល",
       "detail_seemore": "មើលលម្អិត",
       "detail_seeless": "មើលតិច",
       "detail_ingredient": "គ្រឿងផ្សំ",

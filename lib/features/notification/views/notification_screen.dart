@@ -7,98 +7,207 @@ class NotificationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        surfaceTintColor: Colors.white,
-        leading:
-            Bounceable(onTap: () => Get.back(), child: Icon(Icons.arrow_back)),
-        title: Text('Notification'),
+        surfaceTintColor: theme.scaffoldBackgroundColor,
+        leading: Bounceable(
+          onTap: () => Get.back(),
+          child: const Icon(Icons.arrow_back_ios_new_rounded),
+        ),
+        title: const Text(
+          'Notifications',
+          style: TextStyle(
+            fontWeight: FontWeight.w600,
+          ),
+        ),
         centerTitle: true,
-        backgroundColor: Colors.white,
+        backgroundColor: theme.appBarTheme.backgroundColor,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.more_vert_rounded),
+            onPressed: () {},
+          ),
+        ],
       ),
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16),
-        child: SingleChildScrollView(
-          child: Column(
-            spacing: 5,
+      body: ListView.separated(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        itemCount: 5,
+        separatorBuilder: (context, index) => const SizedBox(height: 8),
+        itemBuilder: (context, index) => NotificationCard(
+          title: "New Recipes Added!",
+          description: "We have updated 20 recipes. Check it out!",
+          date: "19-09-2022",
+          time: "10:49 PM",
+          isUnread: index < 2,
+          type: NotificationType.values[index % NotificationType.values.length],
+        ),
+      ),
+    );
+  }
+}
+
+enum NotificationType {
+  assignment,
+  announcement,
+  reminder,
+  grade,
+}
+
+class NotificationCard extends StatelessWidget {
+  final String title;
+  final String description;
+  final String date;
+  final String time;
+  final bool isUnread;
+  final NotificationType type;
+
+  const NotificationCard({
+    super.key,
+    required this.title,
+    required this.description,
+    required this.date,
+    required this.time,
+    this.isUnread = false,
+    required this.type,
+  });
+
+  IconData _getIcon() {
+    switch (type) {
+      case NotificationType.assignment:
+        return Icons.assignment_rounded;
+      case NotificationType.announcement:
+        return Icons.campaign_rounded;
+      case NotificationType.reminder:
+        return Icons.alarm_rounded;
+      case NotificationType.grade:
+        return Icons.grade_rounded;
+    }
+  }
+
+  Color _getColor(ThemeData theme) {
+    switch (type) {
+      case NotificationType.assignment:
+        return theme.colorScheme.primary;
+      case NotificationType.announcement:
+        return theme.colorScheme.error;
+      case NotificationType.reminder:
+        return theme.colorScheme.tertiary;
+      case NotificationType.grade:
+        return theme.colorScheme.secondary;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Bounceable(
+      onTap: () {},
+      child: Container(
+        decoration: BoxDecoration(
+          color: isUnread
+              ? theme.cardColor.withOpacity(0.7)
+              : theme.cardColor.withOpacity(0.5),
+          borderRadius: BorderRadius.circular(12),
+          border: isUnread
+              ? Border.all(color: theme.colorScheme.primary.withOpacity(0.5))
+              : null,
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              for (int i = 0; i < 30; i++) messageCard(),
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: _getColor(theme).withOpacity(0.1),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  _getIcon(),
+                  color: _getColor(theme),
+                  size: 24,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            title,
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight:
+                                  isUnread ? FontWeight.w600 : FontWeight.w500,
+                              color: theme.textTheme.bodyLarge?.color,
+                            ),
+                          ),
+                        ),
+                        if (isUnread)
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: theme.colorScheme.primary.withOpacity(0.1),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Text(
+                              "NEW",
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: theme.colorScheme.primary,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      description,
+                      style: TextStyle(
+                        fontSize: 14,
+                        color:
+                            theme.textTheme.bodyMedium?.color?.withOpacity(0.8),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.access_time_rounded,
+                          size: 14,
+                          color: theme.textTheme.bodySmall?.color
+                              ?.withOpacity(0.7),
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          "$date • $time",
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: theme.textTheme.bodySmall?.color
+                                ?.withOpacity(0.7),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
             ],
           ),
         ),
       ),
     );
-  }
-
-  Widget messageCard(
-      {String title = "title",
-      String description = "description",
-      String date = "19-09-2022",
-      String time = "10:49 PM"}) {
-    return Card(
-        color: Colors.white,
-        child: Container(
-          padding: EdgeInsets.all(15),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: 10,
-                children: [
-                  Container(
-                    padding: EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: Colors.green,
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(Icons.add_reaction_sharp),
-                  ),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title,
-                        style: TextStyle(fontWeight: FontWeight.bold),
-                      ),
-                      Row(
-                        children: [
-                          Text(
-                            date,
-                            style: TextStyle(fontSize: 14),
-                          ),
-                          Text(
-                            " | ",
-                            style: TextStyle(fontSize: 14),
-                          ),
-                          Text(
-                            time,
-                            style: TextStyle(fontSize: 14),
-                          ),
-                        ],
-                      ),
-                      Text(description),
-                    ],
-                  ),
-                ],
-              ),
-              Container(
-                padding: EdgeInsets.all(5),
-                decoration: BoxDecoration(
-                  color: Colors.red,
-                  borderRadius: BorderRadius.all(
-                    Radius.circular(4),
-                  ),
-                ),
-                child: Text(
-                  "NEW",
-                  style: TextStyle(color: Colors.white),
-                ),
-              )
-            ],
-          ),
-        ));
   }
 }
