@@ -12,7 +12,7 @@ class NavController extends GetxController {
   void onInit() {
     super.onInit();
     pageController = PageController(initialPage: currentIndex.value);
-    loadAccountInfo(Get.arguments);
+    loadAccountInfo(Get.arguments ?? UserModel());
   }
 
   void changePage(int index) {

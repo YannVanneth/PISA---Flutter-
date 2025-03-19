@@ -2,14 +2,13 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pisa/controller/theme_controller.dart';
-import 'package:pisa/features/settings/controller/setting_screen_controller.dart';
 import 'package:pisa/translations/pisa_localizations.dart';
 import 'package:pisa/widgets/setting_tile.dart';
 import 'package:pisa/widgets/tile.dart';
 
 import '../../../core/constants/pisa_styles.dart';
 import '../../home_screen/model/user_model.dart';
-import 'login_screen copy.dart';
+import '../controllers/setting_screen_controller.dart';
 
 class SettingsScreen extends GetView<SettingScreenController> {
   UserModel account;
@@ -196,7 +195,6 @@ class SettingsScreen extends GetView<SettingScreenController> {
                   title: 'logout'.tr,
                   icon: Icons.logout_rounded,
                   onTap: () {
-                    // Show confirmation dialog
                     Get.dialog(
                       AlertDialog(
                         title: Text('logout'.tr),
@@ -207,10 +205,7 @@ class SettingsScreen extends GetView<SettingScreenController> {
                             child: Text('cancel'.tr),
                           ),
                           TextButton(
-                            onPressed: () {
-                              Get.back();
-                              Get.offAll(() => const LoginScreen());
-                            },
+                            onPressed: controller.logout,
                             child: Text(
                               'logout'.tr,
                               style: const TextStyle(color: Colors.red),

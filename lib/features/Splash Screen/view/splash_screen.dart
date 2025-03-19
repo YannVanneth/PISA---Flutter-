@@ -3,19 +3,20 @@ import 'package:another_flutter_splash_screen/another_flutter_splash_screen.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:pisa/features/Splash%20Screen/controller/splash_screen_controller.dart';
 
 import '../../../core/constants/pisa_styles.dart';
-import '../../../routes/app_routes.dart';
 
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.put(SplashScreenController());
     return Scaffold(
       body: FlutterSplashScreen(
         duration: Duration(seconds: 3),
-        onEnd: () => Get.offAllNamed(RoutesName.boardingone),
+        onEnd: () => controller.navigateToNextScreen(),
         backgroundColor: AppColor.primaryColor,
         splashScreenBody: Center(
           child: Column(
