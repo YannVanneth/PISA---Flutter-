@@ -39,7 +39,7 @@ class LoginScreenController extends GetxController {
         final user = await PisaServer().dio.get(
             '${PisaServer().baseURL}/v1/userProfile/${account['user_profile_id']}');
 
-        Get.offAllNamed(RoutesName.navigation, arguments: {
+        Get.offAllNamed(RoutesName.welcomeSplashScreen, arguments: {
           'account': UserModel.fromJson(user.data),
           'fromRegistration': false,
           'firstName': user.data['first_name'],
