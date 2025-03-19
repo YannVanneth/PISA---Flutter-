@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_chat_ui/flutter_chat_ui.dart';
 import 'package:flutter_layout_grid/flutter_layout_grid.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -40,20 +41,21 @@ class _DetailScreenState extends State<DetailScreen> {
             title: Text(
               "detail_title".tr,
               style: TextStyle(
-                  color: Theme.of(context).textTheme.titleLarge?.color),
+                  color:
+                      Theme.of(context).textTheme.titleLarge?.backgroundColor),
             ),
             leading: GestureDetector(
               onTap: () => Get.back(),
               child: Icon(
-                Icons.arrow_back,
-                color: Theme.of(context).iconTheme.color,
+                Icons.arrow_back_ios_new_rounded,
+                color: Colors.white,
               ),
             ),
           ),
-          body: SafeArea(
-            child: Stack(
-              children: [
-                CustomScrollView(
+          body: Column(
+            children: [
+              Expanded(
+                child: CustomScrollView(
                   slivers: [
                     SliverToBoxAdapter(
                       child: SizedBox(
@@ -62,9 +64,7 @@ class _DetailScreenState extends State<DetailScreen> {
                       ),
                     ),
                     SliverToBoxAdapter(
-                      child: SizedBox(
-                        height: 20,
-                      ),
+                      child: SizedBox(height: 20),
                     ),
                     SliverToBoxAdapter(
                       child: _detailContents(
@@ -73,9 +73,7 @@ class _DetailScreenState extends State<DetailScreen> {
                       ),
                     ),
                     SliverToBoxAdapter(
-                      child: SizedBox(
-                        height: 5,
-                      ),
+                      child: SizedBox(height: 5),
                     ),
                     SliverToBoxAdapter(
                       child: Padding(
@@ -107,10 +105,147 @@ class _DetailScreenState extends State<DetailScreen> {
                       delegate: SliverChildBuilderDelegate(
                         (context, index) {
                           if (index < 10) {
-                            return Padding(
-                              padding: EdgeInsets.symmetric(
-                                  vertical: 4, horizontal: 16),
-                              child: PisaWidgets.userComment(),
+                            bool isVerified = index % 3 ==
+                                0; // Example: every 3rd user is verified
+                            return Container(
+                              margin: EdgeInsets.symmetric(
+                                  vertical: 8, horizontal: 16),
+                              padding: EdgeInsets.all(12),
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).cardColor,
+                                borderRadius: BorderRadius.circular(12),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.black.withOpacity(0.05),
+                                    blurRadius: 5,
+                                    offset: Offset(0, 2),
+                                  ),
+                                ],
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Container(
+                                        width: 36,
+                                        height: 36,
+                                        decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          image: DecorationImage(
+                                            image: NetworkImage(
+                                                'https://i.pravatar.cc/150?img=${index + 1}'),
+                                            fit: BoxFit.cover,
+                                          ),
+                                        ),
+                                      ),
+                                      SizedBox(width: 12),
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Row(
+                                              children: [
+                                                Text(
+                                                  'User Name ${index + 1}',
+                                                  style: TextStyle(
+                                                    fontWeight: FontWeight.bold,
+                                                    color: Theme.of(context)
+                                                        .textTheme
+                                                        .titleLarge
+                                                        ?.color,
+                                                  ),
+                                                ),
+                                                if (isVerified) ...[
+                                                  SizedBox(width: 4),
+                                                  Icon(
+                                                    Icons.verified,
+                                                    size: 16,
+                                                    color:
+                                                        AppColor.secondaryColor,
+                                                  ),
+                                                ],
+                                              ],
+                                            ),
+                                            Text(
+                                              '2 hours ago',
+                                              style: TextStyle(
+                                                fontSize: 12,
+                                                color: Colors.grey,
+                                              ),
+                                            ),
+                                            SizedBox(height: 8),
+                                            Text(
+                                              'This is a great recipe! I tried it yesterday and it turned out perfect. The instructions were clear and easy to follow.This is a great recipe! I tried it yesterday and it turned out perfect. The instructions were clear and easy to follow.',
+                                              style: TextStyle(
+                                                color: Theme.of(context)
+                                                    .textTheme
+                                                    .bodyLarge
+                                                    ?.color,
+                                              ),
+                                            ),
+                                            SizedBox(height: 12),
+                                            Row(
+                                              children: [
+                                                InkWell(
+                                                  onTap: () {
+                                                    // Handle like
+                                                  },
+                                                  child: Row(
+                                                    children: [
+                                                      Icon(
+                                                        Icons.favorite_border,
+                                                        size: 20,
+                                                        color: Colors.grey[600],
+                                                      ),
+                                                      SizedBox(width: 4),
+                                                      Text(
+                                                        '${index + 5}',
+                                                        style: TextStyle(
+                                                          color:
+                                                              Colors.grey[600],
+                                                          fontSize: 14,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                                SizedBox(width: 16),
+                                                InkWell(
+                                                  onTap: () {
+                                                    // Handle reply
+                                                  },
+                                                  child: Row(
+                                                    children: [
+                                                      Icon(
+                                                        Icons.reply,
+                                                        size: 20,
+                                                        color: Colors.grey[600],
+                                                      ),
+                                                      SizedBox(width: 4),
+                                                      Text(
+                                                        'Reply',
+                                                        style: TextStyle(
+                                                          color:
+                                                              Colors.grey[600],
+                                                          fontSize: 14,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
                             );
                           }
                           return null;
@@ -119,20 +254,24 @@ class _DetailScreenState extends State<DetailScreen> {
                       ),
                     ),
                     SliverToBoxAdapter(
-                      child: SizedBox(
-                        height: 80,
-                      ),
+                      child: SizedBox(height: 16),
                     ),
                   ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
-          bottomNavigationBar: commentwidget(context),
+          bottomNavigationBar: Padding(
+            padding: EdgeInsets.only(
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+            ),
+            child: commentwidget(context),
+          ),
         );
       },
     );
   }
+
   Widget _buildCarousel() {
     return Column(
       children: [
@@ -553,6 +692,7 @@ class _DetailScreenState extends State<DetailScreen> {
         ],
       );
     }
+
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 20),
       child: Column(
@@ -575,37 +715,74 @@ Widget commentwidget(BuildContext context) {
   final isDarkMode = Theme.of(context).brightness == Brightness.dark;
 
   return Container(
-    height: 90,
+    height: 80,
     decoration: BoxDecoration(
       color: Theme.of(context).cardColor,
       boxShadow: [
         BoxShadow(
           color: Colors.black.withOpacity(isDarkMode ? 0.2 : 0.05),
-          blurRadius: 3,
-          offset: Offset(0, -1),
+          blurRadius: 8,
+          offset: Offset(0, -2),
         ),
       ],
     ),
-    padding: EdgeInsets.symmetric(horizontal: 16),
-    child: Center(
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Expanded(
-            child: PisaTextField(
-              labelText: "detail_comment".tr,
-              controller: TextEditingController(),
-              onChanged: (value) {},
-              keyboardType: TextInputType.text,
-              suffixIcon: Icon(
-                Icons.send,
-                color: AppColor.secondaryColor,
+    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        // User Avatar
+        Container(
+          width: 40,
+          height: 40,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: Colors.grey[300],
+            image: DecorationImage(
+              image: NetworkImage('https://i.pravatar.cc/150'),
+              fit: BoxFit.cover,
+            ),
+          ),
+        ),
+        SizedBox(width: 12),
+        // Comment Input Field
+        Expanded(
+          child: Container(
+            padding: EdgeInsets.symmetric(horizontal: 16),
+            decoration: BoxDecoration(
+              color: isDarkMode ? Colors.grey[800] : Colors.grey[100],
+              borderRadius: BorderRadius.circular(24),
+            ),
+            child: TextField(
+              decoration: InputDecoration(
+                hintText: "detail_comment".tr,
+                border: InputBorder.none,
+                hintStyle: TextStyle(
+                  color: isDarkMode ? Colors.grey[400] : Colors.grey[600],
+                ),
+              ),
+              style: TextStyle(
+                color: Theme.of(context).textTheme.bodyLarge?.color,
               ),
             ),
           ),
-        ],
-      ),
+        ),
+        SizedBox(width: 12),
+        // Send Button
+        Container(
+          width: 40,
+          height: 40,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: AppColor.secondaryColor,
+          ),
+          child: IconButton(
+            icon: Icon(Icons.send_rounded, color: Colors.white, size: 20),
+            onPressed: () {
+              // Handle send comment
+            },
+          ),
+        ),
+      ],
     ),
   );
 }
