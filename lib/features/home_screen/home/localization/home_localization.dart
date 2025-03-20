@@ -30,15 +30,12 @@ class HomeLocalization implements PISALocalizations {
       "home_popular_recipe": "ពេញនិយម",
       "home_see_all": "មើលទាំងអស់",
       "home_khmer_food": "ម្ហូបខ្មែរ",
-<<<<<<< HEAD
       "home_search": "ស្វែងរក",
-=======
       "Detail_Screen_Text": "ទំព័រមីនុយ",
       "HomeScreen_Good_Morning": "អរុណសួស្តី",
       "HomeScreen_Good_Afternoon": "ទិវារសួស្តី",
       "HomeScreen_Good_Evening": "សាយណ្ណសួស្ដី ",
       "HomeScreen_Good_Night": "រាត្រីសួស្តី",
->>>>>>> 75958f6b62ac7189cc1d88118a1b6ca53734780a
     };
   }
 }

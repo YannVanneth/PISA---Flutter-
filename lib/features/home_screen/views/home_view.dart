@@ -16,6 +16,7 @@ import '../model/user_model.dart';
 
 class HomeView extends GetView<HomeController> {
   UserModel account;
+
   HomeView({super.key, UserModel? account}) : account = account ?? UserModel();
 
   @override
@@ -213,6 +214,10 @@ class HomeView extends GetView<HomeController> {
                 height: Get.height * 0.3,
                 width: Get.width,
                 fit: BoxFit.cover,
+                placeholder: (context, url) => const Center(
+                  child: CircularProgressIndicator(),
+                ),
+                errorWidget: (context, url, error) => const Icon(Icons.error),
               ),
             ),
             Positioned(
@@ -260,6 +265,13 @@ class HomeView extends GetView<HomeController> {
                   child: CachedNetworkImage(
                     imageUrl: carousel[0],
                     fit: BoxFit.cover,
+                    placeholder: (context, url) => Center(
+                      child: CircularProgressIndicator(
+                        color: isDarkMode ? Colors.grey.shade900
+                            : Colors.grey.shade200,
+                      ),
+                    ),
+                    errorWidget: (context, url, error) => const Icon(Icons.error),
                   ),
                 ),
                 Expanded(
@@ -441,6 +453,10 @@ class HomeView extends GetView<HomeController> {
                         "https://i.pinimg.com/736x/ad/d6/ed/add6ed5af7c8c2fd0a9ba6f404bee905.jpg",
                     height: 180,
                     fit: BoxFit.cover,
+                    placeholder: (context, url) => const Center(
+                      child: CircularProgressIndicator(),
+                    ),
+                    errorWidget: (context, url, error) => const Icon(Icons.error),
                   ),
                 )),
             Positioned(
