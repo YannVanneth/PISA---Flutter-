@@ -70,7 +70,7 @@ class OptScreenController extends GetxController {
           '${PisaServer().baseURL}/auth/verifyOTP',
           data: {'email': email, 'otp_code': optCode});
 
-      if (response.data['isValid']) {
+      if (response.data['is_valid']) {
         Get.snackbar('OTP', 'your code is Correct');
 
         Get.offAllNamed(RoutesName.welcomeSplashScreen, arguments: {
