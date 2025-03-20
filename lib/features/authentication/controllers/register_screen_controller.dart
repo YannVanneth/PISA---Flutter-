@@ -73,8 +73,8 @@ class RegisterScreenController extends GetxController {
     if (passwordController.value.text.isEmpty) {
       passwordError.value = "Password cannot be empty";
       return false;
-    } else if (passwordController.value.text.length < 6) {
-      passwordError.value = "Password must be at least 6 characters";
+    } else if (passwordController.value.text.length < 8) {
+      passwordError.value = "Password must be at least 8 characters";
       return false;
     }
     passwordError.value = ''; // Use empty string for no error
@@ -167,13 +167,13 @@ class RegisterScreenController extends GetxController {
         );
       } else {
         Get.snackbar(
-          'Error',
+          'So sorry',
           login.data['message'],
           duration: Duration(seconds: 2),
           backgroundColor: Colors.red[700],
           colorText: Colors.white,
           messageText: Text(
-            login.data['error'],
+            login.data['message'],
             style: TextStyle(color: Colors.white),
           ),
         );

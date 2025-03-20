@@ -48,9 +48,6 @@ class AuthService {
 
       if (response.statusCode == 200 &&
           response.data['user_profile_id'] != null) {
-        // await _storage.write(
-        //     key: 'access_token', value: response.data['user_profile_id']);
-
         return response.data;
       }
 
@@ -87,36 +84,40 @@ class AuthService {
     return await _dio.get("$baseUrl/$endpoint");
   }
 
-  Future<bool> loginWithFacebook() async {
+  Future<Map<String, dynamic>> loginWithFacebook() async {
     try {
       var facebookLogin = await FacebookAuth.instance.login();
 
       if (facebookLogin.status == LoginStatus.success) {
         var accessToken = facebookLogin.accessToken!.tokenString;
 
-        // final response = await _dio.post("$baseUrl/auth/facebook/callback",
-        //     data: {
-        //       'access_token': facebookLogin.accessToken!.tokenString,
-        //     },
-        //     options: Options(
-        //       responseType: ResponseType.json,
-        //       headers: {
-        //         'Content-Type': 'application/json',
-        //       },
-        //     ));
+        final response = await _dio.post("$baseUrl/auth/facebook/callback",
+            data: {
+              'access_token': accessToken,
+            },
+            options: Options(
+              responseType: ResponseType.json,
+              headers: {
+                'Content-Type': 'application/json',
+              },
+            ));
 
-        // if (response.statusCode == 200 &&
-        //     response.data['access_token'] != null) {
-        //   // await _storage.write(
-        //   //     key: 'access_token', value: response.data['access_token']);
-        //   return true;
-        // }
+        if (response.data['user_profile_id'] != null &&
+            response.statusCode == 200) {
+          return response.data;
+        }
       }
-
-      return true;
+      return {
+        'error': 'Failed to login with Facebook',
+      };
+    } on DioException catch (e) {
+      return {
+        'error': "${e.response?.statusCode} - ${e.response?.data}",
+      };
     } catch (e) {
-      return false;
-      print(e);
+      return {
+        'error': e.toString(),
+      };
     }
   }
 }
