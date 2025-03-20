@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:app_links/app_links.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -27,6 +30,7 @@ class PISAapp extends StatelessWidget {
 
     return Obx(
       () => GetMaterialApp(
+        key: Get.key,
         debugShowCheckedModeBanner: false,
         title: 'PISA App',
         themeMode: themeController.themeMode.value,
@@ -44,11 +48,21 @@ class PISAapp extends StatelessWidget {
 class PISAappController extends GetxController {
   final _connectivity = Connectivity();
   final isConnected = false.obs;
+  final AppLinks _appLinks = AppLinks();
+  StreamSubscription<Uri>? _linkSubscription;
+  final GlobalKey<NavigatorState> navigatorKey = Get.key;
 
   @override
   void onInit() {
     super.onInit();
     _connectivity.onConnectivityChanged.listen(_updateConnectivityStatus);
+    _initDeepLinks();
+  }
+
+  @override
+  void onClose() {
+    _linkSubscription?.cancel();
+    super.onClose();
   }
 
   void _updateConnectivityStatus(List<ConnectivityResult> connectivity) {
@@ -72,6 +86,29 @@ class PISAappController extends GetxController {
       );
       isConnected(true);
       Get.closeCurrentSnackbar();
+    }
+  }
+
+  void _initDeepLinks() async {
+    final Uri? initialLink = await _appLinks.getInitialLink();
+    if (initialLink != null) {
+      _handleDeepLink(initialLink);
+    } else {
+      Get.offAllNamed(RoutesName.splashScreen);
+    }
+
+    _linkSubscription = _appLinks.uriLinkStream.listen((Uri uri) {
+      _handleDeepLink(uri);
+    }, onError: (err) {
+      print("Deep link error: $err");
+    });
+  }
+
+  void _handleDeepLink(Uri uri) {
+    if (uri.host == "open") {
+      navigatorKey.currentState?.pushReplacementNamed(
+        uri.path,
+      );
     }
   }
 }

@@ -3,6 +3,7 @@ import 'package:enhanced_paginated_view/enhanced_paginated_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:m3_carousel/m3_carousel.dart';
 import 'package:pisa/core/constants/pisa_styles.dart';
 import 'package:pisa/features/details/detail_screen.dart' as detail;
@@ -26,31 +27,43 @@ class HomeView extends GetView<HomeController> {
       init: controller,
       builder: (_) => Scaffold(
         backgroundColor: isDarkMode ? Colors.black : AppColor.secondaryColor,
-        body: SafeArea(
-          child: Padding(
-            padding: EdgeInsets.only(top: 15, bottom: 0),
-            child: SingleChildScrollView(
-              child: SizedBox(
-                height: Get.height,
-                child: CustomScrollView(
-                  slivers: [
-                    SliverToBoxAdapter(
-                      child: _appBar(context),
-                    ),
-                    SliverToBoxAdapter(
-                      child: SizedBox(
-                        height: 15,
+        body: Container(
+          decoration: BoxDecoration(
+            color: isDarkMode ? Colors.black : null,
+            gradient: isDarkMode
+                ? null
+                : LinearGradient(
+                    colors: [Color(0xFF11998E), Color(0xFF38EF7D)],
+                    begin: Alignment.centerLeft,
+                    end: Alignment.centerRight,
+                  ),
+          ),
+          child: SafeArea(
+            child: Padding(
+              padding: EdgeInsets.only(top: 15, bottom: 0),
+              child: SingleChildScrollView(
+                child: SizedBox(
+                  height: Get.height,
+                  child: CustomScrollView(
+                    slivers: [
+                      SliverToBoxAdapter(
+                        child: _appBar(context),
                       ),
-                    ),
-                    SliverToBoxAdapter(
-                      child: _body(controller, context),
-                    ),
-                    SliverToBoxAdapter(
-                      child: SizedBox(
-                        height: 98,
+                      SliverToBoxAdapter(
+                        child: SizedBox(
+                          height: 15,
+                        ),
                       ),
-                    ),
-                  ],
+                      SliverToBoxAdapter(
+                        child: _body(controller, context),
+                      ),
+                      SliverToBoxAdapter(
+                        child: SizedBox(
+                          height: 98,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -82,7 +95,6 @@ class HomeView extends GetView<HomeController> {
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: TextField(
-                  autofocus: true,
                   style: TextStyle(
                     color: isDarkMode ? Colors.white : AppColor.secondaryColor,
                   ),
@@ -495,40 +507,49 @@ class HomeView extends GetView<HomeController> {
     Widget listCard2() {
       return Container(
         height: Get.height * 0.3,
+        width: Get.width,
         padding: EdgeInsets.symmetric(vertical: 20),
         color: isDarkMode ? Colors.black : AppColor.secondaryColor,
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 16),
-          child: SingleChildScrollView(
-            child: Row(
-              children: [
-                SizedBox(
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            children: [
+              SizedBox(
                   width: Get.width * 0.25,
-                  child: Text(
-                    "home_khmer_food".tr,
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: isDarkMode ? Colors.white : AppColor.primaryColor,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-                Expanded(
-                  child: SizedBox(
-                    height: Get.height * 0.25,
-                    child: ListView.separated(
-                      itemBuilder: (context, index) => listCard(),
-                      separatorBuilder: (context, index) => SizedBox(
-                        width: 10,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        "ម្ហូបខ្មែរ",
+                        style: GoogleFonts.kantumruyPro(
+                          fontSize: 28,
+                          fontWeight: FontWeight.w500,
+                          color:
+                              isDarkMode ? Colors.white : AppColor.primaryColor,
+                        ),
                       ),
-                      itemCount: 10,
-                      scrollDirection: Axis.horizontal,
-                    ),
-                  ),
-                ),
-              ],
-            ),
+                    ],
+                  )),
+              Row(
+                spacing: 15,
+                children: [
+                  for (var i in List.generate(10, (index) => index)) listCard(),
+                ],
+              )
+
+              // SizedBox(
+              //   height: Get.height * 0.25,
+              //   child: ListView.separated(
+              //     itemBuilder: (context, index) => listCard(),
+              //     separatorBuilder: (context, index) => SizedBox(
+              //       width: 10,
+              //     ),
+              //     itemCount: 10,
+              //     scrollDirection: Axis.horizontal,
+              //   ),
+              // ),
+            ],
           ),
         ),
       );
