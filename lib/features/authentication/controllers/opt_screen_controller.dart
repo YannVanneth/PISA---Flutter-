@@ -37,7 +37,7 @@ class OptScreenController extends GetxController {
   void resendOtpCode() async {
     try {
       await PisaServer().dio.get(
-            '${PisaServer().baseURL}/auth/RegisterVerifyOTP?email=y${Get.arguments['email']}',
+            '${PisaServer().baseURL}/auth/RegisterVerifyOTP?email=${Get.arguments['email']}',
           );
       Get.snackbar('OTP', 'OTP code has been sent to your email');
       isTimeOut(true);
@@ -65,7 +65,7 @@ class OptScreenController extends GetxController {
           'email': (Get.arguments as Map)['email'],
         },
       );
-      // if (email.value.isNotEmpty) {
+
       final response = await PisaServer().dio.post(
           '${PisaServer().baseURL}/auth/verifyOTP',
           data: {'email': email, 'otp_code': optCode});
@@ -81,7 +81,6 @@ class OptScreenController extends GetxController {
       } else {
         Get.snackbar('OTP', 'your code is Incorrect');
       }
-      // }
     } catch (e) {
       Get.snackbar(
         'error',
