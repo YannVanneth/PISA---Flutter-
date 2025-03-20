@@ -106,11 +106,17 @@ dependencies:
   flutter_timer_countdown: ^1.0.7
 
 
+  # Json Serialization
+  json_annotation: ^4.9.0
+
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
 
   flutter_lints: ^5.0.0
+  build_runner:
+  json_serializable: ^6.9.4
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
