@@ -103,6 +103,11 @@ dependencies:
 
   animate_do: ^4.2.0
   flutter_dotenv: ^5.2.1
+  flutter_timer_countdown: ^1.0.7
+
+
+  # Json Serialization
+  json_annotation: ^4.9.0
 
 
 dev_dependencies:
@@ -110,6 +115,8 @@ dev_dependencies:
     sdk: flutter
 
   flutter_lints: ^5.0.0
+  build_runner:
+  json_serializable: ^6.9.4
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

@@ -6,7 +6,6 @@ import '../../../core/constants/pisa_server.dart';
 import '../../../routes/app_routes.dart';
 import '../../bottom_nav/nav_screen.dart';
 import '../../home_screen/model/user_model.dart';
-import '../../home_screen/views/home_view.dart';
 import 'google_authentication.dart';
 
 class LoginScreenController extends GetxController {
@@ -55,10 +54,20 @@ class LoginScreenController extends GetxController {
   Future<void> loginWithFacebook() async {
     try {
       final account = await AuthService().loginWithFacebook();
-      if (account) {
-        Get.offAll(() => HomeView());
+      if (!account.containsKey('error')) {
+        final user = await PisaServer().dio.get(
+            '${PisaServer().baseURL}/v1/userProfile/${account['user_profile_id']}');
+
+        Get.offAllNamed(RoutesName.welcomeSplashScreen, arguments: {
+          'account': UserModel.fromJson(user.data),
+          'fromRegistration': false,
+          'firstName': user.data['first_name'],
+        });
+
+        Get.snackbar('data', user.data);
       } else {
-        Get.snackbar('Error', 'Failed to login with Facebook');
+        // Get.snackbar('Error', 'Failed to login with Facebook');
+        Get.snackbar('Error', account['error']);
       }
     } catch (e) {
       Get.snackbar('Error', e.toString());
