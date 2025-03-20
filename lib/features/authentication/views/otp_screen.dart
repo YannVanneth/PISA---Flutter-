@@ -56,8 +56,8 @@ class OtpScreen extends GetView<OptScreenController> {
                             Duration(
                               days: 0,
                               hours: 0,
-                              minutes: 0,
-                              seconds: 10,
+                              minutes: 5,
+                              seconds: 0,
                             ),
                           ),
                           onEnd: () {
