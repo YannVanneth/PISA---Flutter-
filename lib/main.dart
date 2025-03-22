@@ -25,12 +25,10 @@ class PISAapp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.find<PISAappController>();
     final themeController = Get.find<ThemeController>();
 
     return Obx(
       () => GetMaterialApp(
-        key: Get.key,
         debugShowCheckedModeBanner: false,
         title: 'PISA App',
         themeMode: themeController.themeMode.value,
@@ -50,7 +48,6 @@ class PISAappController extends GetxController {
   final isConnected = false.obs;
   final AppLinks _appLinks = AppLinks();
   StreamSubscription<Uri>? _linkSubscription;
-  final GlobalKey<NavigatorState> navigatorKey = Get.key;
 
   @override
   void onInit() {
@@ -106,7 +103,7 @@ class PISAappController extends GetxController {
 
   void _handleDeepLink(Uri uri) {
     if (uri.host == "open") {
-      navigatorKey.currentState?.pushReplacementNamed(
+      Get.key.currentState?.pushReplacementNamed(
         uri.path,
       );
     }
