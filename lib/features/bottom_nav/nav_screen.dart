@@ -43,11 +43,11 @@ class NavigationBarScreen extends GetView<NavController> {
           items: [
             BottomNavigationBarItem(
               icon: Icon(Icons.home),
-              label: 'home'.tr,
+              label: 'nav_home'.tr,
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.favorite),
-              label: 'favorite'.tr,
+              label: 'nav_favorite'.tr,
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.chat),
@@ -55,7 +55,7 @@ class NavigationBarScreen extends GetView<NavController> {
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.settings),
-              label: 'settings'.tr,
+              label: 'nav_setting'.tr,
             ),
           ],
         ),

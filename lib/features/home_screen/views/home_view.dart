@@ -16,6 +16,7 @@ import '../model/user_model.dart';
 
 class HomeView extends GetView<HomeController> {
   UserModel account;
+
   HomeView({super.key, UserModel? account}) : account = account ?? UserModel();
 
   @override
@@ -63,69 +64,61 @@ class HomeView extends GetView<HomeController> {
   Widget _searchField(BuildContext context) {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
 
-    return GestureDetector(
-        onTap: () {
-          Get.to(
-            () => SearchScreen(),
-            transition: Transition.fadeIn,
-            duration: Duration(milliseconds: 500),
-          );
-        },
-        child: Hero(
-          tag: 'search',
-          child: Material(
-            type: MaterialType.transparency,
-            child: AbsorbPointer(
-              child: Container(
-                decoration: BoxDecoration(
-                  color: isDarkMode ? Colors.grey[800] : AppColor.primaryColor,
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: TextField(
-                  autofocus: true,
-                  style: TextStyle(
-                    color: isDarkMode ? Colors.white : AppColor.secondaryColor,
-                  ),
-                  decoration: InputDecoration(
-                    hintText: 'Search',
-                    hintStyle: TextStyle(
-                      color: isDarkMode
-                          ? Colors.grey[400]
-                          : AppColor.textSecondaryColor,
-                    ),
-                    prefixIcon: Icon(
-                      Icons.search,
-                      weight: 0.1,
-                      color: isDarkMode ? Colors.grey[400] : null,
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(16),
-                      borderSide: BorderSide(
-                        color: isDarkMode
-                            ? Colors.grey[600]!
-                            : AppColor.texttieraryColor,
-                      ),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(16),
-                      borderSide: BorderSide(
-                        color: isDarkMode
-                            ? Colors.grey[600]!
-                            : AppColor.texttieraryColor,
-                      ),
-                    ),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    filled: true,
-                    fillColor:
-                        isDarkMode ? Colors.grey[800] : AppColor.primaryColor,
-                  ),
+    return Hero(
+      tag: 'search_field',
+      child: Material(
+        type: MaterialType.transparency,
+        child: Container(
+          decoration: BoxDecoration(
+            color: isDarkMode ? Colors.grey[800] : AppColor.primaryColor,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: TextField(
+            autofocus: true,
+            readOnly: true,
+            style: TextStyle(
+              color: isDarkMode ? Colors.white : AppColor.secondaryColor,
+            ),
+            onTap: ()=> Get.toNamed(RoutesName.search),
+            decoration: InputDecoration(
+              hintText: 'home_search'.tr,
+              hintStyle: TextStyle(
+                color: isDarkMode
+                    ? Colors.grey[400]
+                    : AppColor.textSecondaryColor,
+              ),
+              prefixIcon: Icon(
+                Icons.search,
+                weight: 0.1,
+                color: isDarkMode ? Colors.grey[400] : null,
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(16),
+                borderSide: BorderSide(
+                  color: isDarkMode
+                      ? Colors.grey[600]!
+                      : AppColor.texttieraryColor,
                 ),
               ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(16),
+                borderSide: BorderSide(
+                  color: isDarkMode
+                      ? Colors.grey[600]!
+                      : AppColor.texttieraryColor,
+                ),
+              ),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+              filled: true,
+              fillColor:
+                  isDarkMode ? Colors.grey[800] : AppColor.primaryColor,
             ),
           ),
-        ));
+        ),
+      ),
+    );
   }
 
   Widget _appBar(BuildContext context) {
@@ -213,6 +206,10 @@ class HomeView extends GetView<HomeController> {
                 height: Get.height * 0.3,
                 width: Get.width,
                 fit: BoxFit.cover,
+                placeholder: (context, url) => const Center(
+                  child: CircularProgressIndicator(),
+                ),
+                errorWidget: (context, url, error) => const Icon(Icons.error),
               ),
             ),
             Positioned(
@@ -260,6 +257,13 @@ class HomeView extends GetView<HomeController> {
                   child: CachedNetworkImage(
                     imageUrl: carousel[0],
                     fit: BoxFit.cover,
+                    placeholder: (context, url) => Center(
+                      child: CircularProgressIndicator(
+                        color: isDarkMode ? Colors.grey.shade900
+                            : Colors.grey.shade200,
+                      ),
+                    ),
+                    errorWidget: (context, url, error) => const Icon(Icons.error),
                   ),
                 ),
                 Expanded(
@@ -441,6 +445,10 @@ class HomeView extends GetView<HomeController> {
                         "https://i.pinimg.com/736x/ad/d6/ed/add6ed5af7c8c2fd0a9ba6f404bee905.jpg",
                     height: 180,
                     fit: BoxFit.cover,
+                    placeholder: (context, url) => const Center(
+                      child: CircularProgressIndicator(),
+                    ),
+                    errorWidget: (context, url, error) => const Icon(Icons.error),
                   ),
                 )),
             Positioned(
@@ -557,7 +565,7 @@ class HomeView extends GetView<HomeController> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  "Khmer Food",
+                  "home_khmer_food".tr,
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
@@ -567,7 +575,7 @@ class HomeView extends GetView<HomeController> {
                 Bounceable(
                   onTap: () => Get.toNamed(RoutesName.filterscreen),
                   child: Text(
-                    "See all",
+                    "home_see_all".tr,
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
