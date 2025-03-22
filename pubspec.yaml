@@ -40,6 +40,7 @@ dependencies:
   cuberto_bottom_bar: ^3.1.0
   introduction_screen: ^3.1.17
   shared_preferences: ^2.5.2
+  filter_list: ^1.0.3
 
   # getX
   get: ^4.7.2
