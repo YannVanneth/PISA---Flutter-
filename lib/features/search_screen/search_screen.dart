@@ -7,6 +7,8 @@ import 'package:pisa/features/search_screen/controller/search_controller.dart';
 import 'package:pisa/routes/app_routes.dart';
 import 'package:pisa/widgets/pisa_food_item_card.dart';
 
+import '../../data/search_category.dart';
+
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});
 
@@ -33,28 +35,57 @@ class _SearchScreenState extends State<SearchScreen> {
               SizedBox(
                 height: 20,
               ),
-              Expanded(
-                child: ListView.separated(
-                  itemCount: 10,
-                  itemBuilder: (context, index) {
-                    return PisaFoodItemCard(
-                      name: 'ឆាឡុកឡាក់',
-                      duration: 10,
-                      rating: 4.5,
-                      imageUrl:
-                          'https://images.squarespace-cdn.com/content/v1/5854c249bebafb497fb1865e/1613224791292-SEG956MV65X262I3QWP4/IMG_76361603601447181+2.jpg?format=2500w',
-                      onTap: () {
-                        Get.toNamed(RoutesName.details);
-                      },
-                      heroTag: 'heroTag',
-                    );
-                  },
-                  separatorBuilder: (context, index) {
-                    return SizedBox(
-                      height: 10,
-                    );
-                  },
+              SizedBox(
+                height: 30,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                      horizontal: controller.padding.value),
+                  child: ListView.separated(
+                    separatorBuilder: (context, index) => SizedBox(width: 15),
+                    scrollDirection: Axis.horizontal,
+                    itemCount: search_category.length,
+                    itemBuilder: (context, index) {
+                      var item = search_category[index];
+                      return builItemCategory(item, controller, index);
+                    },
+                  ),
                 ),
+              ),
+              SizedBox(
+                height: 20,
+              ),
+              Expanded(
+                child: Obx(() {
+                  return ListView.separated(
+                    itemCount: controller.searchlist.length,
+                    itemBuilder: (context, index) {
+                      var recipe = controller.searchlist[index];
+                      if (controller.isloading.value) {
+                        print("Search List${controller.searchlist.length}");
+                        return CircularProgressIndicator();
+                      }
+
+                      if (controller.searchlist.isEmpty) {
+                        return Text('No results found');
+                      }
+                      return PisaFoodItemCard(
+                        name: recipe['recipes_title_en'],
+                        duration: 10,
+                        rating: 4.5,
+                        imageUrl: recipe['recipes_imageURL'],
+                        onTap: () {
+                          Get.toNamed(RoutesName.details);
+                        },
+                        heroTag: 'heroTag_$index',
+                      );
+                    },
+                    separatorBuilder: (context, index) {
+                      return SizedBox(
+                        height: 10,
+                      );
+                    },
+                  );
+                }),
               ),
             ],
           ),
@@ -63,61 +94,124 @@ class _SearchScreenState extends State<SearchScreen> {
     );
   }
 
+  Widget builItemCategory(var item, var controller, int index) {
+    final brightness = Theme.of(context).brightness;
+    final isDarkMode = brightness == Brightness.dark;
+    return Bounceable(
+      scaleFactor: 0.6,
+      onTap: () {
+        controller.selectedCategoryIndex.value = index;
+        controller.onCategorySelected(index);
+        print('Selected Index ${controller.selectedCategoryIndex.value}');
+      },
+      child: Obx(() {
+        bool isSelected = controller.selectedCategoryIndex.value == index;
+
+        return Container(
+          padding: EdgeInsets.symmetric(horizontal: controller.padding.value),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(5),
+            border: Border.all(
+              color: isSelected
+                  ? (isDarkMode
+                      ? AppColor.secondaryColor
+                      : AppColor.secondaryColor)
+                  : (isDarkMode
+                      ? AppColor.primaryColor
+                      : AppColor.textSecondaryColor),
+              width: 1,
+            ),
+          ),
+          child: Center(
+            child: Text(
+              item['name'] ?? '',
+              style: TextStyle(
+                color: isSelected
+                    ? (isDarkMode
+                        ? AppColor.secondaryColor
+                        : AppColor.secondaryColor)
+                    : (isDarkMode
+                        ? AppColor.primaryColor
+                        : AppColor.textSecondaryColor),
+              ),
+            ),
+          ),
+        );
+      }),
+    );
+  }
+
   Widget _searchField() {
     final brightness = Theme.of(context).brightness;
     final isDarkMode = brightness == Brightness.dark;
+    var controller = Get.find<SearchDataController>();
 
     return Hero(
-      tag: 'search',
+      tag: 'search_field',
       child: Material(
         type: MaterialType.transparency,
-        child: AbsorbPointer(
-          child: Container(
-            decoration: BoxDecoration(
-              color: isDarkMode ? Colors.grey[800] : AppColor.primaryColor,
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: TextField(
-              autofocus: true,
-              style: TextStyle(
-                color: isDarkMode ? Colors.white : AppColor.secondaryColor,
-              ),
-              decoration: InputDecoration(
-                hintText: 'search_hint'.tr,
-                hintStyle: TextStyle(
-                  color: isDarkMode
-                      ? Colors.grey[400]
-                      : AppColor.textSecondaryColor,
-                ),
-                prefixIcon: Icon(
-                  Icons.search,
-                  weight: 0.1,
-                  color: isDarkMode ? Colors.grey[400] : null,
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16),
-                  borderSide: BorderSide(
-                    color: isDarkMode
-                        ? Colors.grey[600]!
-                        : AppColor.texttieraryColor,
+        child: Container(
+          decoration: BoxDecoration(
+            color: isDarkMode ? Colors.grey[800] : AppColor.primaryColor,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Row(
+            spacing: 5,
+            children: [
+              Expanded(
+                child: TextField(
+                  controller: controller.searchText,
+                  autofocus: true,
+                  style: TextStyle(
+                    color: isDarkMode ? Colors.white : AppColor.secondaryColor,
+                  ),
+                  decoration: InputDecoration(
+                    hintText: 'search_hint'.tr,
+                    hintStyle: TextStyle(
+                      color: isDarkMode
+                          ? Colors.grey[400]
+                          : AppColor.textSecondaryColor,
+                    ),
+                    prefixIcon: Icon(
+                      Icons.search,
+                      weight: 0.1,
+                      color: isDarkMode ? Colors.grey[400] : null,
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(16),
+                      borderSide: BorderSide(
+                        color: isDarkMode
+                            ? Colors.grey[600]!
+                            : AppColor.texttieraryColor,
+                      ),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(16),
+                      borderSide: BorderSide(
+                        color: isDarkMode
+                            ? Colors.grey[600]!
+                            : AppColor.texttieraryColor,
+                      ),
+                    ),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    filled: true,
+                    fillColor:
+                        isDarkMode ? Colors.grey[800] : AppColor.primaryColor,
                   ),
                 ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16),
-                  borderSide: BorderSide(
-                    color: isDarkMode
-                        ? Colors.grey[600]!
-                        : AppColor.texttieraryColor,
-                  ),
-                ),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                filled: true,
-                fillColor:
-                    isDarkMode ? Colors.grey[800] : AppColor.primaryColor,
               ),
-            ),
+              Bounceable(
+                scaleFactor: 0.8,
+                onTap: () => controller,
+                child: Icon(
+                  Icons.filter_list,
+                  size: 32,
+                  color: AppColor.secondaryColor,
+                ),
+              )
+            ],
           ),
         ),
       ),
@@ -207,7 +301,6 @@ class _SearchScreenState extends State<SearchScreen> {
       ),
     );
   }
-// }
 
   List<String> carousel = [
     "https://i.pinimg.com/736x/a5/ca/8b/a5ca8b9e87534889376785579a280c32.jpg",

@@ -64,69 +64,61 @@ class HomeView extends GetView<HomeController> {
   Widget _searchField(BuildContext context) {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
 
-    return GestureDetector(
-        onTap: () {
-          Get.to(
-            () => SearchScreen(),
-            transition: Transition.fadeIn,
-            duration: Duration(milliseconds: 500),
-          );
-        },
-        child: Hero(
-          tag: 'search',
-          child: Material(
-            type: MaterialType.transparency,
-            child: AbsorbPointer(
-              child: Container(
-                decoration: BoxDecoration(
-                  color: isDarkMode ? Colors.grey[800] : AppColor.primaryColor,
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: TextField(
-                  autofocus: true,
-                  style: TextStyle(
-                    color: isDarkMode ? Colors.white : AppColor.secondaryColor,
-                  ),
-                  decoration: InputDecoration(
-                    hintText: 'home_search'.tr,
-                    hintStyle: TextStyle(
-                      color: isDarkMode
-                          ? Colors.grey[400]
-                          : AppColor.textSecondaryColor,
-                    ),
-                    prefixIcon: Icon(
-                      Icons.search,
-                      weight: 0.1,
-                      color: isDarkMode ? Colors.grey[400] : null,
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(16),
-                      borderSide: BorderSide(
-                        color: isDarkMode
-                            ? Colors.grey[600]!
-                            : AppColor.texttieraryColor,
-                      ),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(16),
-                      borderSide: BorderSide(
-                        color: isDarkMode
-                            ? Colors.grey[600]!
-                            : AppColor.texttieraryColor,
-                      ),
-                    ),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    filled: true,
-                    fillColor:
-                        isDarkMode ? Colors.grey[800] : AppColor.primaryColor,
-                  ),
+    return Hero(
+      tag: 'search_field',
+      child: Material(
+        type: MaterialType.transparency,
+        child: Container(
+          decoration: BoxDecoration(
+            color: isDarkMode ? Colors.grey[800] : AppColor.primaryColor,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: TextField(
+            autofocus: true,
+            readOnly: true,
+            style: TextStyle(
+              color: isDarkMode ? Colors.white : AppColor.secondaryColor,
+            ),
+            onTap: ()=> Get.toNamed(RoutesName.search),
+            decoration: InputDecoration(
+              hintText: 'home_search'.tr,
+              hintStyle: TextStyle(
+                color: isDarkMode
+                    ? Colors.grey[400]
+                    : AppColor.textSecondaryColor,
+              ),
+              prefixIcon: Icon(
+                Icons.search,
+                weight: 0.1,
+                color: isDarkMode ? Colors.grey[400] : null,
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(16),
+                borderSide: BorderSide(
+                  color: isDarkMode
+                      ? Colors.grey[600]!
+                      : AppColor.texttieraryColor,
                 ),
               ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(16),
+                borderSide: BorderSide(
+                  color: isDarkMode
+                      ? Colors.grey[600]!
+                      : AppColor.texttieraryColor,
+                ),
+              ),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+              filled: true,
+              fillColor:
+                  isDarkMode ? Colors.grey[800] : AppColor.primaryColor,
             ),
           ),
-        ));
+        ),
+      ),
+    );
   }
 
   Widget _appBar(BuildContext context) {
