@@ -705,6 +705,7 @@ class _DetailScreenState extends State<DetailScreen> {
           bodySection(),
           rating(),
           Divider(),
+          // lowerSection(),
         ],
       ),
     );

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:pisa/core/constants/pisa_styles.dart';
 
 class Tile extends StatelessWidget {
@@ -39,7 +40,7 @@ class Tile extends StatelessWidget {
               ),
               const SizedBox(width: 10),
               Text(
-                title ?? "Change information",
+                title ?? "tile_information".tr,
                 style: TextStyle(
                   color:
                       isDarkMode ? Colors.white : AppColor.textSecondaryColor,
