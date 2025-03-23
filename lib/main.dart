@@ -80,7 +80,7 @@ class PISAapp extends StatelessWidget {
         ),
         translations: PISATranslations(),
         locale: PISATranslations.locale,
-        initialRoute: RoutesName.login,
+        initialRoute: RoutesName.navigation,
         getPages: appRoutes,
       ),
     );
