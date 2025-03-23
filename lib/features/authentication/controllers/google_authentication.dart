@@ -5,7 +5,8 @@ import 'package:google_sign_in/google_sign_in.dart';
 
 class AuthService {
   final GoogleSignIn _googleSignIn = GoogleSignIn(
-    signInOption: SignInOption.standard,
+    forceCodeForRefreshToken: true,
+    signInOption: SignInOption.values.first,
     scopes: ['email'],
     clientId:
         '131856609178-og931k22pckq207ispv595311ci5k527.apps.googleusercontent.com',
@@ -17,14 +18,14 @@ class AuthService {
 
   final String baseUrl = "https://sheep-big-generally.ngrok-free.app/api";
 
-  Future<bool> signInWithGoogle() async {
+  Future<Map<String, dynamic>> signInWithGoogle() async {
     String? code;
 
     try {
-      final isSignIn = await _googleSignIn.isSignedIn();
-
       final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
-      if (googleUser == null) return false;
+      if (googleUser == null) {
+        throw Exception("Google User is null");
+      }
 
       final GoogleSignInAuthentication googleAuth =
           await googleUser.authentication;
@@ -45,30 +46,33 @@ class AuthService {
             },
           ));
 
-      if (response.statusCode == 200 && response.data['access_token'] != null) {
-        // await _storage.write(
-        //     key: 'access_token', value: response.data['access_token']);
-        return true;
+      if (response.statusCode == 200 &&
+          response.data['user_profile_id'] != null) {
+        return response.data;
       }
 
-      return false;
+      return {
+        'error': 'Failed to login with Google',
+      };
     } on DioException catch (e) {
-      print(
-          "Dio error: ${e.response?.statusCode} - ${e.response?.data} - client id : $code");
-      return false;
+      return {
+        'error':
+            "${e.response?.statusCode} - ${e.response?.data} - client id : $code",
+      };
     } catch (e) {
-      print("Unexpected error: $e");
-      return false;
+      return {
+        'error': e.toString(),
+      };
     }
   }
 
   Future<void> logout() async {
     await _googleSignIn.signOut();
-    await _storage.delete(key: 'access_token');
+    await _storage.delete(key: 'user_profile_id');
   }
 
   Future<String?> getToken() async {
-    return await _storage.read(key: 'access_token');
+    return await _storage.read(key: 'user_profile_id');
   }
 
   Future<Response> getSecureData(String endpoint) async {
@@ -80,36 +84,40 @@ class AuthService {
     return await _dio.get("$baseUrl/$endpoint");
   }
 
-  Future<bool> loginWithFacebook() async {
+  Future<Map<String, dynamic>> loginWithFacebook() async {
     try {
       var facebookLogin = await FacebookAuth.instance.login();
 
       if (facebookLogin.status == LoginStatus.success) {
         var accessToken = facebookLogin.accessToken!.tokenString;
 
-        // final response = await _dio.post("$baseUrl/auth/facebook/callback",
-        //     data: {
-        //       'access_token': facebookLogin.accessToken!.tokenString,
-        //     },
-        //     options: Options(
-        //       responseType: ResponseType.json,
-        //       headers: {
-        //         'Content-Type': 'application/json',
-        //       },
-        //     ));
+        final response = await _dio.post("$baseUrl/auth/facebook/callback",
+            data: {
+              'access_token': accessToken,
+            },
+            options: Options(
+              responseType: ResponseType.json,
+              headers: {
+                'Content-Type': 'application/json',
+              },
+            ));
 
-        // if (response.statusCode == 200 &&
-        //     response.data['access_token'] != null) {
-        //   // await _storage.write(
-        //   //     key: 'access_token', value: response.data['access_token']);
-        //   return true;
-        // }
+        if (response.data['user_profile_id'] != null &&
+            response.statusCode == 200) {
+          return response.data;
+        }
       }
-
-      return true;
+      return {
+        'error': 'Failed to login with Facebook',
+      };
+    } on DioException catch (e) {
+      return {
+        'error': "${e.response?.statusCode} - ${e.response?.data}",
+      };
     } catch (e) {
-      return false;
-      print(e);
+      return {
+        'error': e.toString(),
+      };
     }
   }
 }

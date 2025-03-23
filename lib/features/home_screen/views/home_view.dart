@@ -12,17 +12,20 @@ import 'package:pisa/widgets/pisa_food_item_card.dart';
 import 'package:soft_edge_blur/soft_edge_blur.dart';
 
 import '../controller/home_controller.dart';
+import '../model/user_model.dart';
 
-class HomeView extends StatelessWidget {
-  const HomeView({super.key});
+class HomeView extends GetView<HomeController> {
+  UserModel account;
+
+  HomeView({super.key, UserModel? account}) : account = account ?? UserModel();
 
   @override
   Widget build(BuildContext context) {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
-
+    controller.greetingTime();
     return GetBuilder(
-      init: HomeController(),
-      builder: (controller) => Scaffold(
+      init: controller,
+      builder: (_) => Scaffold(
         backgroundColor: isDarkMode ? Colors.black : AppColor.secondaryColor,
         body: SafeArea(
           child: Padding(
@@ -61,69 +64,61 @@ class HomeView extends StatelessWidget {
   Widget _searchField(BuildContext context) {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
 
-    return GestureDetector(
-        onTap: () {
-          Get.to(
-            () => SearchScreen(),
-            transition: Transition.fadeIn,
-            duration: Duration(milliseconds: 500),
-          );
-        },
-        child: Hero(
-          tag: 'search',
-          child: Material(
-            type: MaterialType.transparency,
-            child: AbsorbPointer(
-              child: Container(
-                decoration: BoxDecoration(
-                  color: isDarkMode ? Colors.grey[800] : AppColor.primaryColor,
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: TextField(
-                  autofocus: true,
-                  style: TextStyle(
-                    color: isDarkMode ? Colors.white : AppColor.secondaryColor,
-                  ),
-                  decoration: InputDecoration(
-                    hintText: 'Search',
-                    hintStyle: TextStyle(
-                      color: isDarkMode
-                          ? Colors.grey[400]
-                          : AppColor.textSecondaryColor,
-                    ),
-                    prefixIcon: Icon(
-                      Icons.search,
-                      weight: 0.1,
-                      color: isDarkMode ? Colors.grey[400] : null,
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(16),
-                      borderSide: BorderSide(
-                        color: isDarkMode
-                            ? Colors.grey[600]!
-                            : AppColor.texttieraryColor,
-                      ),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(16),
-                      borderSide: BorderSide(
-                        color: isDarkMode
-                            ? Colors.grey[600]!
-                            : AppColor.texttieraryColor,
-                      ),
-                    ),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    filled: true,
-                    fillColor:
-                        isDarkMode ? Colors.grey[800] : AppColor.primaryColor,
-                  ),
+    return Hero(
+      tag: 'search_field',
+      child: Material(
+        type: MaterialType.transparency,
+        child: Container(
+          decoration: BoxDecoration(
+            color: isDarkMode ? Colors.grey[800] : AppColor.primaryColor,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: TextField(
+            autofocus: true,
+            readOnly: true,
+            style: TextStyle(
+              color: isDarkMode ? Colors.white : AppColor.secondaryColor,
+            ),
+            onTap: ()=> Get.toNamed(RoutesName.search),
+            decoration: InputDecoration(
+              hintText: 'home_search'.tr,
+              hintStyle: TextStyle(
+                color: isDarkMode
+                    ? Colors.grey[400]
+                    : AppColor.textSecondaryColor,
+              ),
+              prefixIcon: Icon(
+                Icons.search,
+                weight: 0.1,
+                color: isDarkMode ? Colors.grey[400] : null,
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(16),
+                borderSide: BorderSide(
+                  color: isDarkMode
+                      ? Colors.grey[600]!
+                      : AppColor.texttieraryColor,
                 ),
               ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(16),
+                borderSide: BorderSide(
+                  color: isDarkMode
+                      ? Colors.grey[600]!
+                      : AppColor.texttieraryColor,
+                ),
+              ),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+              filled: true,
+              fillColor:
+                  isDarkMode ? Colors.grey[800] : AppColor.primaryColor,
             ),
           ),
-        ));
+        ),
+      ),
+    );
   }
 
   Widget _appBar(BuildContext context) {
@@ -139,7 +134,7 @@ class HomeView extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  "Good Morning",
+                  controller.greeting.value,
                   style: TextStyle(
                       color: isDarkMode ? Colors.white : AppColor.primaryColor),
                 ),
@@ -153,7 +148,7 @@ class HomeView extends StatelessWidget {
               ],
             ),
             Text(
-              "User !",
+              "${account.firstName ?? "User"} !",
               style: TextStyle(
                 fontSize: 28,
                 color: isDarkMode ? Colors.white : AppColor.primaryColor,
@@ -211,6 +206,10 @@ class HomeView extends StatelessWidget {
                 height: Get.height * 0.3,
                 width: Get.width,
                 fit: BoxFit.cover,
+                placeholder: (context, url) => const Center(
+                  child: CircularProgressIndicator(),
+                ),
+                errorWidget: (context, url, error) => const Icon(Icons.error),
               ),
             ),
             Positioned(
@@ -258,6 +257,13 @@ class HomeView extends StatelessWidget {
                   child: CachedNetworkImage(
                     imageUrl: carousel[0],
                     fit: BoxFit.cover,
+                    placeholder: (context, url) => Center(
+                      child: CircularProgressIndicator(
+                        color: isDarkMode ? Colors.grey.shade900
+                            : Colors.grey.shade200,
+                      ),
+                    ),
+                    errorWidget: (context, url, error) => const Icon(Icons.error),
                   ),
                 ),
                 Expanded(
@@ -439,6 +445,10 @@ class HomeView extends StatelessWidget {
                         "https://i.pinimg.com/736x/ad/d6/ed/add6ed5af7c8c2fd0a9ba6f404bee905.jpg",
                     height: 180,
                     fit: BoxFit.cover,
+                    placeholder: (context, url) => const Center(
+                      child: CircularProgressIndicator(),
+                    ),
+                    errorWidget: (context, url, error) => const Icon(Icons.error),
                   ),
                 )),
             Positioned(
@@ -555,7 +565,7 @@ class HomeView extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  "Khmer Food",
+                  "home_khmer_food".tr,
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
@@ -565,7 +575,7 @@ class HomeView extends StatelessWidget {
                 Bounceable(
                   onTap: () => Get.toNamed(RoutesName.filterscreen),
                   child: Text(
-                    "See all",
+                    "home_see_all".tr,
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w500,

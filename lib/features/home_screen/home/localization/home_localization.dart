@@ -8,9 +8,15 @@ class HomeLocalization implements PISALocalizations {
       "HomeScreen_btn": "Change Language",
       "Go_To_Detail_Screen": "Go to detail screen",
       "Detail_Screen_Text": "Detail Screen",
+      "HomeScreen_Good_Morning": "Good Morning",
+      "HomeScreen_Good_Afternoon": "Good Afternoon",
+      "HomeScreen_Good_Evening": "Good Evening",
+      "HomeScreen_Good_Night": "Good Night",
+      "Detail_Screen_Text": "Detail Screen",
       "home_popular_recipe": "Popular",
       "home_see_all": "See All",
       "home_khmer_food": "Khmer Food",
+      "home_search": "Search",
     };
   }
 
@@ -24,6 +30,12 @@ class HomeLocalization implements PISALocalizations {
       "home_popular_recipe": "ពេញនិយម",
       "home_see_all": "មើលទាំងអស់",
       "home_khmer_food": "ម្ហូបខ្មែរ",
+      "home_search": "ស្វែងរក",
+      "Detail_Screen_Text": "ទំព័រមីនុយ",
+      "HomeScreen_Good_Morning": "អរុណសួស្តី",
+      "HomeScreen_Good_Afternoon": "ទិវារសួស្តី",
+      "HomeScreen_Good_Evening": "សាយណ្ណសួស្ដី ",
+      "HomeScreen_Good_Night": "រាត្រីសួស្តី",
     };
   }
 }
