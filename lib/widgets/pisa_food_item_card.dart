@@ -148,7 +148,7 @@ class PisaFoodItemCard extends StatelessWidget {
                                   size: 14,
                                 ),
                                 Text(
-                                  " ${'duration'.tr} $duration ${'minutes'.tr}",
+                                  " ${'card_duration'.tr} $duration ${'card_minute'.tr}",
                                   style: TextStyle(
                                     color: isDarkMode
                                         ? Colors.white.withOpacity(0.9)

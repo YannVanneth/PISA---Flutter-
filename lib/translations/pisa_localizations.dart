@@ -2,10 +2,15 @@ import 'dart:ui';
 
 import 'package:get/get.dart';
 import 'package:pisa/features/authentication/localization/settings_localization.dart';
+import 'package:pisa/features/search_screen/localization/search_localization.dart';
 import 'package:pisa/translations/pisa_localization.dart';
 
+import '../features/bottom_nav/localization/bottom_localization.dart';
 import '../features/details/localization/detail_localization.dart';
 import '../features/home_screen/home/localization/home_localization.dart';
+import '../features/notification/localization/notification_localization.dart';
+import '../widgets/Localization/item_card_localization.dart';
+import '../widgets/Localization/tile_localization.dart';
 
 class PISATranslations extends Translations {
   static Locale locale = Language.english.lang;
@@ -14,6 +19,11 @@ class PISATranslations extends Translations {
     HomeLocalization(),
     DetailLocalization(),
     SettingsLocalization(),
+    SearchLocalzations(),
+    BottomLocalization(),
+    ItemCardLocalization(),
+    TileLocalization(),
+    NotificationLocalization(),
   ];
 
   @override
