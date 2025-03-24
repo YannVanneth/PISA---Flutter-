@@ -12,6 +12,8 @@ import 'package:pisa/translations/pisa_localizations.dart';
 import 'package:rich_readmore/rich_readmore.dart';
 import 'package:timeline_list/timeline_list.dart';
 
+import 'comment.dart';
+
 class DetailScreen extends GetView<DetailScreenController> {
   const DetailScreen({super.key});
 
@@ -127,6 +129,28 @@ class DetailScreen extends GetView<DetailScreenController> {
                                     isVerified: isVerified,
                                     isReacted: comment.isReacted,
                                   ),
+                                  Padding(
+                                    padding: EdgeInsets.only(left: 48),
+                                    child: NestedCommentsWidget(
+                                      comment: CommentModel(
+                                          id: "1",
+                                          username: "test",
+                                          profileImageUrl: comment.userImage,
+                                          text: "hello",
+                                          timestamp: DateTime.now()),
+                                    ),
+                                  ),
+                                  Padding(
+                                    padding: EdgeInsets.only(left: 48),
+                                    child: NestedCommentsWidget(
+                                      comment: CommentModel(
+                                          id: "1",
+                                          username: "test",
+                                          profileImageUrl: comment.userImage,
+                                          text: "hello",
+                                          timestamp: DateTime.now()),
+                                    ),
+                                  )
                                 ],
                               ),
                             );
@@ -562,41 +586,6 @@ Widget _detailContents({
     );
   }
 
-  Widget lowerSection() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 25,
-      children: [
-        Text(
-          "detail_comment".tr,
-          style: TextStyle(fontSize: 18),
-        ),
-        SizedBox(
-          height: Get.height,
-          child: Expanded(
-            child: ListView.separated(
-              itemBuilder: (context, index) {
-                return userCommentWidget(
-                  controller: controller,
-                  index: index,
-                  imageUrl: "https://i.pravatar.cc/150",
-                  username: "John Doe",
-                  date: "2 days ago",
-                  content: "This is a great recipe! I love it!",
-                  isVerified: index % 3 == 0,
-                );
-              },
-              itemCount: 10,
-              separatorBuilder: (context, index) => SizedBox(
-                height: 15,
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
   return Padding(
     padding: EdgeInsets.symmetric(horizontal: 20),
     child: Column(
@@ -826,7 +815,7 @@ Widget commentWidget(
               ),
             ],
           ),
-        )
+        ),
       ],
     ),
   );
