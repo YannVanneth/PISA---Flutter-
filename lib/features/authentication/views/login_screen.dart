@@ -1,22 +1,19 @@
-import 'package:avatar_stack/avatar_stack.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:pisa/features/authentication/controllers/login_screen_controller.dart';
 import 'package:pisa/routes/app_routes.dart';
-import 'package:pisa/widgets/button.dart';
 import 'package:pisa/widgets/main_button.dart';
 import 'package:pisa/widgets/pisa_text_field.dart';
-import './register_screen.dart';
 
 class LoginScreen extends StatelessWidget {
-  const LoginScreen({super.key});
-
+  LoginScreen({super.key});
+  final formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
     final LoginScreenController controller = Get.find<LoginScreenController>();
-    final formKey = GlobalKey<FormState>();
+
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(

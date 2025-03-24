@@ -17,6 +17,7 @@ import 'package:pisa/features/welcome_user/view/welcome_splash_screen.dart';
 import 'package:pisa/features/wistlist_screen/wistlist_screen.dart';
 import 'package:pisa/routes/app_routes.dart';
 
+import '../features/Splash Screen/binding/splash_screen_binding.dart';
 import '../features/authentication/binding/login_screen_binding.dart';
 import '../features/authentication/binding/otp_screen_binding.dart';
 import '../features/authentication/binding/setting_binding.dart';
@@ -32,7 +33,11 @@ var appRoutes = [
     page: () => HomeView(),
     binding: HomeBinding(),
   ),
-  GetPage(name: RoutesName.notification, page: () => NotificationScreen()),
+  GetPage(
+    name: RoutesName.notification,
+    page: () => NotificationScreen(),
+    binding: HomeBinding(),
+  ),
   GetPage(name: RoutesName.filterscreen, page: () => FilterScreen()),
   GetPage(
     name: RoutesName.navigation,
@@ -68,7 +73,14 @@ var appRoutes = [
     page: () => SettingsScreen(),
     binding: SettingBinding(),
   ),
-  GetPage(name: RoutesName.splashScreen, page: () => SplashScreen()),
   GetPage(
-      name: RoutesName.welcomeSplashScreen, page: () => WelcomeSplashScreen()),
+    name: RoutesName.splashScreen,
+    page: () => SplashScreen(),
+    binding: SplashScreenBinding(),
+  ),
+  GetPage(
+    name: RoutesName.welcomeSplashScreen,
+    page: () => WelcomeSplashScreen(),
+    binding: WelcomeSplashScreenBinding(),
+  ),
 ];

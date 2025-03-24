@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:pisa/features/notification/controller/notification_controller.dart';
 
 class HomeController extends GetxController {
   var imgurl =
@@ -6,11 +7,17 @@ class HomeController extends GetxController {
           .obs;
   var title = "ឆាឡុកឡាក់".obs;
   final greeting = "អរុណសួស្តី".obs;
+  final unReadNotification = 0.obs;
 
   @override
   void onInit() {
     super.onInit();
     greetingTime();
+  }
+
+  Future<void> updateUnReadNotification() async {
+    unReadNotification(
+        Get.find<NotificationController>().countUnreadNotifications());
   }
 
   void greetingTime() {
