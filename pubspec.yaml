@@ -112,6 +112,9 @@ dependencies:
   app_links: ^6.4.0
   pusher_channels_flutter: ^2.4.0
 
+  # User Comment
+  flutter_fancy_tree_view: ^1.6.0
+
 
 dev_dependencies:
   flutter_test:

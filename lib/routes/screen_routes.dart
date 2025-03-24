@@ -24,9 +24,14 @@ import '../features/authentication/binding/setting_binding.dart';
 import '../features/authentication/views/setting_screen.dart';
 import '../features/authentication/views/update_information.dart';
 import '../features/authentication/views/verify_screen.dart';
+import '../features/details/binding/detail_screen_binding.dart';
 
 var appRoutes = [
-  GetPage(name: RoutesName.details, page: () => DetailScreen()),
+  GetPage(
+    name: RoutesName.details,
+    page: () => DetailScreen(),
+    binding: DetailScreenBinding(),
+  ),
   GetPage(name: RoutesName.search, page: () => SearchScreen()),
   GetPage(
     name: RoutesName.home,

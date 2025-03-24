@@ -1,6 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_chat_ui/flutter_chat_ui.dart';
 import 'package:flutter_layout_grid/flutter_layout_grid.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -8,29 +7,19 @@ import 'package:get/get.dart';
 import 'package:infinite_carousel/infinite_carousel.dart';
 import 'package:pisa/core/constants/pisa_styles.dart' as pisa_styles;
 import 'package:pisa/core/constants/pisa_styles.dart';
-import 'package:pisa/core/widgets/pisa_widgets.dart';
-import 'package:pisa/features/details/state/detail_state.dart';
+import 'package:pisa/features/details/controller/detail_screen_controller.dart';
 import 'package:pisa/translations/pisa_localizations.dart';
 import 'package:rich_readmore/rich_readmore.dart';
 import 'package:timeline_list/timeline_list.dart';
-import 'package:pisa/widgets/pisa_text_field.dart';
 
-class DetailScreen extends StatefulWidget {
+class DetailScreen extends GetView<DetailScreenController> {
   const DetailScreen({super.key});
-
-  @override
-  State<DetailScreen> createState() => _DetailScreenState();
-}
-
-class _DetailScreenState extends State<DetailScreen> {
-  var isExpanded = false;
-  var controller = InfiniteScrollController();
 
   @override
   Widget build(BuildContext context) {
     return GetBuilder(
-      init: DetailState(),
-      builder: (controller) {
+      init: controller,
+      builder: (_) {
         var buildCarousel = _buildCarousel();
         return Scaffold(
           resizeToAvoidBottomInset: true,
@@ -107,6 +96,9 @@ class _DetailScreenState extends State<DetailScreen> {
                           if (index < 10) {
                             bool isVerified = index % 3 ==
                                 0; // Example: every 3rd user is verified
+
+                            final comment = controller.commentList[index];
+
                             return Container(
                               margin: EdgeInsets.symmetric(
                                   vertical: 8, horizontal: 16),
@@ -125,124 +117,15 @@ class _DetailScreenState extends State<DetailScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Row(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Container(
-                                        width: 36,
-                                        height: 36,
-                                        decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          image: DecorationImage(
-                                            image: NetworkImage(
-                                                'https://i.pravatar.cc/150?img=${index + 1}'),
-                                            fit: BoxFit.cover,
-                                          ),
-                                        ),
-                                      ),
-                                      SizedBox(width: 12),
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Row(
-                                              children: [
-                                                Text(
-                                                  'User Name ${index + 1}',
-                                                  style: TextStyle(
-                                                    fontWeight: FontWeight.bold,
-                                                    color: Theme.of(context)
-                                                        .textTheme
-                                                        .titleLarge
-                                                        ?.color,
-                                                  ),
-                                                ),
-                                                if (isVerified) ...[
-                                                  SizedBox(width: 4),
-                                                  Icon(
-                                                    Icons.verified,
-                                                    size: 16,
-                                                    color:
-                                                        AppColor.secondaryColor,
-                                                  ),
-                                                ],
-                                              ],
-                                            ),
-                                            Text(
-                                              '2 hours ago',
-                                              style: TextStyle(
-                                                fontSize: 12,
-                                                color: Colors.grey,
-                                              ),
-                                            ),
-                                            SizedBox(height: 8),
-                                            Text(
-                                              'This is a great recipe! I tried it yesterday and it turned out perfect. The instructions were clear and easy to follow.This is a great recipe! I tried it yesterday and it turned out perfect. The instructions were clear and easy to follow.',
-                                              style: TextStyle(
-                                                color: Theme.of(context)
-                                                    .textTheme
-                                                    .bodyLarge
-                                                    ?.color,
-                                              ),
-                                            ),
-                                            SizedBox(height: 12),
-                                            Row(
-                                              children: [
-                                                InkWell(
-                                                  onTap: () {
-                                                    // Handle like
-                                                  },
-                                                  child: Row(
-                                                    children: [
-                                                      Icon(
-                                                        Icons.favorite_border,
-                                                        size: 20,
-                                                        color: Colors.grey[600],
-                                                      ),
-                                                      SizedBox(width: 4),
-                                                      Text(
-                                                        '${index + 5}',
-                                                        style: TextStyle(
-                                                          color:
-                                                              Colors.grey[600],
-                                                          fontSize: 14,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                                SizedBox(width: 16),
-                                                InkWell(
-                                                  onTap: () {
-                                                    // Handle reply
-                                                  },
-                                                  child: Row(
-                                                    children: [
-                                                      Icon(
-                                                        Icons.reply,
-                                                        size: 20,
-                                                        color: Colors.grey[600],
-                                                      ),
-                                                      SizedBox(width: 4),
-                                                      Text(
-                                                        'Reply',
-                                                        style: TextStyle(
-                                                          color:
-                                                              Colors.grey[600],
-                                                          fontSize: 14,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ],
+                                  userCommentWidget(
+                                    controller: controller,
+                                    index: index,
+                                    imageUrl: comment.userImage,
+                                    username: comment.userName,
+                                    date: comment.date,
+                                    content: comment.comment,
+                                    isVerified: isVerified,
+                                    isReacted: comment.isReacted,
                                   ),
                                 ],
                               ),
@@ -250,7 +133,7 @@ class _DetailScreenState extends State<DetailScreen> {
                           }
                           return null;
                         },
-                        childCount: 10,
+                        childCount: controller.commentList.length,
                       ),
                     ),
                     SliverToBoxAdapter(
@@ -265,459 +148,599 @@ class _DetailScreenState extends State<DetailScreen> {
             padding: EdgeInsets.only(
               bottom: MediaQuery.of(context).viewInsets.bottom,
             ),
-            child: commentwidget(context),
+            child: commentWidget(
+              index: controller.index.value,
+              controller: controller.commentController.value,
+              isReplying: controller.isReplying.value,
+              detailController: controller,
+            ),
           ),
         );
       },
     );
   }
+}
 
-  Widget _buildCarousel() {
-    return Column(
-      children: [
-        Expanded(
-          child: InfiniteCarousel.builder(
-            itemCount: 4,
-            itemExtent: Get.width * 0.95,
-            center: true,
-            anchor: 0.5,
-            velocityFactor: 0.6,
-            onIndexChanged: (index) {},
-            controller: controller,
-            axisDirection: Axis.horizontal,
-            loop: true,
-            physics: const AlwaysScrollableScrollPhysics(),
-            itemBuilder: (context, itemIndex, realIndex) {
-              return KeyedSubtree(
-                key: ValueKey(realIndex),
-                child: _carouselCartItem(child: _detailFigures()),
-              );
-            },
-          ),
+class TreeNode {
+  final Widget content;
+  final List<TreeNode> children;
+
+  TreeNode({required this.content, this.children = const []});
+}
+
+Widget _buildCarousel() {
+  return Column(
+    children: [
+      Expanded(
+        child: InfiniteCarousel.builder(
+          itemCount: 4,
+          itemExtent: Get.width * 0.95,
+          center: true,
+          anchor: 0.9,
+          velocityFactor: 0.6,
+          onIndexChanged: (index) {},
+          axisDirection: Axis.horizontal,
+          loop: true,
+          physics: const AlwaysScrollableScrollPhysics(),
+          itemBuilder: (context, itemIndex, realIndex) {
+            return KeyedSubtree(
+              key: ValueKey(realIndex),
+              child: _carouselCartItem(child: _detailFigures()),
+            );
+          },
         ),
-      ],
-    );
-  }
-
-  Widget _carouselCartItem({required Widget? child}) {
-    return Container(
-      width: Get.width,
-      margin: EdgeInsets.symmetric(horizontal: 16),
-      decoration: BoxDecoration(
-        image: DecorationImage(
-            image: NetworkImage(dataURL[0]['food-01']), fit: BoxFit.cover),
-        borderRadius: BorderRadius.all(Radius.circular(8)),
       ),
-      child: Center(
-        child: child,
-      ),
-    );
-  }
+    ],
+  );
+}
 
-  Widget _detailFigures() {
-    return Container(
-        decoration: BoxDecoration(
+Widget _carouselCartItem({required Widget? child}) {
+  return Container(
+    width: Get.width,
+    margin: EdgeInsets.symmetric(horizontal: 16),
+    decoration: BoxDecoration(
+      image: DecorationImage(
+          image: NetworkImage(dataURL[0]['food-01']), fit: BoxFit.cover),
       borderRadius: BorderRadius.all(Radius.circular(8)),
-    ));
-  }
+    ),
+    child: Center(
+      child: child,
+    ),
+  );
+}
 
-  Widget _detailContents({
-    String title = "បុកកាពិត្រីផ្លាធូ",
-    String description =
-        "ម្ហូបបុកកាពិត្រីផ្លាធូមានចំណុចពិសេសជាច្រើនដែលធ្វើឱ្យវាមានរសជាតិឆ្ងាញ់ និងទាក់ទាញ​​ មានរសជាតិផ្អែម ប្រៃ ហឹរ និងជូរ ដែលរួមបញ្ចូលគ្នាយ៉ាងចុះសម្រុង។ រសជាតិនេះបានមកពីគ្រឿងផ្សំដូចជា កាពិ ខ្ទឹមស ម្ទេស ស្ករស ទឹកត្រី និងក្រូចឆ្មារ។ ម្ហូបបុកកាពិត្រីផ្លាធូមានចំណុចពិសេសជាច្រើនដែលធ្វើឱ្យវាមានរសជាតិឆ្ងាញ់ និងទាក់ទាញ​​ មានរសជាតិផ្អែម ប្រៃ ហឹរ និងជូរ ដែលរួមបញ្ចូលគ្នាយ៉ាងចុះសម្រុង។ រសជាតិនេះបានមកពីគ្រឿងផ្សំដូចជា កាពិ ខ្ទឹមស ម្ទេស ស្ករស ទឹកត្រី និងក្រូចឆ្មារ។",
-    double ratingValue = 3.5,
-    bool isExpanded = false,
-    required DetailState controller,
-  }) {
-    Widget titleSection() {
-      Widget ratingSection() {
-        return Row(
-          spacing: 3,
-          children: [
-            Icon(
-              Icons.star,
-              color: Colors.yellow,
-            ),
-            Text(
-              ratingValue.toString(),
-              style: TextStyle(
-                  fontSize: 16,
-                  color: Theme.of(context).textTheme.bodyLarge?.color),
-            ),
-          ],
-        );
-      }
+Widget _detailFigures() {
+  return Container(
+      decoration: BoxDecoration(
+    borderRadius: BorderRadius.all(Radius.circular(8)),
+  ));
+}
 
-      Widget rightSection() {
-        return Row(
-          spacing: 10,
-          children: [
-            ratingSection(),
-            Icon(
-              Icons.bookmark,
-              color: Theme.of(context).iconTheme.color,
-            ),
-          ],
-        );
-      }
-
+Widget _detailContents({
+  String title = "បុកកាពិត្រីផ្លាធូ",
+  String description =
+      "ម្ហូបបុកកាពិត្រីផ្លាធូមានចំណុចពិសេសជាច្រើនដែលធ្វើឱ្យវាមានរសជាតិឆ្ងាញ់ និងទាក់ទាញ​​ មានរសជាតិផ្អែម ប្រៃ ហឹរ និងជូរ ដែលរួមបញ្ចូលគ្នាយ៉ាងចុះសម្រុង។ រសជាតិនេះបានមកពីគ្រឿងផ្សំដូចជា កាពិ ខ្ទឹមស ម្ទេស ស្ករស ទឹកត្រី និងក្រូចឆ្មារ។ ម្ហូបបុកកាពិត្រីផ្លាធូមានចំណុចពិសេសជាច្រើនដែលធ្វើឱ្យវាមានរសជាតិឆ្ងាញ់ និងទាក់ទាញ​​ មានរសជាតិផ្អែម ប្រៃ ហឹរ និងជូរ ដែលរួមបញ្ចូលគ្នាយ៉ាងចុះសម្រុង។ រសជាតិនេះបានមកពីគ្រឿងផ្សំដូចជា កាពិ ខ្ទឹមស ម្ទេស ស្ករស ទឹកត្រី និងក្រូចឆ្មារ។",
+  double ratingValue = 3.5,
+  bool isExpanded = false,
+  required DetailScreenController controller,
+}) {
+  Widget titleSection() {
+    Widget ratingSection() {
       return Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        spacing: 3,
         children: [
-          SizedBox(
-            width: Get.width / 2,
-            child: Text(
-              title,
-              style: TextStyle(
-                fontSize: 28,
-                fontWeight: FontWeight.bold,
-                color: Theme.of(context).textTheme.titleLarge?.color,
-              ),
-            ),
+          Icon(
+            Icons.star,
+            color: Colors.yellow,
           ),
-          rightSection(),
+          Text(
+            ratingValue.toString(),
+            style: TextStyle(
+                fontSize: 16, color: Get.theme.textTheme.bodyLarge?.color),
+          ),
         ],
       );
     }
 
-    Widget bodySection() {
-      Widget contentSection() {
-        Widget descriptions() {
-          return Container(
-            width: Get.width,
-            padding: EdgeInsets.symmetric(horizontal: 16),
-            child: RichReadMoreText(
-              TextSpan(text: description),
-              settings: LengthModeSettings(
-                  trimExpandedText: "detail_seeless".tr,
-                  trimCollapsedText: "detail_seemore".tr,
-                  onPressReadLess: () => controller.toggleExpanded(),
-                  onPressReadMore: () => controller.toggleExpanded(),
-                  lessStyle: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                      color: pisa_styles.AppColor.secondaryColor),
-                  moreStyle: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                      color: pisa_styles.AppColor.secondaryColor),
-                  trimLength: Get.locale == Language.english.lang ? 140 : 160),
+    Widget rightSection() {
+      return Row(
+        spacing: 10,
+        children: [
+          ratingSection(),
+          Icon(
+            Icons.bookmark,
+            color: Get.theme.iconTheme.color,
+          ),
+        ],
+      );
+    }
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        SizedBox(
+          width: Get.width / 2,
+          child: Text(
+            title,
+            style: TextStyle(
+              fontSize: 28,
+              fontWeight: FontWeight.bold,
+              color: Get.theme.textTheme.titleLarge?.color,
             ),
-          );
-        }
+          ),
+        ),
+        rightSection(),
+      ],
+    );
+  }
 
-        Widget ingredientsItem({
-          String? imageURL,
-          required String name,
-          required String quantity,
-          required String unit,
-        }) {
-          return Row(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  Container(
-                    padding: EdgeInsets.all(4),
-                    width: 80,
-                    height: 50,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.rectangle,
-                      borderRadius: BorderRadius.circular(8),
-                      color: Theme.of(context).brightness == Brightness.dark
-                          ? Theme.of(context).cardColor
-                          : Colors.blueGrey[50],
-                    ),
-                    child: CachedNetworkImage(
-                      imageUrl: imageURL ??
-                          "https://lh3.googleusercontent.com/u/0/d/1um9bhVi20LVOS_czaVeMtW1BeGOmYurk=w1180-h951-iv1",
-                    ),
+  Widget bodySection() {
+    Widget contentSection() {
+      Widget descriptions() {
+        return Container(
+          width: Get.width,
+          padding: EdgeInsets.symmetric(horizontal: 16),
+          child: RichReadMoreText(
+            TextSpan(text: description),
+            settings: LengthModeSettings(
+                trimExpandedText: "detail_seeless".tr,
+                trimCollapsedText: "detail_seemore".tr,
+                onPressReadLess: () => controller.toggleExpanded(),
+                onPressReadMore: () => controller.toggleExpanded(),
+                lessStyle: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                    color: pisa_styles.AppColor.secondaryColor),
+                moreStyle: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                    color: pisa_styles.AppColor.secondaryColor),
+                trimLength: Get.locale == Language.english.lang ? 140 : 160),
+          ),
+        );
+      }
+
+      Widget ingredientsItem({
+        String? imageURL,
+        required String name,
+        required String quantity,
+        required String unit,
+      }) {
+        return Row(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Container(
+                  padding: EdgeInsets.all(4),
+                  width: 80,
+                  height: 50,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.rectangle,
+                    borderRadius: BorderRadius.circular(8),
+                    color: Get.theme.brightness == Brightness.dark
+                        ? Get.theme.cardColor
+                        : Colors.blueGrey[50],
                   ),
-                  Positioned(
-                    bottom: -10,
-                    left: 20,
-                    child: Container(
-                      padding: EdgeInsets.symmetric(horizontal: 3, vertical: 1),
-                      decoration: BoxDecoration(
-                        color: Theme.of(context).cardColor,
-                        borderRadius: BorderRadius.circular(4),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.1),
-                            blurRadius: 2,
-                            offset: Offset(0, 1),
-                          ),
-                        ],
-                      ),
-                      child: Text(
-                        name,
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: Theme.of(context).textTheme.bodyLarge?.color,
-                        ),
-                      ),
-                    ),
+                  child: CachedNetworkImage(
+                    imageUrl: imageURL ??
+                        "https://lh3.googleusercontent.com/u/0/d/1um9bhVi20LVOS_czaVeMtW1BeGOmYurk=w1180-h951-iv1",
                   ),
-                ],
-              ),
-              SizedBox(width: 10),
-              Text(
-                "$quantity $unit",
-                style: TextStyle(
-                  color: Theme.of(context).textTheme.bodyLarge?.color,
                 ),
+                Positioned(
+                  bottom: -10,
+                  left: 20,
+                  child: Container(
+                    padding: EdgeInsets.symmetric(horizontal: 3, vertical: 1),
+                    decoration: BoxDecoration(
+                      color: Get.theme.cardColor,
+                      borderRadius: BorderRadius.circular(4),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.1),
+                          blurRadius: 2,
+                          offset: Offset(0, 1),
+                        ),
+                      ],
+                    ),
+                    child: Text(
+                      name,
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: Get.theme.textTheme.bodyLarge?.color,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(width: 10),
+            Text(
+              "$quantity $unit",
+              style: TextStyle(
+                color: Get.theme.textTheme.bodyLarge?.color,
               ),
-            ],
-          );
-        }
+            ),
+          ],
+        );
+      }
 
-        Widget instructions() {
-          return Column(
-            spacing: 28,
-            children: [
-              Row(
-                spacing: 10,
-                children: [
-                  SvgPicture.asset(
-                    "assets/icons/icon-cooking.svg",
-                    width: 32,
-                    height: 32,
-                    color: Theme.of(context).iconTheme.color,
+      Widget instructions() {
+        return Column(
+          spacing: 28,
+          children: [
+            Row(
+              spacing: 10,
+              children: [
+                SvgPicture.asset(
+                  "assets/icons/icon-cooking.svg",
+                  width: 32,
+                  height: 32,
+                  color: Get.theme.iconTheme.color,
+                ),
+                Text(
+                  "detail_cooking_instructions".tr,
+                  style: TextStyle(
+                    fontSize: 22,
+                    color: Get.theme.textTheme.titleLarge?.color,
                   ),
-                  Text(
-                    "detail_cooking_instructions".tr,
-                    style: TextStyle(
-                      fontSize: 22,
-                      color: Theme.of(context).textTheme.titleLarge?.color,
-                    ),
+                ),
+              ],
+            ),
+            Column(
+              spacing: 30,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Timeline.builder(
+                  physics: ScrollPhysics(parent: ScrollPhysics()),
+                  context: Get.context!,
+                  markerCount: 10,
+                  properties: TimelineProperties(
+                    markerGap: 30,
+                    iconGap: 10,
+                    iconAlignment: MarkerIconAlignment.top,
+                    iconSize: 24,
+                    timelinePosition: TimelinePosition.start,
                   ),
-                ],
-              ),
-              Column(
-                spacing: 30,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Timeline.builder(
-                    physics: ScrollPhysics(parent: ScrollPhysics()),
-                    context: context,
-                    markerCount: 10,
-                    properties: TimelineProperties(
-                      markerGap: 30,
-                      iconGap: 10,
-                      iconAlignment: MarkerIconAlignment.top,
-                      iconSize: 24,
-                      timelinePosition: TimelinePosition.start,
-                    ),
-                    markerBuilder: (context, index) => Marker(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              "Step \\${index + 1}",
+                  markerBuilder: (context, index) => Marker(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "Step \\${index + 1}",
+                            style: TextStyle(
+                                color: Theme.of(context)
+                                    .textTheme
+                                    .bodyLarge
+                                    ?.color),
+                          ),
+                          SizedBox(
+                            width: Get.width * 0.68,
+                            child: Text(
+                              "ត្រីផ្លាធូ យកចេញក្បាល និងពោះ រួចលាងទឹកឱ្យស្អាត។ អាចចំហុយ ឬអាំងត្រីឱ្យឆ្អិន។ ខ្ទឹមស និងម្ទេសចិញ្ច្រាំឱ្យម៉ត់។​ យកកាពិទៅអាំង ឬដុតឱ្យមានក្លិនឈ្ងុយ។ ក្នុងចានធំមួយ ដាក់កាពិ ខ្ទឹមស ម្ទេស ស្ករស ទឹកត្រី និងទឹកក្រូចឆ្មារ រួចកូរឱ្យសព្វចូលគ្នា។ ភ្លក្សរសជាតិ និងកែសម្រួលតាមចំណូលចិត្ត។ ដាក់ត្រីផ្លាធូដែលបានចំហុយ ឬអាំងរួចចូលក្នុងចានទឹកជ្រលក់ រួចលាយថ្នមៗដើម្បីកុំឱ្យត្រីបែក។ ",
                               style: TextStyle(
                                   color: Theme.of(context)
                                       .textTheme
                                       .bodyLarge
                                       ?.color),
                             ),
-                            SizedBox(
-                              width: Get.width * 0.68,
-                              child: Text(
-                                "ត្រីផ្លាធូ យកចេញក្បាល និងពោះ រួចលាងទឹកឱ្យស្អាត។ អាចចំហុយ ឬអាំងត្រីឱ្យឆ្អិន។ ខ្ទឹមស និងម្ទេសចិញ្ច្រាំឱ្យម៉ត់។​ យកកាពិទៅអាំង ឬដុតឱ្យមានក្លិនឈ្ងុយ។ ក្នុងចានធំមួយ ដាក់កាពិ ខ្ទឹមស ម្ទេស ស្ករស ទឹកត្រី និងទឹកក្រូចឆ្មារ រួចកូរឱ្យសព្វចូលគ្នា។ ភ្លក្សរសជាតិ និងកែសម្រួលតាមចំណូលចិត្ត។ ដាក់ត្រីផ្លាធូដែលបានចំហុយ ឬអាំងរួចចូលក្នុងចានទឹកជ្រលក់ រួចលាយថ្នមៗដើម្បីកុំឱ្យត្រីបែក។ ",
-                                style: TextStyle(
-                                    color: Theme.of(context)
-                                        .textTheme
-                                        .bodyLarge
-                                        ?.color),
-                              ),
-                            ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
-                      icon: Container(
-                        height: 42,
-                        width: 42,
-                        decoration: BoxDecoration(
-                          color: Colors.green,
-                          borderRadius: BorderRadius.circular(3),
-                        ),
-                        child: Icon(
-                          Icons.person,
-                          size: 20,
-                          color: Colors.white,
-                        ),
+                    ),
+                    icon: Container(
+                      height: 42,
+                      width: 42,
+                      decoration: BoxDecoration(
+                        color: Colors.green,
+                        borderRadius: BorderRadius.circular(3),
                       ),
-                      position: MarkerPosition.left,
+                      child: Icon(
+                        Icons.person,
+                        size: 20,
+                        color: Colors.white,
+                      ),
                     ),
+                    position: MarkerPosition.left,
                   ),
-                ],
-              )
-            ],
-          );
-        }
-
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.start,
-          spacing: 20,
-          children: [
-            descriptions(),
-            if (isExpanded)
-              Row(
-                children: [
-                  SvgPicture.asset(
-                    "assets/icons/Ingredient.svg",
-                    width: 32,
-                    height: 32,
-                  ),
-                  SizedBox(width: 10),
-                  Text(
-                    "detail_ingredient".tr,
-                    style: TextStyle(
-                      fontSize: 22,
-                      color: Theme.of(context).textTheme.titleLarge?.color,
-                    ),
-                  ),
-                ],
-              ),
-            if (isExpanded)
-              LayoutGrid(
-                columnSizes: [1.fr, 1.fr],
-                rowSizes: [
-                  for (int i = 0; i < (ingredientsData.length / 2); i++) auto
-                ],
-                rowGap: 30,
-                gridFit: GridFit.expand,
-                children: [
-                  ...ingredientsData.map(
-                    (data) => ingredientsItem(
-                      imageURL: data['ImageURL'],
-                      name: data['name'],
-                      quantity: data['quantity'],
-                      unit: data['unit'],
-                    ),
-                  )
-                ],
-              ),
-            if (isExpanded) SizedBox(height: 5),
-            if (isExpanded) instructions(),
+                ),
+              ],
+            )
           ],
         );
       }
 
-      return contentSection();
-    }
-
-    Widget rating() {
       return Column(
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 10,
+        mainAxisAlignment: MainAxisAlignment.start,
+        spacing: 20,
         children: [
-          Text(
-            "Rating",
-            style: TextStyle(
-              fontSize: 22,
-              color: Theme.of(context).textTheme.titleLarge?.color,
+          descriptions(),
+          if (isExpanded)
+            Row(
+              children: [
+                SvgPicture.asset(
+                  "assets/icons/Ingredient.svg",
+                  width: 32,
+                  height: 32,
+                ),
+                SizedBox(width: 10),
+                Text(
+                  "detail_ingredient".tr,
+                  style: TextStyle(
+                    fontSize: 22,
+                    color: Get.theme.textTheme.titleLarge?.color,
+                  ),
+                ),
+              ],
             ),
-          ),
-          RatingBar.builder(
-            initialRating: 3,
-            itemCount: 5,
-            itemBuilder: (context, index) {
-              switch (index) {
-                case 0:
-                  return Icon(
-                    Icons.sentiment_very_dissatisfied,
-                    color: Colors.red,
-                  );
-                case 1:
-                  return Icon(
-                    Icons.sentiment_dissatisfied,
-                    color: Colors.redAccent,
-                  );
-                case 2:
-                  return Icon(
-                    Icons.sentiment_neutral,
-                    color: Colors.amber,
-                  );
-                case 3:
-                  return Icon(
-                    Icons.sentiment_satisfied,
-                    color: Colors.lightGreen,
-                  );
-                case 4:
-                  return Icon(
-                    Icons.sentiment_very_satisfied,
-                    color: Colors.green,
-                  );
-              }
-
-              return Icon(Icons.sentiment_neutral);
-            },
-            onRatingUpdate: (rating) {
-              throw (rating);
-            },
-          )
+          if (isExpanded)
+            LayoutGrid(
+              columnSizes: [1.fr, 1.fr],
+              rowSizes: [
+                for (int i = 0; i < (ingredientsData.length / 2); i++) auto
+              ],
+              rowGap: 30,
+              gridFit: GridFit.expand,
+              children: [
+                ...ingredientsData.map(
+                  (data) => ingredientsItem(
+                    imageURL: data['ImageURL'],
+                    name: data['name'],
+                    quantity: data['quantity'],
+                    unit: data['unit'],
+                  ),
+                )
+              ],
+            ),
+          if (isExpanded) SizedBox(height: 5),
+          if (isExpanded) instructions(),
         ],
       );
     }
 
-    Widget lowerSection() {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 25,
-        children: [
-          Text(
-            "detail_comment".tr,
-            style: TextStyle(fontSize: 18),
+    return contentSection();
+  }
+
+  Widget rating() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 10,
+      children: [
+        Text(
+          "Rating",
+          style: TextStyle(
+            fontSize: 22,
+            color: Get.theme.textTheme.titleLarge?.color,
           ),
-          SizedBox(
-            height: Get.height,
-            child: Expanded(
-              child: ListView.separated(
-                itemBuilder: (context, index) => PisaWidgets.userComment(),
-                itemCount: 10,
-                separatorBuilder: (context, index) => SizedBox(
-                  height: 15,
-                ),
+        ),
+        RatingBar.builder(
+          initialRating: 3,
+          itemCount: 5,
+          itemBuilder: (context, index) {
+            switch (index) {
+              case 0:
+                return Icon(
+                  Icons.sentiment_very_dissatisfied,
+                  color: Colors.red,
+                );
+              case 1:
+                return Icon(
+                  Icons.sentiment_dissatisfied,
+                  color: Colors.redAccent,
+                );
+              case 2:
+                return Icon(
+                  Icons.sentiment_neutral,
+                  color: Colors.amber,
+                );
+              case 3:
+                return Icon(
+                  Icons.sentiment_satisfied,
+                  color: Colors.lightGreen,
+                );
+              case 4:
+                return Icon(
+                  Icons.sentiment_very_satisfied,
+                  color: Colors.green,
+                );
+            }
+
+            return Icon(Icons.sentiment_neutral);
+          },
+          onRatingUpdate: (rating) {
+            throw (rating);
+          },
+        )
+      ],
+    );
+  }
+
+  Widget lowerSection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 25,
+      children: [
+        Text(
+          "detail_comment".tr,
+          style: TextStyle(fontSize: 18),
+        ),
+        SizedBox(
+          height: Get.height,
+          child: Expanded(
+            child: ListView.separated(
+              itemBuilder: (context, index) {
+                return userCommentWidget(
+                  controller: controller,
+                  index: index,
+                  imageUrl: "https://i.pravatar.cc/150",
+                  username: "John Doe",
+                  date: "2 days ago",
+                  content: "This is a great recipe! I love it!",
+                  isVerified: index % 3 == 0,
+                );
+              },
+              itemCount: 10,
+              separatorBuilder: (context, index) => SizedBox(
+                height: 15,
               ),
             ),
           ),
-        ],
-      );
-    }
-
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        spacing: 25,
-        children: [
-          titleSection(),
-          bodySection(),
-          rating(),
-          Divider(),
-        ],
-      ),
+        ),
+      ],
     );
   }
+
+  return Padding(
+    padding: EdgeInsets.symmetric(horizontal: 20),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.spaceAround,
+      spacing: 25,
+      children: [
+        titleSection(),
+        bodySection(),
+        rating(),
+        Divider(),
+      ],
+    ),
+  );
 }
 
-Widget commentwidget(BuildContext context) {
-  final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+Widget userCommentWidget({
+  required String imageUrl,
+  required String username,
+  required String date,
+  required String content,
+  bool isVerified = false,
+  bool isReacted = false,
+  required DetailScreenController controller,
+  required int index,
+}) {
+  return Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Container(
+        width: 36,
+        height: 36,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          image: DecorationImage(
+            image: NetworkImage(imageUrl),
+            fit: BoxFit.cover,
+          ),
+        ),
+      ),
+      SizedBox(width: 12),
+      Expanded(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Text(
+                  username,
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: Get.theme.textTheme.titleLarge?.color,
+                  ),
+                ),
+                if (isVerified) ...[
+                  SizedBox(width: 4),
+                  Icon(
+                    Icons.verified,
+                    size: 16,
+                    color: AppColor.secondaryColor,
+                  ),
+                ],
+              ],
+            ),
+            Text(
+              date,
+              style: TextStyle(
+                fontSize: 12,
+                color: Colors.grey,
+              ),
+            ),
+            SizedBox(height: 8),
+            Text(
+              content,
+              style: TextStyle(
+                color: Get.theme.textTheme.bodyLarge?.color,
+              ),
+            ),
+            SizedBox(height: 12),
+            Row(
+              children: [
+                InkWell(
+                  onTap: () => controller.handleUserReaction(index),
+                  child: Row(
+                    children: [
+                      Icon(
+                        isReacted ? Icons.favorite : Icons.favorite_border,
+                        size: 20,
+                        color: isReacted ? Colors.red : Colors.grey[600],
+                      ),
+                      SizedBox(width: 4),
+                      Text(
+                        isReacted ? "Loved" : "Love",
+                        style: TextStyle(
+                          color: Colors.grey[600],
+                          fontSize: 14,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(width: 16),
+                InkWell(
+                  onTap: () => controller.handleUserReply(index),
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.reply,
+                        size: 20,
+                        color: Colors.grey[600],
+                      ),
+                      SizedBox(width: 4),
+                      Text(
+                        'Reply',
+                        style: TextStyle(
+                          color: Colors.grey[600],
+                          fontSize: 14,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    ],
+  );
+}
+
+Widget commentWidget(
+    {required TextEditingController controller,
+    required DetailScreenController detailController,
+    required bool isReplying,
+    required int index}) {
+  final isDarkMode = Get.theme.brightness == Brightness.dark;
 
   return Container(
-    height: 80,
+    margin: EdgeInsets.only(top: isReplying ? 12 : 0),
+    height: isReplying ? 90 : 80,
     decoration: BoxDecoration(
-      color: Theme.of(context).cardColor,
+      color: Get.theme.cardColor,
       boxShadow: [
         BoxShadow(
           color: Colors.black.withOpacity(isDarkMode ? 0.2 : 0.05),
@@ -726,62 +749,84 @@ Widget commentwidget(BuildContext context) {
         ),
       ],
     ),
-    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
+    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 5),
+    child: Column(
       children: [
-        // User Avatar
-        Container(
-          width: 40,
-          height: 40,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: Colors.grey[300],
-            image: DecorationImage(
-              image: NetworkImage('https://i.pravatar.cc/150'),
-              fit: BoxFit.cover,
-            ),
+        if (isReplying)
+          Row(
+            children: [
+              Text("Replying to "),
+              Text(
+                "@${detailController.commentList[index].userName}",
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+              GestureDetector(
+                onTap: () => detailController.handleUserReplyCancel(),
+                child: Text(" • Cancel"),
+              )
+            ],
           ),
-        ),
-        SizedBox(width: 12),
-        // Comment Input Field
         Expanded(
-          child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 16),
-            decoration: BoxDecoration(
-              color: isDarkMode ? Colors.grey[800] : Colors.grey[100],
-              borderRadius: BorderRadius.circular(24),
-            ),
-            child: TextField(
-              decoration: InputDecoration(
-                hintText: "detail_comment".tr,
-                border: InputBorder.none,
-                hintStyle: TextStyle(
-                  color: isDarkMode ? Colors.grey[400] : Colors.grey[600],
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              // User Avatar
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.grey[300],
+                  image: DecorationImage(
+                    image: NetworkImage('https://i.pravatar.cc/150'),
+                    fit: BoxFit.cover,
+                  ),
                 ),
               ),
-              style: TextStyle(
-                color: Theme.of(context).textTheme.bodyLarge?.color,
+              SizedBox(width: 12),
+              // Comment Input Field
+
+              Expanded(
+                child: Container(
+                  padding: EdgeInsets.symmetric(horizontal: 16),
+                  decoration: BoxDecoration(
+                    color: isDarkMode ? Colors.grey[800] : Colors.grey[100],
+                    borderRadius: BorderRadius.circular(24),
+                  ),
+                  child: TextField(
+                    controller: controller,
+                    decoration: InputDecoration(
+                      hintText: "detail_comment".tr,
+                      border: InputBorder.none,
+                      hintStyle: TextStyle(
+                        color: isDarkMode ? Colors.grey[400] : Colors.grey[600],
+                      ),
+                    ),
+                    style: TextStyle(
+                      color: Get.theme.textTheme.bodyLarge?.color,
+                    ),
+                  ),
+                ),
               ),
-            ),
+              SizedBox(width: 12),
+              // Send Button
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColor.secondaryColor,
+                ),
+                child: IconButton(
+                  icon: Icon(Icons.send_rounded, color: Colors.white, size: 20),
+                  onPressed: () {
+                    // Handle send comment
+                  },
+                ),
+              ),
+            ],
           ),
-        ),
-        SizedBox(width: 12),
-        // Send Button
-        Container(
-          width: 40,
-          height: 40,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: AppColor.secondaryColor,
-          ),
-          child: IconButton(
-            icon: Icon(Icons.send_rounded, color: Colors.white, size: 20),
-            onPressed: () {
-              // Handle send comment
-            },
-          ),
-        ),
+        )
       ],
     ),
   );
