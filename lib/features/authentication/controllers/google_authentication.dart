@@ -84,7 +84,7 @@ class AuthService {
     return await _dio.get("$baseUrl/$endpoint");
   }
 
-  Future<Map<String, dynamic>> loginWithFacebook() async {
+  Future<Map<String, dynamic>> signInWithFacebook() async {
     try {
       var facebookLogin = await FacebookAuth.instance.login();
 

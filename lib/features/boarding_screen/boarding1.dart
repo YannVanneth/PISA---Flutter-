@@ -12,8 +12,6 @@ class BoardingOne extends StatefulWidget {
 }
 
 class _BoardingOneState extends State<BoardingOne> {
-  final introKey = GlobalKey<IntroductionScreenState>();
-
   Widget _buildImage(String assetName) {
     return Image.asset('assets/images/boarding/$assetName', fit: BoxFit.cover);
   }
@@ -22,25 +20,26 @@ class _BoardingOneState extends State<BoardingOne> {
     Get.toNamed(RoutesName.login);
   }
 
+  final pageDecoration = PageDecoration(
+    titleTextStyle:
+    TextStyle(fontSize: 32.0, color: AppColor.textSecondaryColor),
+    bodyTextStyle: TextStyle(
+      fontSize: 16.0,
+      color: AppColor.texttieraryColor.withOpacity(0.8),
+    ),
+    bodyPadding: EdgeInsets.symmetric(vertical: 5),
+    pageColor: AppColor.primaryColor,
+    imagePadding: EdgeInsets.only(bottom: 18.0),
+    imageFlex: 2,
+    bodyFlex: 1,
+  );
+
   @override
   Widget build(BuildContext context) {
-    final pageDecoration = PageDecoration(
-      titleTextStyle:
-          TextStyle(fontSize: 32.0, color: AppColor.textSecondaryColor),
-      bodyTextStyle: TextStyle(
-        fontSize: 16.0,
-        color: AppColor.texttieraryColor.withOpacity(0.8),
-      ),
-      bodyPadding: EdgeInsets.symmetric(vertical: 5),
-      pageColor: AppColor.primaryColor,
-      imagePadding: EdgeInsets.only(bottom: 18.0),
-      imageFlex: 2,
-      bodyFlex: 1,
-    );
 
     return Scaffold(
       body: IntroductionScreen(
-        key: introKey,
+        // key: Get.key,
         globalBackgroundColor: Colors.white,
         allowImplicitScrolling: true,
         autoScrollDuration: 5000,
@@ -48,7 +47,7 @@ class _BoardingOneState extends State<BoardingOne> {
         globalFooter: Container(
           width: Get.width,
           height: 60,
-          margin: const EdgeInsets.symmetric(horizontal: 16,vertical: 24),
+          margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColor.secondaryColor,

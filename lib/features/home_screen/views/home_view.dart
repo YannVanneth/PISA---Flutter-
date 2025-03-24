@@ -7,6 +7,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:m3_carousel/m3_carousel.dart';
 import 'package:pisa/core/constants/pisa_styles.dart';
 import 'package:pisa/features/details/detail_screen.dart' as detail;
+import 'package:pisa/features/notification/controller/notification_controller.dart';
 import 'package:pisa/features/search_screen/search_screen.dart';
 import 'package:pisa/routes/app_routes.dart';
 import 'package:pisa/widgets/pisa_food_item_card.dart';
@@ -159,9 +160,46 @@ class HomeView extends GetView<HomeController> {
                 ),
                 Bounceable(
                   onTap: () => Get.toNamed(RoutesName.notification),
-                  child: Icon(
-                    Icons.notifications_none,
-                    color: isDarkMode ? Colors.white : AppColor.primaryColor,
+                  child: Stack(
+                    children: [
+                      Icon(
+                        size: 28,
+                        Icons.notifications_none,
+                        color:
+                            isDarkMode ? Colors.white : AppColor.primaryColor,
+                      ),
+                      Positioned(
+                        right: 0,
+                        top: 0,
+                        child: Obx(
+                          () => Get.find<NotificationController>()
+                                      .countUnreadNotifications() >
+                                  0
+                              ? Container(
+                                  padding: EdgeInsets.all(
+                                      Get.find<NotificationController>()
+                                                  .countUnreadNotifications() >=
+                                              10
+                                          ? 3
+                                          : 5),
+                                  decoration: BoxDecoration(
+                                    color: Colors.red,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Text(
+                                    Get.find<NotificationController>()
+                                        .countUnreadNotifications()
+                                        .toString(),
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 10,
+                                    ),
+                                  ),
+                                )
+                              : SizedBox(),
+                        ),
+                      ),
+                    ],
                   ),
                 )
               ],
