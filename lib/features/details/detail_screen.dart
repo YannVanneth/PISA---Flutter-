@@ -96,9 +96,6 @@ class DetailScreen extends GetView<DetailScreenController> {
                       delegate: SliverChildBuilderDelegate(
                         (context, index) {
                           if (index < 10) {
-                            bool isVerified = index % 3 ==
-                                0; // Example: every 3rd user is verified
-
                             final comment = controller.commentList[index];
 
                             return Container(
@@ -106,7 +103,7 @@ class DetailScreen extends GetView<DetailScreenController> {
                                   vertical: 8, horizontal: 16),
                               padding: EdgeInsets.all(12),
                               decoration: BoxDecoration(
-                                color: Theme.of(context).cardColor,
+                                color: Get.theme.scaffoldBackgroundColor,
                                 borderRadius: BorderRadius.circular(12),
                                 boxShadow: [
                                   BoxShadow(
@@ -119,38 +116,26 @@ class DetailScreen extends GetView<DetailScreenController> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  userCommentWidget(
-                                    controller: controller,
-                                    index: index,
-                                    imageUrl: comment.userImage,
-                                    username: comment.userName,
-                                    date: comment.date,
-                                    content: comment.comment,
-                                    isVerified: isVerified,
-                                    isReacted: comment.isReacted,
+                                  NestedCommentsWidget(
+                                    comment: CommentModel(
+                                        id: comment.id,
+                                        username: comment.username,
+                                        profileImageUrl:
+                                            comment.profileImageUrl,
+                                        text: comment.text,
+                                        timestamp: comment.timestamp,
+                                        likes: 1500,
+                                        isLiked: true,
+                                        replies: comment.replies == null
+                                            ? []
+                                            : comment.replies
+                                                ?.map(
+                                                  (e) => e,
+                                                )
+                                                .toList()),
+                                    onReply: () =>
+                                        controller.handleUserReply(index),
                                   ),
-                                  Padding(
-                                    padding: EdgeInsets.only(left: 48),
-                                    child: NestedCommentsWidget(
-                                      comment: CommentModel(
-                                          id: "1",
-                                          username: "test",
-                                          profileImageUrl: comment.userImage,
-                                          text: "hello",
-                                          timestamp: DateTime.now()),
-                                    ),
-                                  ),
-                                  Padding(
-                                    padding: EdgeInsets.only(left: 48),
-                                    child: NestedCommentsWidget(
-                                      comment: CommentModel(
-                                          id: "1",
-                                          username: "test",
-                                          profileImageUrl: comment.userImage,
-                                          text: "hello",
-                                          timestamp: DateTime.now()),
-                                    ),
-                                  )
                                 ],
                               ),
                             );
@@ -746,7 +731,7 @@ Widget commentWidget(
             children: [
               Text("Replying to "),
               Text(
-                "@${detailController.commentList[index].userName}",
+                "@${detailController.commentList[index].username}",
                 style: TextStyle(fontWeight: FontWeight.bold),
               ),
               GestureDetector(
@@ -783,7 +768,7 @@ Widget commentWidget(
                     borderRadius: BorderRadius.circular(24),
                   ),
                   child: TextField(
-                    controller: controller,
+                    controller: detailController.commentController.value,
                     decoration: InputDecoration(
                       hintText: "detail_comment".tr,
                       border: InputBorder.none,
@@ -808,9 +793,15 @@ Widget commentWidget(
                 ),
                 child: IconButton(
                   icon: Icon(Icons.send_rounded, color: Colors.white, size: 20),
-                  onPressed: () {
-                    // Handle send comment
-                  },
+                  onPressed: () => detailController.handleUserReplySent(
+                      index,
+                      CommentModel(
+                        id: "1",
+                        username: "Yann Vanneth",
+                        profileImageUrl: "https://i.pravatar.cc/150",
+                        text: detailController.commentController.value.text,
+                        timestamp: DateTime.now(),
+                      )),
                 ),
               ),
             ],

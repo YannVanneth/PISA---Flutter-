@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+import '../../core/constants/pisa_styles.dart';
 
 // Comment Model to represent nested comment structure
 class CommentModel {
@@ -7,8 +10,9 @@ class CommentModel {
   final String profileImageUrl;
   final String text;
   final DateTime timestamp;
-  final List<CommentModel> replies;
+  List<CommentModel>? replies;
   bool isLiked;
+  bool isVerified;
   int likes;
 
   CommentModel({
@@ -17,8 +21,9 @@ class CommentModel {
     required this.profileImageUrl,
     required this.text,
     required this.timestamp,
-    this.replies = const [],
+    this.replies,
     this.isLiked = false,
+    this.isVerified = false,
     this.likes = 0,
   });
 }
@@ -41,6 +46,18 @@ class NestedCommentsWidget extends StatefulWidget {
 
 class _NestedCommentsWidgetState extends State<NestedCommentsWidget> {
   bool _showReplies = false;
+
+  String _likeCount(int likes) {
+    if (likes >= 1000) {
+      return '${likes / 1000}k'.replaceAll('.0', '');
+    } else if (likes >= 1000000) {
+      return '${likes / 1000000}m'.replaceAll('.0', '');
+    } else if (likes >= 1000000000) {
+      return '${likes / 1000000000}b'.replaceAll('.0', '');
+    }
+
+    return '$likes';
+  }
 
   String _formatTimestamp(DateTime timestamp) {
     final now = DateTime.now();
@@ -77,9 +94,48 @@ class _NestedCommentsWidgetState extends State<NestedCommentsWidget> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Profile Image
-              CircleAvatar(
-                radius: 20,
-                backgroundImage: NetworkImage(widget.comment.profileImageUrl),
+              Stack(
+                children: [
+                  CircleAvatar(
+                    radius: 20,
+                    backgroundImage:
+                        NetworkImage(widget.comment.profileImageUrl),
+                  ),
+                  if (!widget.comment.isVerified)
+                    Positioned(
+                      bottom: 0,
+                      right: 0,
+                      child: Container(
+                          padding: const EdgeInsets.all(2),
+                          decoration: BoxDecoration(
+                            color: Get.isDarkMode
+                                ? Get.theme.scaffoldBackgroundColor
+                                : Colors.white,
+                            shape: BoxShape.circle,
+                          ),
+                          child: Stack(
+                            children: [
+                              Container(),
+                              Positioned(
+                                bottom: 4,
+                                left: 5,
+                                child: Container(
+                                  height: 8,
+                                  width: 8,
+                                  color: Colors.white,
+                                ),
+                              ),
+                              Icon(
+                                Icons.verified,
+                                color: Get.isDarkMode
+                                    ? AppColor.tertiaryColor
+                                    : AppColor.secondaryColor,
+                                size: 16,
+                              ),
+                            ],
+                          )),
+                    ),
+                ],
               ),
               const SizedBox(width: 10),
 
@@ -91,7 +147,9 @@ class _NestedCommentsWidgetState extends State<NestedCommentsWidget> {
                     Container(
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: Colors.grey[200],
+                        color: Get.isDarkMode
+                            ? Colors.grey[800]
+                            : Colors.grey[200],
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Column(
@@ -148,7 +206,8 @@ class _NestedCommentsWidgetState extends State<NestedCommentsWidget> {
                                 const SizedBox(width: 4),
                                 if (widget.comment.likes > 0)
                                   Text(
-                                    '${widget.comment.likes}',
+                                    _likeCount(widget.comment.likes),
+                                    // '${widget.comment.likes}',
                                     style: TextStyle(
                                       color: widget.comment.isLiked
                                           ? Colors.red
@@ -183,7 +242,7 @@ class _NestedCommentsWidgetState extends State<NestedCommentsWidget> {
           ),
 
           // Replies Section
-          if (widget.comment.replies.isNotEmpty)
+          if (widget.comment.replies!.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(left: 50.0, top: 8.0),
               child: Column(
@@ -199,7 +258,7 @@ class _NestedCommentsWidgetState extends State<NestedCommentsWidget> {
                     child: Text(
                       _showReplies
                           ? 'Hide Replies'
-                          : 'View ${widget.comment.replies.length} Replies',
+                          : 'View ${widget.comment.replies!.length} Replies',
                       style: TextStyle(
                         color: Colors.blue,
                         fontWeight: FontWeight.bold,
@@ -210,7 +269,7 @@ class _NestedCommentsWidgetState extends State<NestedCommentsWidget> {
 
                   // Nested Replies
                   if (_showReplies)
-                    ...widget.comment.replies
+                    ...widget.comment.replies!
                         .map((reply) => NestedCommentsWidget(
                               comment: reply,
                               depth: widget.depth + 1,
