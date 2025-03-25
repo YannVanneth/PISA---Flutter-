@@ -139,6 +139,7 @@ flutter:
   assets:
     - assets/images/png/
     - assets/images/svg/
+    - assets/gif/
     - assets/images/boarding/
     - assets/
     - assets/icons/

@@ -7,164 +7,177 @@ import 'package:get/get.dart';
 import 'package:infinite_carousel/infinite_carousel.dart';
 import 'package:pisa/core/constants/pisa_styles.dart' as pisa_styles;
 import 'package:pisa/core/constants/pisa_styles.dart';
+import 'package:pisa/core/widgets/pisa_widgets.dart';
 import 'package:pisa/features/details/controller/detail_screen_controller.dart';
+import 'package:pisa/main.dart';
 import 'package:pisa/translations/pisa_localizations.dart';
 import 'package:rich_readmore/rich_readmore.dart';
 import 'package:timeline_list/timeline_list.dart';
 
-import 'comment.dart';
+import '../model/comment_model.dart';
+import '../widget/comment.dart';
 
 class DetailScreen extends GetView<DetailScreenController> {
   const DetailScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final appController = Get.find<PISAappController>();
     return GetBuilder(
       init: controller,
       builder: (_) {
         var buildCarousel = _buildCarousel();
-        return Scaffold(
-          resizeToAvoidBottomInset: true,
-          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-          appBar: AppBar(
-            backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
-            surfaceTintColor: Theme.of(context).appBarTheme.backgroundColor,
-            title: Text(
-              "detail_title".tr,
-              style: TextStyle(
-                  color:
-                      Theme.of(context).textTheme.titleLarge?.backgroundColor),
-            ),
-            leading: GestureDetector(
-              onTap: () => Get.back(),
-              child: Icon(
-                Icons.arrow_back_ios_new_rounded,
-                color: Colors.white,
-              ),
-            ),
-          ),
-          body: Column(
-            children: [
-              Expanded(
-                child: CustomScrollView(
-                  slivers: [
-                    SliverToBoxAdapter(
-                      child: SizedBox(
-                        height: Get.height * 0.30,
-                        child: buildCarousel,
-                      ),
+        return appController.isConnected.value
+            ? Scaffold(
+                resizeToAvoidBottomInset: true,
+                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+                appBar: AppBar(
+                  backgroundColor:
+                      Theme.of(context).appBarTheme.backgroundColor,
+                  surfaceTintColor:
+                      Theme.of(context).appBarTheme.backgroundColor,
+                  title: Text(
+                    "detail_title".tr,
+                    style: TextStyle(
+                        color: Theme.of(context)
+                            .textTheme
+                            .titleLarge
+                            ?.backgroundColor),
+                  ),
+                  leading: GestureDetector(
+                    onTap: () => Get.back(),
+                    child: Icon(
+                      Icons.arrow_back_ios_new_rounded,
+                      color: Colors.white,
                     ),
-                    SliverToBoxAdapter(
-                      child: SizedBox(height: 20),
-                    ),
-                    SliverToBoxAdapter(
-                      child: _detailContents(
-                        isExpanded: controller.isExpanded,
-                        controller: controller,
-                      ),
-                    ),
-                    SliverToBoxAdapter(
-                      child: SizedBox(height: 5),
-                    ),
-                    SliverToBoxAdapter(
-                      child: Padding(
-                        padding: EdgeInsets.fromLTRB(20, 20, 20, 10),
-                        child: Row(
-                          children: [
-                            Icon(
-                              Icons.comment,
-                              color: Theme.of(context).iconTheme.color,
-                              size: 24,
+                  ),
+                ),
+                body: Column(
+                  children: [
+                    Expanded(
+                      child: CustomScrollView(
+                        slivers: [
+                          SliverToBoxAdapter(
+                            child: SizedBox(
+                              height: Get.height * 0.30,
+                              child: buildCarousel,
                             ),
-                            SizedBox(width: 10),
-                            Text(
-                              "detail_comment".tr,
-                              style: TextStyle(
-                                fontSize: 20,
-                                fontWeight: FontWeight.bold,
-                                color: Theme.of(context)
-                                    .textTheme
-                                    .titleLarge
-                                    ?.color,
-                              ),
+                          ),
+                          SliverToBoxAdapter(
+                            child: SizedBox(height: 20),
+                          ),
+                          SliverToBoxAdapter(
+                            child: _detailContents(
+                              isExpanded: controller.isExpanded,
+                              controller: controller,
                             ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    SliverList(
-                      delegate: SliverChildBuilderDelegate(
-                        (context, index) {
-                          if (index < 10) {
-                            final comment = controller.commentList[index];
-
-                            return Container(
-                              margin: EdgeInsets.symmetric(
-                                  vertical: 8, horizontal: 16),
-                              padding: EdgeInsets.all(12),
-                              decoration: BoxDecoration(
-                                color: Get.theme.scaffoldBackgroundColor,
-                                borderRadius: BorderRadius.circular(12),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.black.withOpacity(0.05),
-                                    blurRadius: 5,
-                                    offset: Offset(0, 2),
-                                  ),
-                                ],
-                              ),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
+                          ),
+                          SliverToBoxAdapter(
+                            child: SizedBox(height: 5),
+                          ),
+                          SliverToBoxAdapter(
+                            child: Padding(
+                              padding: EdgeInsets.fromLTRB(20, 20, 20, 10),
+                              child: Row(
                                 children: [
-                                  NestedCommentsWidget(
-                                    comment: CommentModel(
-                                        id: comment.id,
-                                        username: comment.username,
-                                        profileImageUrl:
-                                            comment.profileImageUrl,
-                                        text: comment.text,
-                                        timestamp: comment.timestamp,
-                                        likes: 1500,
-                                        isLiked: true,
-                                        replies: comment.replies == null
-                                            ? []
-                                            : comment.replies
-                                                ?.map(
-                                                  (e) => e,
-                                                )
-                                                .toList()),
-                                    onReply: () =>
-                                        controller.handleUserReply(index),
+                                  Icon(
+                                    Icons.comment,
+                                    color: Theme.of(context).iconTheme.color,
+                                    size: 24,
+                                  ),
+                                  SizedBox(width: 10),
+                                  Text(
+                                    "detail_comment".tr,
+                                    style: TextStyle(
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.bold,
+                                      color: Theme.of(context)
+                                          .textTheme
+                                          .titleLarge
+                                          ?.color,
+                                    ),
                                   ),
                                 ],
                               ),
-                            );
-                          }
-                          return null;
-                        },
-                        childCount: controller.commentList.length,
+                            ),
+                          ),
+                          SliverList(
+                            delegate: SliverChildBuilderDelegate(
+                              (context, index) {
+                                if (index < 10) {
+                                  final comment = controller.commentList[index];
+
+                                  return Container(
+                                    margin: EdgeInsets.symmetric(
+                                        vertical: 8, horizontal: 16),
+                                    padding: EdgeInsets.all(12),
+                                    decoration: BoxDecoration(
+                                      color: Get.theme.scaffoldBackgroundColor,
+                                      borderRadius: BorderRadius.circular(12),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Colors.black.withOpacity(0.05),
+                                          blurRadius: 5,
+                                          offset: Offset(0, 2),
+                                        ),
+                                      ],
+                                    ),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        NestedCommentsWidget(
+                                          tag: "parent",
+                                          comment: CommentModel(
+                                              id: comment.id,
+                                              username: comment.username,
+                                              profileImageUrl:
+                                                  comment.profileImageUrl,
+                                              text: comment.text,
+                                              timestamp: comment.timestamp,
+                                              likes: 1500,
+                                              isLiked: true,
+                                              replies:
+                                                  comment.replies.isNotEmpty
+                                                      ? comment.replies
+                                                          .map(
+                                                            (e) => e,
+                                                          )
+                                                          .toList()
+                                                      : []),
+                                          onReply: () =>
+                                              controller.handleUserReply(index),
+                                        ),
+                                      ],
+                                    ),
+                                  );
+                                }
+                                return null;
+                              },
+                              childCount: controller.commentList.length,
+                            ),
+                          ),
+                          SliverToBoxAdapter(
+                            child: SizedBox(height: 16),
+                          ),
+                        ],
                       ),
-                    ),
-                    SliverToBoxAdapter(
-                      child: SizedBox(height: 16),
                     ),
                   ],
                 ),
-              ),
-            ],
-          ),
-          bottomNavigationBar: Padding(
-            padding: EdgeInsets.only(
-              bottom: MediaQuery.of(context).viewInsets.bottom,
-            ),
-            child: commentWidget(
-              index: controller.index.value,
-              controller: controller.commentController.value,
-              isReplying: controller.isReplying.value,
-              detailController: controller,
-            ),
-          ),
-        );
+                bottomNavigationBar: Padding(
+                  padding: EdgeInsets.only(
+                    bottom: MediaQuery.of(context).viewInsets.bottom,
+                  ),
+                  child: commentWidget(
+                    index: controller.index.value,
+                    controller: controller.commentController.value,
+                    isReplying: controller.isReplying.value,
+                    detailController: controller,
+                  ),
+                ),
+              )
+            : const PageLostConnection();
       },
     );
   }
@@ -732,7 +745,10 @@ Widget commentWidget(
               Text("Replying to "),
               Text(
                 "@${detailController.commentList[index].username}",
-                style: TextStyle(fontWeight: FontWeight.bold),
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: AppColor.secondaryColor,
+                ),
               ),
               GestureDetector(
                 onTap: () => detailController.handleUserReplyCancel(),
@@ -794,14 +810,16 @@ Widget commentWidget(
                 child: IconButton(
                   icon: Icon(Icons.send_rounded, color: Colors.white, size: 20),
                   onPressed: () => detailController.handleUserReplySent(
-                      index,
-                      CommentModel(
-                        id: "1",
-                        username: "Yann Vanneth",
-                        profileImageUrl: "https://i.pravatar.cc/150",
-                        text: detailController.commentController.value.text,
-                        timestamp: DateTime.now(),
-                      )),
+                    index,
+                    CommentModel(
+                      id: "1",
+                      username: "Yann Vanneth",
+                      profileImageUrl:
+                          "https://images.unsplash.com/photo-1552058544-f2b08422138a",
+                      text: detailController.commentController.value.text,
+                      timestamp: DateTime.now(),
+                    ),
+                  ),
                 ),
               ),
             ],

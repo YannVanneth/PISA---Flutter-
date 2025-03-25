@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
-import '../comment.dart';
+import '../model/comment_model.dart';
 
 class DetailScreenController extends GetxController {
   bool isExpanded = false;
@@ -25,13 +25,14 @@ class DetailScreenController extends GetxController {
   Future<void> loadComments() async {
     commentList.addAll([
       CommentModel(
-          id: "1",
-          username: "Sok Piseth",
-          profileImageUrl:
-              "https://images.unsplash.com/photo-1603415526960-f7e0328fcd4b",
-          text: "This is really helpful, thank you!",
-          timestamp: DateTime(2022, 1, 1, 8, 30),
-          replies: []),
+        id: "1",
+        username: "Sok Piseth",
+        profileImageUrl:
+            "https://images.unsplash.com/photo-1603415526960-f7e0328fcd4b",
+        text: "This is really helpful, thank you!",
+        timestamp: DateTime(2022, 1, 1, 8, 30),
+        replies: [],
+      ),
       CommentModel(
         id: "2",
         username: "Mina Sochenda",
@@ -129,13 +130,10 @@ class DetailScreenController extends GetxController {
   }
 
   void handleUserReplySent(int index, CommentModel comment) {
-    // final text = commentController.value.text;
-    // if (text.isNotEmpty) {
-    commentList[index].replies?.add(comment);
+    commentList[index].replies.add(comment);
     commentController.value.text = '';
     isReplying.value = false;
     update();
-    // }
   }
 
   void handleUserReplyCancel() {

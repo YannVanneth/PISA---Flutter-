@@ -1,44 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../core/constants/pisa_styles.dart';
-
-// Comment Model to represent nested comment structure
-class CommentModel {
-  final String id;
-  final String username;
-  final String profileImageUrl;
-  final String text;
-  final DateTime timestamp;
-  List<CommentModel>? replies;
-  bool isLiked;
-  bool isVerified;
-  int likes;
-
-  CommentModel({
-    required this.id,
-    required this.username,
-    required this.profileImageUrl,
-    required this.text,
-    required this.timestamp,
-    this.replies,
-    this.isLiked = false,
-    this.isVerified = false,
-    this.likes = 0,
-  });
-}
+import '../../../core/constants/pisa_styles.dart';
+import '../model/comment_model.dart';
 
 class NestedCommentsWidget extends StatefulWidget {
+  final String tag;
   final CommentModel comment;
   final int depth;
   final VoidCallback? onReply;
 
   const NestedCommentsWidget({
-    Key? key,
+    super.key,
+    required this.tag,
     required this.comment,
     this.depth = 0,
     this.onReply,
-  }) : super(key: key);
+  });
 
   @override
   _NestedCommentsWidgetState createState() => _NestedCommentsWidgetState();
@@ -81,7 +59,7 @@ class _NestedCommentsWidgetState extends State<NestedCommentsWidget> {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.only(
-        left: widget.depth * 16.0,
+        left: widget.depth * 5.0,
         top: 8.0,
         right: 16.0,
         bottom: 8.0,
@@ -242,7 +220,7 @@ class _NestedCommentsWidgetState extends State<NestedCommentsWidget> {
           ),
 
           // Replies Section
-          if (widget.comment.replies!.isNotEmpty)
+          if (widget.comment.replies.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(left: 50.0, top: 8.0),
               child: Column(
@@ -258,9 +236,9 @@ class _NestedCommentsWidgetState extends State<NestedCommentsWidget> {
                     child: Text(
                       _showReplies
                           ? 'Hide Replies'
-                          : 'View ${widget.comment.replies!.length} Replies',
+                          : 'View ${widget.comment.replies.length} Replies',
                       style: TextStyle(
-                        color: Colors.blue,
+                        color: AppColor.secondaryColor,
                         fontWeight: FontWeight.bold,
                         fontSize: 12,
                       ),
@@ -269,8 +247,9 @@ class _NestedCommentsWidgetState extends State<NestedCommentsWidget> {
 
                   // Nested Replies
                   if (_showReplies)
-                    ...widget.comment.replies!
+                    ...widget.comment.replies
                         .map((reply) => NestedCommentsWidget(
+                              tag: widget.tag,
                               comment: reply,
                               depth: widget.depth + 1,
                             ))
@@ -279,78 +258,6 @@ class _NestedCommentsWidgetState extends State<NestedCommentsWidget> {
               ),
             ),
         ],
-      ),
-    );
-  }
-}
-
-// Example Usage Page
-class CommentThreadPage extends StatefulWidget {
-  @override
-  _CommentThreadPageState createState() => _CommentThreadPageState();
-}
-
-class _CommentThreadPageState extends State<CommentThreadPage> {
-  // Sample comment tree data
-  List<CommentModel> comments = [
-    CommentModel(
-        id: '1',
-        username: 'John Doe',
-        profileImageUrl: 'https://example.com/john.jpg',
-        text: 'Great post about Flutter!',
-        timestamp: DateTime.now().subtract(Duration(hours: 2)),
-        likes: 5,
-        replies: [
-          CommentModel(
-              id: '1.1',
-              username: 'Jane Smith',
-              profileImageUrl: 'https://example.com/jane.jpg',
-              text: 'Thanks for sharing!',
-              timestamp: DateTime.now().subtract(Duration(hours: 1)),
-              likes: 2,
-              replies: [
-                CommentModel(
-                  id: '1.1.1',
-                  username: 'Mike Johnson',
-                  profileImageUrl: 'https://example.com/mike.jpg',
-                  text: 'Totally agree!',
-                  timestamp: DateTime.now(),
-                  likes: 1,
-                )
-              ]),
-          CommentModel(
-            id: '1.2',
-            username: 'Alice Brown',
-            profileImageUrl: 'https://example.com/alice.jpg',
-            text: 'Can you elaborate more?',
-            timestamp: DateTime.now().subtract(Duration(minutes: 30)),
-            likes: 1,
-          )
-        ]),
-    CommentModel(
-      id: '2',
-      username: 'Emily Wilson',
-      profileImageUrl: 'https://example.com/emily.jpg',
-      text: 'Interesting discussion!',
-      timestamp: DateTime.now().subtract(Duration(days: 1)),
-      likes: 3,
-    )
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text('Comment Thread')),
-      body: ListView(
-        children: comments
-            .map((comment) => NestedCommentsWidget(
-                  comment: comment,
-                  onReply: () {
-                    // Implement reply logic here
-                    print('Reply to ${comment.username}');
-                  },
-                ))
-            .toList(),
       ),
     );
   }
