@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:m3_carousel/m3_carousel.dart';
 import 'package:pisa/core/constants/pisa_styles.dart';
-import 'package:pisa/features/details/detail_screen.dart' as detail;
+import 'package:pisa/features/details/view/detail_screen.dart' as detail;
 import 'package:pisa/features/notification/controller/notification_controller.dart';
 import 'package:pisa/features/search_screen/search_screen.dart';
 import 'package:pisa/routes/app_routes.dart';

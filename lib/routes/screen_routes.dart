@@ -8,7 +8,7 @@ import 'package:pisa/features/boarding_screen/boarding1.dart';
 import 'package:pisa/features/bottom_nav/binding/home_binding.dart';
 import 'package:pisa/features/bottom_nav/nav_screen.dart';
 import 'package:pisa/features/chat/chat_screen.dart';
-import 'package:pisa/features/details/detail_screen.dart';
+import 'package:pisa/features/details/view/detail_screen.dart';
 import 'package:pisa/features/filter_screen/filter_screen.dart';
 import 'package:pisa/features/home_screen/views/home_view.dart';
 import 'package:pisa/features/notification/views/notification_screen.dart';
@@ -17,6 +17,7 @@ import 'package:pisa/features/welcome_user/view/welcome_splash_screen.dart';
 import 'package:pisa/features/wistlist_screen/wistlist_screen.dart';
 import 'package:pisa/routes/app_routes.dart';
 
+import '../core/widgets/pisa_widgets.dart';
 import '../features/Splash Screen/binding/splash_screen_binding.dart';
 import '../features/authentication/binding/login_screen_binding.dart';
 import '../features/authentication/binding/otp_screen_binding.dart';
@@ -27,6 +28,10 @@ import '../features/authentication/views/verify_screen.dart';
 import '../features/details/binding/detail_screen_binding.dart';
 
 var appRoutes = [
+  GetPage(
+    name: RoutesName.lostConnection,
+    page: () => PageLostConnection(),
+  ),
   GetPage(
     name: RoutesName.details,
     page: () => DetailScreen(),

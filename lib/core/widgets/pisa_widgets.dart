@@ -1,5 +1,9 @@
 import 'package:avatar_stack/animated_avatar_stack.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:pisa/main.dart';
+
+import '../../widgets/main_button.dart';
 
 class PisaWidgets {
   PisaWidgets._();
@@ -16,7 +20,7 @@ class PisaWidgets {
     isReply = false,
   }) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 2,horizontal: 16),
+      padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 16),
       child: Row(
         spacing: 8,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -113,6 +117,53 @@ class PisaWidgets {
         //     color: Colors.red,
         //   ),
       ],
+    );
+  }
+}
+
+class PageLostConnection extends StatelessWidget {
+  const PageLostConnection({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final controller = Get.find<PISAappController>();
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Image.asset('assets/gif/error404.gif'),
+            Column(
+              spacing: 10,
+              children: [
+                Text(
+                  "Look like You're lost",
+                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+                ),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 20),
+                  child: Text(
+                    textAlign: TextAlign.center,
+                    "Internet Connection. Please check your internet connection and try again.",
+                    style: TextStyle(
+                      fontSize: 18,
+                      color: Colors.grey,
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  width: MediaQuery.sizeOf(context).width * 0.4,
+                  child: MainButton(
+                    text: "Try Again",
+                    onPressed: () => controller.onInit(),
+                  ),
+                )
+              ],
+            )
+          ],
+        ),
+      ),
     );
   }
 }

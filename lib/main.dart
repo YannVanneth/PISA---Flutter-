@@ -12,18 +12,16 @@ import 'package:pisa/features/notification/controller/notification_controller.da
 import 'package:pisa/routes/app_routes.dart';
 import 'package:pisa/routes/screen_routes.dart';
 import 'package:pisa/translations/pisa_localizations.dart';
-import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
 
 Future main() async {
   await dotenv.load(fileName: ".env");
 
   Get.put(PISAappController(), permanent: true);
   Get.put(NotificationController(), permanent: true); // Co
-
-  runApp(const PISAapp());
   Get.lazyPut(
     () => ThemeController(),
   );
+  runApp(PISAapp());
 }
 
 class PISAapp extends StatelessWidget {
@@ -53,7 +51,6 @@ class PISAappController extends GetxController {
   final isConnected = false.obs;
   final AppLinks _appLinks = AppLinks();
   StreamSubscription<Uri>? _linkSubscription;
-  final pusher = PusherChannelsFlutter.getInstance();
 
   @override
   void onInit() {
@@ -66,8 +63,6 @@ class PISAappController extends GetxController {
   @override
   void onClose() {
     _linkSubscription?.cancel();
-    PisaServer().unsubscribe('users');
-    pusher.disconnect();
     super.onClose();
   }
 
@@ -76,17 +71,16 @@ class PISAappController extends GetxController {
       Get.snackbar(
         "No Internet Connection",
         "Please check your internet connection",
-        snackPosition: SnackPosition.BOTTOM,
+        snackPosition: SnackPosition.TOP,
         backgroundColor: Colors.red,
         colorText: Colors.white,
-        duration: Duration(days: 1),
       );
       isConnected(false);
     } else {
       Get.snackbar(
         "Internet Connection",
         "You are now connected to the internet",
-        snackPosition: SnackPosition.BOTTOM,
+        snackPosition: SnackPosition.TOP,
         backgroundColor: Colors.green,
         colorText: Colors.white,
       );
