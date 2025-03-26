@@ -812,7 +812,7 @@ Widget commentWidget(
                   onPressed: () => detailController.handleUserReplySent(
                     index,
                     CommentModel(
-                      id: "1",
+                      id: 1,
                       username: "Yann Vanneth",
                       profileImageUrl:
                           "https://images.unsplash.com/photo-1552058544-f2b08422138a",
