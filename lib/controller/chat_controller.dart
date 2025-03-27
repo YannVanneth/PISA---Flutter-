@@ -42,7 +42,7 @@ if user ask in khmer answer in khmer and if user ask in english answer in englis
       messages.add(ChatMessage(
         role: 'assistant',
         content:
-            'ជម្រាបសួរ! ខ្ញុំឈ្មោះពិសី។ ខ្ញុំអាចជួយអ្នកជាមួយនឹងសំណួរអំពីអាហារ ការចម្អិន និងមុខម្ហូប។',
+            'ជម្រាបសួរ! ខ្ញុំឈ្មោះពិសី។ ខ្ញុំអាចជួយអ្នកជាមួយនឹងសំណួរអំពីអាហារ។',
         isUser: false,
       ));
     } catch (e) {

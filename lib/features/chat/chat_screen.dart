@@ -18,10 +18,6 @@ class ChatScreen extends StatelessWidget {
     final secondaryColor =
         isDarkMode ? AppColor.darkSecondaryColor : AppColor.secondaryColor;
     final backgroundColor = isDarkMode ? Colors.black : Colors.white;
-    final messageUserBgColor =
-        isDarkMode ? const Color(0xFF121212) : Colors.white;
-    final messageAIBgColor =
-        isDarkMode ? const Color(0xFF1E1E1E) : Colors.grey[50];
 
     return Scaffold(
       backgroundColor: backgroundColor,
@@ -29,7 +25,7 @@ class ChatScreen extends StatelessWidget {
         elevation: 0,
         backgroundColor: isDarkMode ? Colors.black : AppColor.secondaryColor,
         title: Text(
-          'Chat with Pisey',
+          'chat_title'.tr,
           style: TextStyle(
             fontWeight: FontWeight.w600,
             color: AppColor.textPrimaryColor,
@@ -45,165 +41,16 @@ class ChatScreen extends StatelessWidget {
                   itemCount: controller.messages.length,
                   itemBuilder: (context, index) {
                     final message = controller.messages[index];
-                    return Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.symmetric(vertical: 8),
-                      color: message.isUser
-                          ? messageUserBgColor
-                          : messageAIBgColor,
-                      child: Center(
-                        child: Container(
-                          constraints: BoxConstraints(
-                            maxWidth: 800,
-                          ),
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Container(
-                                width: 30,
-                                height: 30,
-                                margin: const EdgeInsets.only(right: 16),
-                                decoration: BoxDecoration(
-                                  color: message.isUser
-                                      ? Colors.blue[700]
-                                      : secondaryColor,
-                                  borderRadius: BorderRadius.circular(4),
-                                ),
-                                child: Icon(
-                                  message.isUser
-                                      ? Icons.person
-                                      : Icons.auto_awesome,
-                                  color: Colors.white,
-                                  size: 20,
-                                ),
-                              ),
-                              Expanded(
-                                child: message.isUser
-                                    ? Text(
-                                        message.content,
-                                        style: TextStyle(
-                                          color: isDarkMode
-                                              ? AppColor.darkTextPrimaryColor
-                                              : AppColor.textSecondaryColor,
-                                          fontSize: 16,
-                                        ),
-                                      )
-                                    : message.isMarkdown
-                                        ? MarkdownBody(
-                                            data: message.content,
-                                            styleSheet: MarkdownStyleSheet(
-                                              p: TextStyle(
-                                                color: isDarkMode
-                                                    ? AppColor
-                                                        .darkTextPrimaryColor
-                                                    : AppColor
-                                                        .textSecondaryColor,
-                                                fontSize: 16,
-                                              ),
-                                              h1: TextStyle(
-                                                color: isDarkMode
-                                                    ? AppColor
-                                                        .darkTextPrimaryColor
-                                                    : AppColor
-                                                        .textSecondaryColor,
-                                                fontSize: 24,
-                                                fontWeight: FontWeight.bold,
-                                              ),
-                                              h2: TextStyle(
-                                                color: isDarkMode
-                                                    ? AppColor
-                                                        .darkTextPrimaryColor
-                                                    : AppColor
-                                                        .textSecondaryColor,
-                                                fontSize: 22,
-                                                fontWeight: FontWeight.bold,
-                                              ),
-                                              h3: TextStyle(
-                                                color: isDarkMode
-                                                    ? AppColor
-                                                        .darkTextPrimaryColor
-                                                    : AppColor
-                                                        .textSecondaryColor,
-                                                fontSize: 20,
-                                                fontWeight: FontWeight.bold,
-                                              ),
-                                              code: TextStyle(
-                                                backgroundColor: isDarkMode
-                                                    ? const Color(0xFF1A1A1A)
-                                                    : Colors.grey[200],
-                                                color: isDarkMode
-                                                    ? AppColor
-                                                        .darkTextPrimaryColor
-                                                    : AppColor
-                                                        .textSecondaryColor,
-                                              ),
-                                              codeblockDecoration:
-                                                  BoxDecoration(
-                                                color: isDarkMode
-                                                    ? const Color(0xFF1A1A1A)
-                                                    : Colors.grey[200],
-                                                borderRadius:
-                                                    BorderRadius.circular(4),
-                                              ),
-                                              blockquoteDecoration:
-                                                  BoxDecoration(
-                                                color: isDarkMode
-                                                    ? const Color(0xFF202020)
-                                                    : Colors.grey[200],
-                                                borderRadius:
-                                                    BorderRadius.circular(4),
-                                              ),
-                                              blockquote: TextStyle(
-                                                color: isDarkMode
-                                                    ? AppColor
-                                                        .darkTextSecondaryColor
-                                                    : AppColor
-                                                        .textSecondaryColor,
-                                              ),
-                                              tableBorder: TableBorder.all(
-                                                color: isDarkMode
-                                                    ? Colors.grey[800]!
-                                                    : Colors.grey[300]!,
-                                              ),
-                                            ),
-                                          )
-                                        : ChimeBellText(
-                                            text: message.content,
-                                            duration: const Duration(
-                                                milliseconds: 50),
-                                            textStyle: TextStyle(
-                                              color: isDarkMode
-                                                  ? AppColor
-                                                      .darkTextPrimaryColor
-                                                  : AppColor.textSecondaryColor,
-                                              fontSize: 16,
-                                            ),
-                                          ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    );
-                  },
-                )),
-          ),
-          Obx(() {
-            return controller.isLoading.value
-                ? Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.symmetric(vertical: 8),
-                    color: messageAIBgColor,
-                    child: Center(
-                      child: Container(
-                        constraints: const BoxConstraints(
-                          maxWidth: 800,
-                        ),
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 8, horizontal: 16),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: message.isUser
+                            ? MainAxisAlignment.end
+                            : MainAxisAlignment.start,
+                        children: [
+                          if (!message.isUser) ...[
                             Container(
                               width: 30,
                               height: 30,
@@ -218,36 +65,207 @@ class ChatScreen extends StatelessWidget {
                                 size: 20,
                               ),
                             ),
-                            Expanded(
-                              child: Row(
-                                children: [
-                                  SizedBox(
-                                    width: 20,
-                                    height: 20,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                      valueColor: AlwaysStoppedAnimation<Color>(
-                                        secondaryColor,
+                            Flexible(
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 16, vertical: 8),
+                                decoration: BoxDecoration(
+                                  color: isDarkMode
+                                      ? const Color(0xFF383838)
+                                      : Colors.grey[200],
+                                  borderRadius: BorderRadius.only(
+                                    topLeft: Radius.circular(4),
+                                    topRight: Radius.circular(12),
+                                    bottomLeft: Radius.circular(12),
+                                    bottomRight: Radius.circular(12),
+                                  ),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black.withOpacity(0.05),
+                                      blurRadius: 2,
+                                      offset: Offset(0, 1),
+                                    ),
+                                  ],
+                                ),
+                                child: message.isMarkdown
+                                    ? MarkdownBody(
+                                        data: message.content,
+                                        styleSheet: MarkdownStyleSheet(
+                                          p: TextStyle(
+                                            color: isDarkMode
+                                                ? AppColor.darkTextPrimaryColor
+                                                : AppColor.textSecondaryColor,
+                                            fontSize: 16,
+                                          ),
+                                          h1: TextStyle(
+                                            color: isDarkMode
+                                                ? AppColor.darkTextPrimaryColor
+                                                : AppColor.textSecondaryColor,
+                                            fontSize: 24,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                          h2: TextStyle(
+                                            color: isDarkMode
+                                                ? AppColor.darkTextPrimaryColor
+                                                : AppColor.textSecondaryColor,
+                                            fontSize: 22,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                          h3: TextStyle(
+                                            color: isDarkMode
+                                                ? AppColor.darkTextPrimaryColor
+                                                : AppColor.textSecondaryColor,
+                                            fontSize: 20,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                          code: TextStyle(
+                                            backgroundColor: isDarkMode
+                                                ? const Color(0xFF1A1A1A)
+                                                : Colors.grey[200],
+                                            color: isDarkMode
+                                                ? AppColor.darkTextPrimaryColor
+                                                : AppColor.textSecondaryColor,
+                                          ),
+                                          codeblockDecoration: BoxDecoration(
+                                            color: isDarkMode
+                                                ? const Color(0xFF1A1A1A)
+                                                : Colors.grey[200],
+                                            borderRadius:
+                                                BorderRadius.circular(4),
+                                          ),
+                                          blockquoteDecoration: BoxDecoration(
+                                            color: isDarkMode
+                                                ? const Color(0xFF202020)
+                                                : Colors.grey[200],
+                                            borderRadius:
+                                                BorderRadius.circular(4),
+                                          ),
+                                          blockquote: TextStyle(
+                                            color: isDarkMode
+                                                ? AppColor
+                                                    .darkTextSecondaryColor
+                                                : AppColor.textSecondaryColor,
+                                          ),
+                                          tableBorder: TableBorder.all(
+                                            color: isDarkMode
+                                                ? Colors.grey[800]!
+                                                : Colors.grey[300]!,
+                                          ),
+                                        ),
+                                      )
+                                    : ChimeBellText(
+                                        text: message.content,
+                                        duration:
+                                            const Duration(milliseconds: 50),
+                                        textStyle: TextStyle(
+                                          color: isDarkMode
+                                              ? AppColor.darkTextPrimaryColor
+                                              : AppColor.textSecondaryColor,
+                                          fontSize: 16,
+                                        ),
                                       ),
-                                    ),
+                              ),
+                            ),
+                          ],
+                          if (message.isUser) ...[
+                            Flexible(
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 16, vertical: 8),
+                                decoration: BoxDecoration(
+                                  color: AppColor.secondaryColor,
+                                  borderRadius: BorderRadius.only(
+                                    topLeft: Radius.circular(12),
+                                    topRight: Radius.circular(4),
+                                    bottomLeft: Radius.circular(12),
+                                    bottomRight: Radius.circular(12),
                                   ),
-                                  const SizedBox(width: 8),
-                                  Text(
-                                    'ពិសីកំពុងគិត...',
-                                    style: TextStyle(
-                                      color: isDarkMode
-                                          ? AppColor.darkTextPrimaryColor
-                                          : AppColor.textSecondaryColor,
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.bold,
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black.withOpacity(0.05),
+                                      blurRadius: 2,
+                                      offset: Offset(0, 1),
                                     ),
+                                  ],
+                                ),
+                                child: Text(
+                                  message.content,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 16,
                                   ),
-                                ],
+                                ),
+                              ),
+                            ),
+                            Container(
+                              width: 30,
+                              height: 30,
+                              margin: const EdgeInsets.only(left: 16),
+                              decoration: BoxDecoration(
+                                color: AppColor.secondaryColor,
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                              child: const Icon(
+                                Icons.person,
+                                color: Colors.white,
+                                size: 20,
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    );
+                  },
+                )),
+          ),
+          Obx(() {
+            return controller.isLoading.value
+                ? Padding(
+                    padding:
+                        const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          width: 30,
+                          height: 30,
+                          margin: const EdgeInsets.only(right: 16),
+                          decoration: BoxDecoration(
+                            color: secondaryColor,
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          child: const Icon(
+                            Icons.auto_awesome,
+                            color: Colors.white,
+                            size: 20,
+                          ),
+                        ),
+                        Row(
+                          children: [
+                            SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                  secondaryColor,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Text(
+                              'ពិសីកំពុងគិត...',
+                              style: TextStyle(
+                                color: isDarkMode
+                                    ? AppColor.darkTextPrimaryColor
+                                    : AppColor.textSecondaryColor,
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
                               ),
                             ),
                           ],
                         ),
-                      ),
+                      ],
                     ),
                   )
                 : SizedBox.shrink();
@@ -288,7 +306,7 @@ class ChatScreen extends StatelessWidget {
                         ),
                         cursorColor: secondaryColor,
                         decoration: InputDecoration(
-                          hintText: 'Send a message...',
+                          hintText: 'hint_message'.tr,
                           hintStyle: TextStyle(
                             color: isDarkMode
                                 ? AppColor.darkTexttieraryColor

@@ -51,7 +51,7 @@ class NavigationBarScreen extends GetView<NavController> {
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.chat),
-              label: 'chat'.tr,
+              label: 'nav_chat'.tr,
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.settings),
