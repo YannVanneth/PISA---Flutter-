@@ -16,7 +16,6 @@ import 'package:pisa/features/search_screen/search_screen.dart';
 import 'package:pisa/features/welcome_user/view/welcome_splash_screen.dart';
 import 'package:pisa/features/wistlist_screen/wistlist_screen.dart';
 import 'package:pisa/routes/app_routes.dart';
-
 import '../features/authentication/binding/login_screen_binding.dart';
 import '../features/authentication/binding/otp_screen_binding.dart';
 import '../features/authentication/binding/setting_binding.dart';
@@ -49,9 +48,10 @@ var appRoutes = [
     binding: RegisterScreenBinding(),
   ),
   GetPage(
-      name: RoutesName.otp,
-      page: () => OtpScreen(),
-      binding: OtpScreenBinding()),
+    name: RoutesName.otp,
+    page: () => OtpScreen(),
+    binding: OtpScreenBinding(),
+  ),
   GetPage(
     name: RoutesName.chat,
     page: () => const ChatScreen(),

@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:pisa/features/authentication/localization/settings_localization.dart';
 import 'package:pisa/features/search_screen/localization/search_localization.dart';
 import 'package:pisa/translations/pisa_localization.dart';
+import 'package:pisa/controller/chat_localization.dart';
 
 import '../features/bottom_nav/localization/bottom_localization.dart';
 import '../features/details/localization/detail_localization.dart';
@@ -24,6 +25,7 @@ class PISATranslations extends Translations {
     ItemCardLocalization(),
     TileLocalization(),
     NotificationLocalization(),
+    ChatLocalization(),
   ];
 
   @override
