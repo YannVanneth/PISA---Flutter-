@@ -56,14 +56,19 @@ class DetailScreenController extends GetxController {
     update();
   }
 
-  void handleUserReplySent(int index, CommentModel comment) {
+  void handleUserReplySent(int index, CommentModel comment) async {
     if (isReplying.value) {
       commentList[index].replies.add(comment);
-      commentController.value.text = '';
       isReplying.value = false;
     } else {
       commentList.add(comment);
+
+      await PisaServer().dio.post(
+          '${PisaServer().baseURL}/v1/comment/handleComment',
+          data: comment.toJson());
     }
+
+    commentController.value.text = '';
     update();
   }
 

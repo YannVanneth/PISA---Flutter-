@@ -159,7 +159,7 @@ class _NestedCommentsWidgetState extends State<NestedCommentsWidget> {
                         children: [
                           // Timestamp
                           Text(
-                            _formatTimestamp(widget.comment.timestamp),
+                            _formatTimestamp(widget.comment.timestamp!),
                             style: TextStyle(
                               color: Colors.grey[600],
                               fontSize: 12,
