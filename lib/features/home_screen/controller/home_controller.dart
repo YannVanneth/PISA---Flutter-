@@ -1,5 +1,10 @@
 import 'package:get/get.dart';
+import 'package:pisa/features/home_screen/model/recipe_model.dart';
 import 'package:pisa/features/notification/controller/notification_controller.dart';
+
+import '../../../core/constants/pisa_server.dart';
+import '../../../routes/app_routes.dart';
+import '../model/user_model.dart';
 
 class HomeController extends GetxController {
   var imgurl =
@@ -8,11 +13,26 @@ class HomeController extends GetxController {
   var title = "ឆាឡុកឡាក់".obs;
   final greeting = "អរុណសួស្តី".obs;
   final unReadNotification = 0.obs;
+  final List<RecipeModel> popularRecipes = <RecipeModel>[].obs;
+  late UserModel account;
 
   @override
   void onInit() {
     super.onInit();
     greetingTime();
+    loadPopular();
+  }
+
+  Future<void> loadPopular() async {
+    final response =
+        await PisaServer().dio.get('${PisaServer().baseURL}/v1/recipes');
+    if (response.statusCode == 200) {
+      final data = List<RecipeModel>.from(
+          response.data.map((x) => RecipeModel.fromJson(x)));
+
+      popularRecipes.addAll(data);
+    }
+    update();
   }
 
   Future<void> updateUnReadNotification() async {
@@ -31,5 +51,12 @@ class HomeController extends GetxController {
     } else {
       greeting('HomeScreen_Good_Night'.tr);
     }
+  }
+
+  void navigateToDetail(RecipeModel recipe) {
+    Get.toNamed(RoutesName.details, arguments: {
+      'recipe': recipe.toJson(),
+      'account': account.toJson(),
+    });
   }
 }

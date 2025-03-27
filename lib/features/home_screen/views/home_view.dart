@@ -6,7 +6,6 @@ import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:m3_carousel/m3_carousel.dart';
 import 'package:pisa/core/constants/pisa_styles.dart';
-import 'package:pisa/features/details/view/detail_screen.dart' as detail;
 import 'package:pisa/features/notification/controller/notification_controller.dart';
 import 'package:pisa/features/search_screen/search_screen.dart';
 import 'package:pisa/routes/app_routes.dart';
@@ -26,6 +25,9 @@ class HomeView extends GetView<HomeController> {
     controller.greetingTime();
     return GetBuilder(
       init: controller,
+      initState: (state) {
+        state.controller?.account = account;
+      },
       builder: (_) => Scaffold(
         backgroundColor: isDarkMode ? Colors.black : AppColor.secondaryColor,
         body: Container(
@@ -284,7 +286,10 @@ class HomeView extends GetView<HomeController> {
       );
     }
 
-    Widget listCard() {
+    Widget listCard(
+        {required String imageURL,
+        required String title,
+        required String duration}) {
       return Bounceable(
         onTap: () => Get.toNamed(RoutesName.details),
         child: Container(
@@ -308,7 +313,7 @@ class HomeView extends GetView<HomeController> {
                 Expanded(
                   flex: 3,
                   child: CachedNetworkImage(
-                    imageUrl: carousel[0],
+                    imageUrl: imageURL,
                     fit: BoxFit.cover,
                   ),
                 ),
@@ -322,7 +327,7 @@ class HomeView extends GetView<HomeController> {
                       spacing: 5,
                       children: [
                         Text(
-                          "ម្ជូរសាច់គោ",
+                          title,
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w500,
@@ -341,7 +346,7 @@ class HomeView extends GetView<HomeController> {
                               size: 14,
                             ),
                             Text(
-                              " 10 នាទី",
+                              " $duration នាទី",
                               style: TextStyle(
                                 color: isDarkMode
                                     ? Colors.grey.shade400
@@ -442,15 +447,22 @@ class HomeView extends GetView<HomeController> {
           SizedBox(
             height: 200,
             child: ListView.separated(
-              itemCount: 10,
-              scrollDirection: Axis.horizontal,
-              separatorBuilder: (context, index) => SizedBox(
-                width: 15,
-              ),
-              itemBuilder: (context, index) => Bounceable(
-                  onTap: () => Get.to(detail.DetailScreen()),
-                  child: listCard()),
-            ),
+                itemCount: controller.popularRecipes.length,
+                scrollDirection: Axis.horizontal,
+                separatorBuilder: (context, index) => SizedBox(
+                      width: 15,
+                    ),
+                itemBuilder: (context, index) {
+                  final item = controller.popularRecipes[index];
+
+                  return Bounceable(
+                    onTap: () => controller.navigateToDetail(item),
+                    child: listCard(
+                        title: item.recipesTitleEn,
+                        duration: item.recipesDuration,
+                        imageURL: item.recipesImageUrl.first),
+                  );
+                }),
           ),
         ],
       );
@@ -572,7 +584,12 @@ class HomeView extends GetView<HomeController> {
               Row(
                 spacing: 15,
                 children: [
-                  for (var i in List.generate(10, (index) => index)) listCard(),
+                  for (var i in List.generate(10, (index) => index))
+                    listCard(
+                        duration: "10",
+                        title: "Apple",
+                        imageURL:
+                            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUaoato1UHQO1tmi4gYZzm4aH3QDNneQKZMQ&s")
                 ],
               )
 
