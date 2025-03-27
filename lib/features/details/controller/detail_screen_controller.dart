@@ -2,6 +2,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:pisa/core/constants/pisa_server.dart';
 
+import '../../home_screen/model/recipe_model.dart';
+import '../../home_screen/model/user_model.dart';
 import '../model/comment_model.dart';
 
 class DetailScreenController extends GetxController {
@@ -11,11 +13,17 @@ class DetailScreenController extends GetxController {
   final commentController = TextEditingController().obs;
   final isReplying = false.obs;
   final index = 0.obs;
+  late final RecipeModel recipe;
+  late final UserModel account;
 
   @override
   void onInit() {
     loadComments();
     super.onInit();
+    recipe =
+        RecipeModel.fromJson(Get.arguments['recipe'] as Map<String, dynamic>);
+    account =
+        UserModel.fromJson(Get.arguments['account'] as Map<String, dynamic>);
   }
 
   void toggleExpanded() {
