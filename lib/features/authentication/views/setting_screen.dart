@@ -176,14 +176,14 @@ class SettingsScreen extends GetView<SettingScreenController> {
                       },
                     )),
 
-                // Information tile
+                // About Us tile
                 Tile(
-                  title: 'change_info'.tr,
+                  title: 'about_us'.tr,
                   icon: Icons.info_outline_rounded,
                   onTap: () {
                     // Handle change information action
                     Get.snackbar(
-                      'change_info'.tr,
+                      'about_us'.tr,
                       'Feature coming soon!',
                       snackPosition: SnackPosition.BOTTOM,
                     );

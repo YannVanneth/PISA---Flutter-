@@ -22,7 +22,6 @@ class PISAapp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.find<PISAappController>();
     final themeController = Get.find<ThemeController>();
 
     return Obx(
