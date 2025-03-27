@@ -812,6 +812,8 @@ Widget commentWidget(
                   onPressed: () => detailController.handleUserReplySent(
                     index,
                     CommentModel(
+                      recipeId: 1,
+                      userProfileId: 1,
                       id: 1,
                       username: "Yann Vanneth",
                       profileImageUrl:
