@@ -20,6 +20,7 @@ class DetailScreenController extends GetxController {
   void onInit() {
     loadComments();
     super.onInit();
+
     recipe =
         RecipeModel.fromJson(Get.arguments['recipe'] as Map<String, dynamic>);
     account =

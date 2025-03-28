@@ -26,7 +26,9 @@ class DetailScreen extends GetView<DetailScreenController> {
     return GetBuilder(
       init: controller,
       builder: (_) {
-        var buildCarousel = _buildCarousel();
+        var buildCarousel = _buildCarousel(
+          controller: controller,
+        );
         return appController.isConnected.value
             ? Scaffold(
                 resizeToAvoidBottomInset: true,
@@ -68,6 +70,9 @@ class DetailScreen extends GetView<DetailScreenController> {
                           ),
                           SliverToBoxAdapter(
                             child: _detailContents(
+                              title: controller.recipe.recipesTitleEn,
+                              description:
+                                  controller.recipe.recipesDescriptionEn,
                               isExpanded: controller.isExpanded,
                               controller: controller,
                             ),
@@ -183,19 +188,12 @@ class DetailScreen extends GetView<DetailScreenController> {
   }
 }
 
-class TreeNode {
-  final Widget content;
-  final List<TreeNode> children;
-
-  TreeNode({required this.content, this.children = const []});
-}
-
-Widget _buildCarousel() {
+Widget _buildCarousel({required DetailScreenController controller}) {
   return Column(
     children: [
       Expanded(
         child: InfiniteCarousel.builder(
-          itemCount: 4,
+          itemCount: controller.recipe.recipesImageUrl.length,
           itemExtent: Get.width * 0.95,
           center: true,
           anchor: 0.9,
@@ -205,9 +203,10 @@ Widget _buildCarousel() {
           loop: true,
           physics: const AlwaysScrollableScrollPhysics(),
           itemBuilder: (context, itemIndex, realIndex) {
+            final item = controller.recipe.recipesImageUrl[itemIndex];
             return KeyedSubtree(
               key: ValueKey(realIndex),
-              child: _carouselCartItem(child: _detailFigures()),
+              child: _carouselCartItem(child: _detailFigures(), imageURL: item),
             );
           },
         ),
@@ -216,13 +215,12 @@ Widget _buildCarousel() {
   );
 }
 
-Widget _carouselCartItem({required Widget? child}) {
+Widget _carouselCartItem({required Widget? child, required String imageURL}) {
   return Container(
     width: Get.width,
     margin: EdgeInsets.symmetric(horizontal: 16),
     decoration: BoxDecoration(
-      image: DecorationImage(
-          image: NetworkImage(dataURL[0]['food-01']), fit: BoxFit.cover),
+      image: DecorationImage(image: NetworkImage(imageURL), fit: BoxFit.cover),
       borderRadius: BorderRadius.all(Radius.circular(8)),
     ),
     child: Center(
@@ -239,9 +237,8 @@ Widget _detailFigures() {
 }
 
 Widget _detailContents({
-  String title = "បុកកាពិត្រីផ្លាធូ",
-  String description =
-      "ម្ហូបបុកកាពិត្រីផ្លាធូមានចំណុចពិសេសជាច្រើនដែលធ្វើឱ្យវាមានរសជាតិឆ្ងាញ់ និងទាក់ទាញ​​ មានរសជាតិផ្អែម ប្រៃ ហឹរ និងជូរ ដែលរួមបញ្ចូលគ្នាយ៉ាងចុះសម្រុង។ រសជាតិនេះបានមកពីគ្រឿងផ្សំដូចជា កាពិ ខ្ទឹមស ម្ទេស ស្ករស ទឹកត្រី និងក្រូចឆ្មារ។ ម្ហូបបុកកាពិត្រីផ្លាធូមានចំណុចពិសេសជាច្រើនដែលធ្វើឱ្យវាមានរសជាតិឆ្ងាញ់ និងទាក់ទាញ​​ មានរសជាតិផ្អែម ប្រៃ ហឹរ និងជូរ ដែលរួមបញ្ចូលគ្នាយ៉ាងចុះសម្រុង។ រសជាតិនេះបានមកពីគ្រឿងផ្សំដូចជា កាពិ ខ្ទឹមស ម្ទេស ស្ករស ទឹកត្រី និងក្រូចឆ្មារ។",
+  required String title,
+  required String description,
   double ratingValue = 3.5,
   bool isExpanded = false,
   required DetailScreenController controller,
@@ -318,7 +315,7 @@ Widget _detailContents({
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
                     color: pisa_styles.AppColor.secondaryColor),
-                trimLength: Get.locale == Language.english.lang ? 140 : 160),
+                trimLength: Get.locale == Language.english.lang ? 90 : 160),
           ),
         );
       }
@@ -353,8 +350,8 @@ Widget _detailContents({
                   ),
                 ),
                 Positioned(
-                  bottom: -10,
-                  left: 20,
+                  bottom: -20,
+                  left: 0,
                   child: Container(
                     padding: EdgeInsets.symmetric(horizontal: 3, vertical: 1),
                     decoration: BoxDecoration(
@@ -370,6 +367,7 @@ Widget _detailContents({
                     ),
                     child: Text(
                       name,
+                      softWrap: true,
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         color: Get.theme.textTheme.bodyLarge?.color,
@@ -427,49 +425,53 @@ Widget _detailContents({
                     iconSize: 24,
                     timelinePosition: TimelinePosition.start,
                   ),
-                  markerBuilder: (context, index) => Marker(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            "Step \\${index + 1}",
-                            style: TextStyle(
-                                color: Theme.of(context)
-                                    .textTheme
-                                    .bodyLarge
-                                    ?.color),
-                          ),
-                          SizedBox(
-                            width: Get.width * 0.68,
-                            child: Text(
-                              "ត្រីផ្លាធូ យកចេញក្បាល និងពោះ រួចលាងទឹកឱ្យស្អាត។ អាចចំហុយ ឬអាំងត្រីឱ្យឆ្អិន។ ខ្ទឹមស និងម្ទេសចិញ្ច្រាំឱ្យម៉ត់។​ យកកាពិទៅអាំង ឬដុតឱ្យមានក្លិនឈ្ងុយ។ ក្នុងចានធំមួយ ដាក់កាពិ ខ្ទឹមស ម្ទេស ស្ករស ទឹកត្រី និងទឹកក្រូចឆ្មារ រួចកូរឱ្យសព្វចូលគ្នា។ ភ្លក្សរសជាតិ និងកែសម្រួលតាមចំណូលចិត្ត។ ដាក់ត្រីផ្លាធូដែលបានចំហុយ ឬអាំងរួចចូលក្នុងចានទឹកជ្រលក់ រួចលាយថ្នមៗដើម្បីកុំឱ្យត្រីបែក។ ",
+                  markerBuilder: (context, index) {
+                    // final item = controller.recipe.instructions[index];
+
+                    return Marker(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "Step ${index + 1}",
                               style: TextStyle(
                                   color: Theme.of(context)
                                       .textTheme
                                       .bodyLarge
                                       ?.color),
                             ),
-                          ),
-                        ],
+                            SizedBox(
+                              width: Get.width * 0.68,
+                              child: Text(
+                                "ត្រីផ្លាធូ យកចេញក្បាល និងពោះ រួចលាងទឹកឱ្យស្អាត។ អាចចំហុយ ឬអាំងត្រីឱ្យឆ្អិន។ ខ្ទឹមស និងម្ទេសចិញ្ច្រាំឱ្យម៉ត់។​ យកកាពិទៅអាំង ឬដុតឱ្យមានក្លិនឈ្ងុយ។ ក្នុងចានធំមួយ ដាក់កាពិ ខ្ទឹមស ម្ទេស ស្ករស ទឹកត្រី និងទឹកក្រូចឆ្មារ រួចកូរឱ្យសព្វចូលគ្នា។ ភ្លក្សរសជាតិ និងកែសម្រួលតាមចំណូលចិត្ត។ ដាក់ត្រីផ្លាធូដែលបានចំហុយ ឬអាំងរួចចូលក្នុងចានទឹកជ្រលក់ រួចលាយថ្នមៗដើម្បីកុំឱ្យត្រីបែក។ ",
+                                style: TextStyle(
+                                    color: Theme.of(context)
+                                        .textTheme
+                                        .bodyLarge
+                                        ?.color),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    icon: Container(
-                      height: 42,
-                      width: 42,
-                      decoration: BoxDecoration(
-                        color: Colors.green,
-                        borderRadius: BorderRadius.circular(3),
+                      icon: Container(
+                        height: 42,
+                        width: 42,
+                        decoration: BoxDecoration(
+                          color: Colors.green,
+                          borderRadius: BorderRadius.circular(3),
+                        ),
+                        child: Icon(
+                          Icons.person,
+                          size: 20,
+                          color: Colors.white,
+                        ),
                       ),
-                      child: Icon(
-                        Icons.person,
-                        size: 20,
-                        color: Colors.white,
-                      ),
-                    ),
-                    position: MarkerPosition.left,
-                  ),
+                      position: MarkerPosition.left,
+                    );
+                  },
                 ),
               ],
             )
@@ -506,17 +508,20 @@ Widget _detailContents({
             LayoutGrid(
               columnSizes: [1.fr, 1.fr],
               rowSizes: [
-                for (int i = 0; i < (ingredientsData.length / 2); i++) auto
+                for (int i = 0;
+                    i < (controller.recipe.ingredients.length / 2);
+                    i++)
+                  auto
               ],
               rowGap: 30,
               gridFit: GridFit.expand,
               children: [
-                ...ingredientsData.map(
+                ...controller.recipe.ingredients.map(
                   (data) => ingredientsItem(
-                    imageURL: data['ImageURL'],
-                    name: data['name'],
-                    quantity: data['quantity'],
-                    unit: data['unit'],
+                    imageURL: data.ingredientsImageUrl,
+                    name: data.ingredientsNameEn,
+                    quantity: data.ingredientsQuantity.toString(),
+                    unit: data.ingredientsUnitEN,
                   ),
                 )
               ],
@@ -768,7 +773,8 @@ Widget commentWidget(
                   shape: BoxShape.circle,
                   color: Colors.grey[300],
                   image: DecorationImage(
-                    image: NetworkImage('https://i.pravatar.cc/150'),
+                    image: NetworkImage(
+                        detailController.account.imageURL.toString()),
                     fit: BoxFit.cover,
                   ),
                 ),
@@ -812,12 +818,11 @@ Widget commentWidget(
                   onPressed: () => detailController.handleUserReplySent(
                     index,
                     CommentModel(
-                      recipeId: 1,
-                      userProfileId: 1,
-                      id: 1,
-                      username: "Yann Vanneth",
+                      recipeId: detailController.recipe.recipesId,
+                      userProfileId: detailController.account.userProfileId!,
+                      username: detailController.account.firstName.toString(),
                       profileImageUrl:
-                          "https://images.unsplash.com/photo-1552058544-f2b08422138a",
+                          detailController.account.imageURL.toString(),
                       text: detailController.commentController.value.text,
                       timestamp: DateTime.now(),
                     ),
@@ -831,41 +836,3 @@ Widget commentWidget(
     ),
   );
 }
-
-List<Map<String, dynamic>> dataURL = [
-  {
-    "food-01":
-        "https://i.pinimg.com/736x/81/8f/13/818f139c8adae48b010d9e5202348289.jpg"
-  }
-];
-
-List<Map<String, dynamic>> ingredientsData = [
-  {
-    "ImageURL":
-        "https://lh3.googleusercontent.com/fife/ALs6j_GM9OT9Mq6IW_ea-ZMBD2aaR9rGYh4WZXsrb4e8xPOMWqyIU4EaiAI6xsPO8N3KWm6TEg_Dverza49aT6o82TWp8aur9BwoxqPLp6_qFtUXMC_V_SAnK9j2HO2Ezvya-HK-0yrG-x_DSCwTN9aWVLUpWoAdorqsGJjE4tnM6ZhyVw5KWalSQcKczT41-FlfuRFMLfG08TxMRyJ19EcFbkevoT3w1iCMXpoMQXysdQZsp2YzUgYl5OkTyWLSIgCNLH7X2csSCAmNodMeyVIkAVkk4kettE0lBgNqaWogUR-Wk-S-Ohx7kO8jYLAZsqjtsMSVDyuG2-fXL4UGMDo_OARFlWZ_vP3TB0zzVLFxqAqKFjaxBcK3ZJMWfHGSbZRczkxFqhdi9lpBJWApYjv9D-1yQqJlgfbIuiz4Fwhs_YoEjvhXa83n4Hrl0fuTXLwLqVYlseGstEXtYhfYsNEGYW7p7omOONGjgz2pMsf0U0BMmsI6uxMreR8-SfAXUjAfIx9LF9QI8gXetJ7QfZXzsrUDcupfaRfrOJ83Y1WwKa7b3fJ6LuLpN-WJvdNC6HloIqy5w3AxvwO5hrwkUvnu9nW3yCV1vs7dUY7hP6uzL-X3BwrvVDKOZDk4AcDs-N5Xy0PPsJs7B8H02EhjYvyXAnMqTHdU9LByRNrxMo3EC37Fqzru_fcUb0a3LgiY0JUC_ZzKhfPFI4h0rX2grh2xIGfVgXYMnJo8JVAc3TYRQslyFJHWf12UW8J3YaKprr8TeTK63smpDZRk9I-wmxsbKwV5W3uUOJcEsPk3M3DsroopeCKNFA-nrF-XShSeP8hBOy-McgoNoAj8tsozmJRwRpiWIYIf3Cl8GFeBNpyR6HeQkHcEp-vOV97_iUnw1WiVj8avk2W6ORnpVjJQbWmq91E9FA1AxzJ6Vzj-RNYXcB-gGDJwtYzS2LbV5PXdGcbTnn6tsls2g7JI-IyjwSsxVYWJXkns3RWV5zOtHzmvez7BH5DsGEak0gUJfUEwCe0oCWnLPzpjmfRDDOpP3JWv0zg0LwBDCghe6QRGPsf9lSsf01JFA3NyMbe-NUGJb69OPUIr2zDjDwZ5V9gk0LHaQx7nTG0Qaz50VJk8kSJH40U47GcpKt_-sJbW4M1ayhlHb5JxJWfvR0bGzlFM_yQO2VADYVi5C54m9CFbeQTf5pVgQ_A4JjX0TVvnmCOPLowqZ9HMZ7SF0lVAH7dqTd0pavrDm8Q33eqLUKjoMMP1GhHuSgTvN4RNQvN2NfHBnLWoORAaAdttzpRU_EX-v3-ZAuop2WA9q9Ib24DtaXmqO66v5pMPn6iIUW6vgiF7nl2puDMdhL80R4MAkQM1PmpNHHPUetsNBcBabWYDPW8DEXAdwUyTIs3FTrpDyT7ek4ryr2kuIZPXTl28GBMFkLGujPcCbcG6Si5ZKDDV4w5fLp4p6UUBfPqDo2qPjCta0CiovSQfftL5F8t0aoEsyRFLu_jhfZCztyvm4jJT8gWJnj9bxiR9myL-fmtXGxv2hsOHdT0PFYT69FDxSbRdU60TS9LfDBwm8h0v4xjb410t5V5P9mSnlFp2q20Bg4CtG9IoNQZV-U14aLPMpd_yarPi8wCQzIz77ZbBiTgkKuZeOlGH9mqmTXJgVmUhYaycUsC_X71kztJz_LS_UrhhyHmQxXs-Aw=w1920-h991",
-    "name": "ត្រីផ្លាធូ",
-    "quantity": "៣-៤",
-    "unit": "ក្បាល",
-  },
-  {
-    "ImageURL":
-        "https://lh3.googleusercontent.com/fife/ALs6j_GM9OT9Mq6IW_ea-ZMBD2aaR9rGYh4WZXsrb4e8xPOMWqyIU4EaiAI6xsPO8N3KWm6TEg_Dverza49aT6o82TWp8aur9BwoxqPLp6_qFtUXMC_V_SAnK9j2HO2Ezvya-HK-0yrG-x_DSCwTN9aWVLUpWoAdorqsGJjE4tnM6ZhyVw5KWalSQcKczT41-FlfuRFMLfG08TxMRyJ19EcFbkevoT3w1iCMXpoMQXysdQZsp2YzUgYl5OkTyWLSIgCNLH7X2csSCAmNodMeyVIkAVkk4kettE0lBgNqaWogUR-Wk-S-Ohx7kO8jYLAZsqjtsMSVDyuG2-fXL4UGMDo_OARFlWZ_vP3TB0zzVLFxqAqKFjaxBcK3ZJMWfHGSbZRczkxFqhdi9lpBJWApYjv9D-1yQqJlgfbIuiz4Fwhs_YoEjvhXa83n4Hrl0fuTXLwLqVYlseGstEXtYhfYsNEGYW7p7omOONGjgz2pMsf0U0BMmsI6uxMreR8-SfAXUjAfIx9LF9QI8gXetJ7QfZXzsrUDcupfaRfrOJ83Y1WwKa7b3fJ6LuLpN-WJvdNC6HloIqy5w3AxvwO5hrwkUvnu9nW3yCV1vs7dUY7hP6uzL-X3BwrvVDKOZDk4AcDs-N5Xy0PPsJs7B8H02EhjYvyXAnMqTHdU9LByRNrxMo3EC37Fqzru_fcUb0a3LgiY0JUC_ZzKhfPFI4h0rX2grh2xIGfVgXYMnJo8JVAc3TYRQslyFJHWf12UW8J3YaKprr8TeTK63smpDZRk9I-wmxsbKwV5W3uUOJcEsPk3M3DsroopeCKNFA-nrF-XShSeP8hBOy-McgoNoAj8tsozmJRwRpiWIYIf3Cl8GFeBNpyR6HeQkHcEp-vOV97_iUnw1WiVj8avk2W6ORnpVjJQbWmq91E9FA1AxzJ6Vzj-RNYXcB-gGDJwtYzS2LbV5PXdGcbTnn6tsls2g7JI-IyjwSsxVYWJXkns3RWV5zOtHzmvez7BH5DsGEak0gUJfUEwCe0oCWnLPzpjmfRDDOpP3JWv0zg0LwBDCghe6QRGPsf9lSsf01JFA3NyMbe-NUGJb69OPUIr2zDjDwZ5V9gk0LHaQx7nTG0Qaz50VJk8kSJH40U47GcpKt_-sJbW4M1ayhlHb5JxJWfvR0bGzlFM_yQO2VADYVi5C54m9CFbeQTf5pVgQ_A4JjX0TVvnmCOPLowqZ9HMZ7SF0lVAH7dqTd0pavrDm8Q33eqLUKjoMMP1GhHuSgTvN4RNQvN2NfHBnLWoORAaAdttzpRU_EX-v3-ZAuop2WA9q9Ib24DtaXmqO66v5pMPn6iIUW6vgiF7nl2puDMdhL80R4MAkQM1PmpNHHPUetsNBcBabWYDPW8DEXAdwUyTIs3FTrpDyT7ek4ryr2kuIZPXTl28GBMFkLGujPcCbcG6Si5ZKDDV4w5fLp4p6UUBfPqDo2qPjCta0CiovSQfftL5F8t0aoEsyRFLu_jhfZCztyvm4jJT8gWJnj9bxiR9myL-fmtXGxv2hsOHdT0PFYT69FDxSbRdU60TS9LfDBwm8h0v4xjb410t5V5P9mSnlFp2q20Bg4CtG9IoNQZV-U14aLPMpd_yarPi8wCQzIz77ZbBiTgkKuZeOlGH9mqmTXJgVmUhYaycUsC_X71kztJz_LS_UrhhyHmQxXs-Aw=w1920-h991",
-    "name": "ត្រីផ្លាធូ",
-    "quantity": "៣-៤",
-    "unit": "ក្បាល",
-  },
-  {
-    "ImageURL":
-        "https://lh3.googleusercontent.com/fife/ALs6j_GM9OT9Mq6IW_ea-ZMBD2aaR9rGYh4WZXsrb4e8xPOMWqyIU4EaiAI6xsPO8N3KWm6TEg_Dverza49aT6o82TWp8aur9BwoxqPLp6_qFtUXMC_V_SAnK9j2HO2Ezvya-HK-0yrG-x_DSCwTN9aWVLUpWoAdorqsGJjE4tnM6ZhyVw5KWalSQcKczT41-FlfuRFMLfG08TxMRyJ19EcFbkevoT3w1iCMXpoMQXysdQZsp2YzUgYl5OkTyWLSIgCNLH7X2csSCAmNodMeyVIkAVkk4kettE0lBgNqaWogUR-Wk-S-Ohx7kO8jYLAZsqjtsMSVDyuG2-fXL4UGMDo_OARFlWZ_vP3TB0zzVLFxqAqKFjaxBcK3ZJMWfHGSbZRczkxFqhdi9lpBJWApYjv9D-1yQqJlgfbIuiz4Fwhs_YoEjvhXa83n4Hrl0fuTXLwLqVYlseGstEXtYhfYsNEGYW7p7omOONGjgz2pMsf0U0BMmsI6uxMreR8-SfAXUjAfIx9LF9QI8gXetJ7QfZXzsrUDcupfaRfrOJ83Y1WwKa7b3fJ6LuLpN-WJvdNC6HloIqy5w3AxvwO5hrwkUvnu9nW3yCV1vs7dUY7hP6uzL-X3BwrvVDKOZDk4AcDs-N5Xy0PPsJs7B8H02EhjYvyXAnMqTHdU9LByRNrxMo3EC37Fqzru_fcUb0a3LgiY0JUC_ZzKhfPFI4h0rX2grh2xIGfVgXYMnJo8JVAc3TYRQslyFJHWf12UW8J3YaKprr8TeTK63smpDZRk9I-wmxsbKwV5W3uUOJcEsPk3M3DsroopeCKNFA-nrF-XShSeP8hBOy-McgoNoAj8tsozmJRwRpiWIYIf3Cl8GFeBNpyR6HeQkHcEp-vOV97_iUnw1WiVj8avk2W6ORnpVjJQbWmq91E9FA1AxzJ6Vzj-RNYXcB-gGDJwtYzS2LbV5PXdGcbTnn6tsls2g7JI-IyjwSsxVYWJXkns3RWV5zOtHzmvez7BH5DsGEak0gUJfUEwCe0oCWnLPzpjmfRDDOpP3JWv0zg0LwBDCghe6QRGPsf9lSsf01JFA3NyMbe-NUGJb69OPUIr2zDjDwZ5V9gk0LHaQx7nTG0Qaz50VJk8kSJH40U47GcpKt_-sJbW4M1ayhlHb5JxJWfvR0bGzlFM_yQO2VADYVi5C54m9CFbeQTf5pVgQ_A4JjX0TVvnmCOPLowqZ9HMZ7SF0lVAH7dqTd0pavrDm8Q33eqLUKjoMMP1GhHuSgTvN4RNQvN2NfHBnLWoORAaAdttzpRU_EX-v3-ZAuop2WA9q9Ib24DtaXmqO66v5pMPn6iIUW6vgiF7nl2puDMdhL80R4MAkQM1PmpNHHPUetsNBcBabWYDPW8DEXAdwUyTIs3FTrpDyT7ek4ryr2kuIZPXTl28GBMFkLGujPcCbcG6Si5ZKDDV4w5fLp4p6UUBfPqDo2qPjCta0CiovSQfftL5F8t0aoEsyRFLu_jhfZCztyvm4jJT8gWJnj9bxiR9myL-fmtXGxv2hsOHdT0PFYT69FDxSbRdU60TS9LfDBwm8h0v4xjb410t5V5P9mSnlFp2q20Bg4CtG9IoNQZV-U14aLPMpd_yarPi8wCQzIz77ZbBiTgkKuZeOlGH9mqmTXJgVmUhYaycUsC_X71kztJz_LS_UrhhyHmQxXs-Aw=w1920-h991",
-    "name": "ត្រីផ្លាធូ",
-    "quantity": "៣-៤",
-    "unit": "ក្បាល",
-  },
-  {
-    "ImageURL":
-        "https://lh3.googleusercontent.com/fife/ALs6j_GM9OT9Mq6IW_ea-ZMBD2aaR9rGYh4WZXsrb4e8xPOMWqyIU4EaiAI6xsPO8N3KWm6TEg_Dverza49aT6o82TWp8aur9BwoxqPLp6_qFtUXMC_V_SAnK9j2HO2Ezvya-HK-0yrG-x_DSCwTN9aWVLUpWoAdorqsGJjE4tnM6ZhyVw5KWalSQcKczT41-FlfuRFMLfG08TxMRyJ19EcFbkevoT3w1iCMXpoMQXysdQZsp2YzUgYl5OkTyWLSIgCNLH7X2csSCAmNodMeyVIkAVkk4kettE0lBgNqaWogUR-Wk-S-Ohx7kO8jYLAZsqjtsMSVDyuG2-fXL4UGMDo_OARFlWZ_vP3TB0zzVLFxqAqKFjaxBcK3ZJMWfHGSbZRczkxFqhdi9lpBJWApYjv9D-1yQqJlgfbIuiz4Fwhs_YoEjvhXa83n4Hrl0fuTXLwLqVYlseGstEXtYhfYsNEGYW7p7omOONGjgz2pMsf0U0BMmsI6uxMreR8-SfAXUjAfIx9LF9QI8gXetJ7QfZXzsrUDcupfaRfrOJ83Y1WwKa7b3fJ6LuLpN-WJvdNC6HloIqy5w3AxvwO5hrwkUvnu9nW3yCV1vs7dUY7hP6uzL-X3BwrvVDKOZDk4AcDs-N5Xy0PPsJs7B8H02EhjYvyXAnMqTHdU9LByRNrxMo3EC37Fqzru_fcUb0a3LgiY0JUC_ZzKhfPFI4h0rX2grh2xIGfVgXYMnJo8JVAc3TYRQslyFJHWf12UW8J3YaKprr8TeTK63smpDZRk9I-wmxsbKwV5W3uUOJcEsPk3M3DsroopeCKNFA-nrF-XShSeP8hBOy-McgoNoAj8tsozmJRwRpiWIYIf3Cl8GFeBNpyR6HeQkHcEp-vOV97_iUnw1WiVj8avk2W6ORnpVjJQbWmq91E9FA1AxzJ6Vzj-RNYXcB-gGDJwtYzS2LbV5PXdGcbTnn6tsls2g7JI-IyjwSsxVYWJXkns3RWV5zOtHzmvez7BH5DsGEak0gUJfUEwCe0oCWnLPzpjmfRDDOpP3JWv0zg0LwBDCghe6QRGPsf9lSsf01JFA3NyMbe-NUGJb69OPUIr2zDjDwZ5V9gk0LHaQx7nTG0Qaz50VJk8kSJH40U47GcpKt_-sJbW4M1ayhlHb5JxJWfvR0bGzlFM_yQO2VADYVi5C54m9CFbeQTf5pVgQ_A4JjX0TVvnmCOPLowqZ9HMZ7SF0lVAH7dqTd0pavrDm8Q33eqLUKjoMMP1GhHuSgTvN4RNQvN2NfHBnLWoORAaAdttzpRU_EX-v3-ZAuop2WA9q9Ib24DtaXmqO66v5pMPn6iIUW6vgiF7nl2puDMdhL80R4MAkQM1PmpNHHPUetsNBcBabWYDPW8DEXAdwUyTIs3FTrpDyT7ek4ryr2kuIZPXTl28GBMFkLGujPcCbcG6Si5ZKDDV4w5fLp4p6UUBfPqDo2qPjCta0CiovSQfftL5F8t0aoEsyRFLu_jhfZCztyvm4jJT8gWJnj9bxiR9myL-fmtXGxv2hsOHdT0PFYT69FDxSbRdU60TS9LfDBwm8h0v4xjb410t5V5P9mSnlFp2q20Bg4CtG9IoNQZV-U14aLPMpd_yarPi8wCQzIz77ZbBiTgkKuZeOlGH9mqmTXJgVmUhYaycUsC_X71kztJz_LS_UrhhyHmQxXs-Aw=w1920-h991",
-    "name": "ត្រីផ្លាធូ",
-    "quantity": "៣-៤",
-    "unit": "ក្បាល",
-  }
-];

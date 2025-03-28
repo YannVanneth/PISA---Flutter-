@@ -13,6 +13,7 @@ import 'package:pisa/widgets/pisa_food_item_card.dart';
 import 'package:soft_edge_blur/soft_edge_blur.dart';
 
 import '../controller/home_controller.dart';
+import '../model/recipe_model.dart';
 import '../model/user_model.dart';
 
 class HomeView extends GetView<HomeController> {
@@ -25,9 +26,6 @@ class HomeView extends GetView<HomeController> {
     controller.greetingTime();
     return GetBuilder(
       init: controller,
-      initState: (state) {
-        state.controller?.account = account;
-      },
       builder: (_) => Scaffold(
         backgroundColor: isDarkMode ? Colors.black : AppColor.secondaryColor,
         body: Container(
@@ -289,9 +287,10 @@ class HomeView extends GetView<HomeController> {
     Widget listCard(
         {required String imageURL,
         required String title,
-        required String duration}) {
+        required String duration,
+        required RecipeModel recipe}) {
       return Bounceable(
-        onTap: () => Get.toNamed(RoutesName.details),
+        onTap: () => controller.navigateToDetail(recipe, account),
         child: Container(
           clipBehavior: Clip.hardEdge,
           decoration: BoxDecoration(
@@ -328,6 +327,8 @@ class HomeView extends GetView<HomeController> {
                       children: [
                         Text(
                           title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w500,
@@ -456,8 +457,9 @@ class HomeView extends GetView<HomeController> {
                   final item = controller.popularRecipes[index];
 
                   return Bounceable(
-                    onTap: () => controller.navigateToDetail(item),
+                    onTap: () => controller.navigateToDetail(item, account),
                     child: listCard(
+                        recipe: item,
                         title: item.recipesTitleEn,
                         duration: item.recipesDuration,
                         imageURL: item.recipesImageUrl.first),
@@ -584,12 +586,13 @@ class HomeView extends GetView<HomeController> {
               Row(
                 spacing: 15,
                 children: [
-                  for (var i in List.generate(10, (index) => index))
-                    listCard(
-                        duration: "10",
-                        title: "Apple",
-                        imageURL:
-                            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUaoato1UHQO1tmi4gYZzm4aH3QDNneQKZMQ&s")
+                  // for (var i in List.generate(10, (index) => index))
+                  //   listCard(
+                  //      recipe: ,
+                  //       duration: "10",
+                  //       title: "Apple",
+                  //       imageURL:
+                  //           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUaoato1UHQO1tmi4gYZzm4aH3QDNneQKZMQ&s")
                 ],
               )
 

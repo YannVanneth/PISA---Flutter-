@@ -33,7 +33,7 @@ class UserModel {
     userProfileId = json['user_profile_id'];
     firstName = json['first_name'];
     lastName = json['last_name'];
-    imageURL = json['imageURL'];
+    imageURL = json['image_url'];
     email = json['email'];
     phoneNumber = json['phone_number'];
     isVerified = json['is_verified'] == 0 ? false : true;
@@ -50,7 +50,7 @@ class UserModel {
       'user_profile_id': userProfileId,
       'first_name': firstName,
       'last_name': lastName,
-      'imageURL': imageURL,
+      'image_url': imageURL,
       'email': email,
       'phone_number': phoneNumber,
       'is_verified': isVerified,
