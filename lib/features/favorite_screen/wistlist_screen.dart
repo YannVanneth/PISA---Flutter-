@@ -5,14 +5,14 @@ import 'package:pisa/widgets/pisa_food_item_card.dart';
 
 import 'controller/wistlist_controller.dart';
 
-class WistlistScreen extends StatefulWidget {
-  const WistlistScreen({super.key});
+class FavoriteScreen extends StatefulWidget {
+  const FavoriteScreen({super.key});
 
   @override
-  State<WistlistScreen> createState() => _WistlistScreenState();
+  State<FavoriteScreen> createState() => _WistlistScreenState();
 }
 
-class _WistlistScreenState extends State<WistlistScreen> {
+class _WistlistScreenState extends State<FavoriteScreen> {
   @override
   Widget build(BuildContext context) {
     return GetX(
