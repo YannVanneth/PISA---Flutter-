@@ -14,7 +14,6 @@ class HomeController extends GetxController {
   final greeting = "អរុណសួស្តី".obs;
   final unReadNotification = 0.obs;
   final List<RecipeModel> popularRecipes = <RecipeModel>[].obs;
-  late UserModel account;
 
   @override
   void onInit() {
@@ -53,7 +52,7 @@ class HomeController extends GetxController {
     }
   }
 
-  void navigateToDetail(RecipeModel recipe) {
+  void navigateToDetail(RecipeModel recipe, UserModel account) {
     Get.toNamed(RoutesName.details, arguments: {
       'recipe': recipe.toJson(),
       'account': account.toJson(),

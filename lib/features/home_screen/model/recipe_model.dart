@@ -14,6 +14,7 @@ class RecipeModel {
   final String recipesDuration;
   final int recipeCategoriesId;
   final List<IngredientsModel> ingredients;
+  // final List<>
 
   RecipeModel({
     required this.recipesId,
