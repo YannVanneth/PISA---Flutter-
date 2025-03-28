@@ -364,14 +364,6 @@ class _SearchScreenState extends State<SearchScreen> {
     final isDarkMode = brightness == Brightness.dark;
     var controller = Get.find<SearchDataController>();
     final isKhmer = PISATranslations.locale == Language.khmer.lang;
-    if (controller.ingredientList.isEmpty) {
-      await Get.dialog(
-        const Center(child: CircularProgressIndicator()),
-        barrierDismissible: false,
-      );
-      await controller.fetchIngredients();
-      if (Get.isDialogOpen!) Get.back();
-    }
     await FilterListDialog.display<IngredientModel>(
       context,
       listData: controller.ingredientList,
@@ -498,9 +490,6 @@ class _SearchScreenState extends State<SearchScreen> {
               onPressed: Get.back,
             ),
             child: Obx(() {
-              if(controller.categoryList.isEmpty){
-                return Center(child: CircularProgressIndicator());
-              }
               List<CategoryModel> choices = controller.categoryList.value;
               return Padding(
                 padding: const EdgeInsets.only(left: 16, right: 16, bottom: 70),
