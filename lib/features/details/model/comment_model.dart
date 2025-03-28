@@ -54,8 +54,7 @@ class CommentModel {
   Map<String, dynamic> toJson() {
     return {
       'users_comment_id': id,
-      // 'recipes_id': recipeId,
-      'recipes_id': 1,
+      'recipes_id': recipeId,
       'profile_id': userProfileId,
       'comment_content': text,
       'profile_image_url': profileImageUrl,

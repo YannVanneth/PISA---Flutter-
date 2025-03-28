@@ -16,6 +16,7 @@ import 'package:timeline_list/timeline_list.dart';
 
 import '../model/comment_model.dart';
 import '../widget/comment.dart';
+import '../widget/no_comment.dart';
 
 class DetailScreen extends GetView<DetailScreenController> {
   const DetailScreen({super.key});
@@ -106,62 +107,74 @@ class DetailScreen extends GetView<DetailScreenController> {
                               ),
                             ),
                           ),
-                          SliverList(
-                            delegate: SliverChildBuilderDelegate(
-                              (context, index) {
-                                if (index < 10) {
-                                  final comment = controller.commentList[index];
+                          controller.commentList.isNotEmpty
+                              ? SliverList(
+                                  delegate: SliverChildBuilderDelegate(
+                                    (context, index) {
+                                      if (index < 10) {
+                                        final comment =
+                                            controller.commentList[index];
 
-                                  return Container(
-                                    margin: EdgeInsets.symmetric(
-                                        vertical: 8, horizontal: 16),
-                                    padding: EdgeInsets.all(12),
-                                    decoration: BoxDecoration(
-                                      color: Get.theme.scaffoldBackgroundColor,
-                                      borderRadius: BorderRadius.circular(12),
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: Colors.black.withOpacity(0.05),
-                                          blurRadius: 5,
-                                          offset: Offset(0, 2),
-                                        ),
-                                      ],
-                                    ),
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        NestedCommentsWidget(
-                                          tag: "parent",
-                                          comment: CommentModel(
-                                              id: comment.id,
-                                              username: comment.username,
-                                              profileImageUrl:
-                                                  comment.profileImageUrl,
-                                              text: comment.text,
-                                              timestamp: comment.timestamp,
-                                              likes: 1500,
-                                              isLiked: true,
-                                              replies:
-                                                  comment.replies.isNotEmpty
-                                                      ? comment.replies
-                                                          .map(
-                                                            (e) => e,
-                                                          )
-                                                          .toList()
-                                                      : []),
-                                          onReply: () =>
-                                              controller.handleUserReply(index),
-                                        ),
-                                      ],
-                                    ),
-                                  );
-                                }
-                                return null;
-                              },
-                              childCount: controller.commentList.length,
-                            ),
-                          ),
+                                        return Container(
+                                          margin: EdgeInsets.symmetric(
+                                              vertical: 8, horizontal: 16),
+                                          padding: EdgeInsets.all(12),
+                                          decoration: BoxDecoration(
+                                            color: Get
+                                                .theme.scaffoldBackgroundColor,
+                                            borderRadius:
+                                                BorderRadius.circular(12),
+                                            boxShadow: [
+                                              BoxShadow(
+                                                color: Colors.black
+                                                    .withOpacity(0.05),
+                                                blurRadius: 5,
+                                                offset: Offset(0, 2),
+                                              ),
+                                            ],
+                                          ),
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              NestedCommentsWidget(
+                                                tag: "parent",
+                                                comment: CommentModel(
+                                                    id: comment.id,
+                                                    username: comment.username,
+                                                    profileImageUrl:
+                                                        comment.profileImageUrl,
+                                                    text: comment.text,
+                                                    timestamp:
+                                                        comment.timestamp,
+                                                    likes: 1500,
+                                                    isLiked: true,
+                                                    replies: comment
+                                                            .replies.isNotEmpty
+                                                        ? comment.replies
+                                                            .map(
+                                                              (e) => e,
+                                                            )
+                                                            .toList()
+                                                        : []),
+                                                onReply: () => controller
+                                                    .handleUserReply(index),
+                                              ),
+                                            ],
+                                          ),
+                                        );
+                                      }
+                                      return null;
+                                    },
+                                    childCount: controller.commentList.length,
+                                  ),
+                                )
+                              : SliverToBoxAdapter(
+                                  child: SizedBox(
+                                    height: Get.height * 0.16,
+                                    child: NoComment(),
+                                  ),
+                                ),
                           SliverToBoxAdapter(
                             child: SizedBox(height: 16),
                           ),
@@ -200,7 +213,7 @@ Widget _buildCarousel({required DetailScreenController controller}) {
           velocityFactor: 0.6,
           onIndexChanged: (index) {},
           axisDirection: Axis.horizontal,
-          loop: true,
+          loop: false,
           physics: const AlwaysScrollableScrollPhysics(),
           itemBuilder: (context, itemIndex, realIndex) {
             final item = controller.recipe.recipesImageUrl[itemIndex];
@@ -417,7 +430,7 @@ Widget _detailContents({
                 Timeline.builder(
                   physics: ScrollPhysics(parent: ScrollPhysics()),
                   context: Get.context!,
-                  markerCount: 10,
+                  markerCount: controller.recipe.cookingSteps.length,
                   properties: TimelineProperties(
                     markerGap: 30,
                     iconGap: 10,
@@ -426,16 +439,17 @@ Widget _detailContents({
                     timelinePosition: TimelinePosition.start,
                   ),
                   markerBuilder: (context, index) {
-                    // final item = controller.recipe.instructions[index];
+                    final item = controller.recipe.cookingSteps[index];
 
                     return Marker(
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 8.0),
                         child: Column(
+                          spacing: 10,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "Step ${index + 1}",
+                              "Step ${item.stepNumber}",
                               style: TextStyle(
                                   color: Theme.of(context)
                                       .textTheme
@@ -445,7 +459,7 @@ Widget _detailContents({
                             SizedBox(
                               width: Get.width * 0.68,
                               child: Text(
-                                "ត្រីផ្លាធូ យកចេញក្បាល និងពោះ រួចលាងទឹកឱ្យស្អាត។ អាចចំហុយ ឬអាំងត្រីឱ្យឆ្អិន។ ខ្ទឹមស និងម្ទេសចិញ្ច្រាំឱ្យម៉ត់។​ យកកាពិទៅអាំង ឬដុតឱ្យមានក្លិនឈ្ងុយ។ ក្នុងចានធំមួយ ដាក់កាពិ ខ្ទឹមស ម្ទេស ស្ករស ទឹកត្រី និងទឹកក្រូចឆ្មារ រួចកូរឱ្យសព្វចូលគ្នា។ ភ្លក្សរសជាតិ និងកែសម្រួលតាមចំណូលចិត្ត។ ដាក់ត្រីផ្លាធូដែលបានចំហុយ ឬអាំងរួចចូលក្នុងចានទឹកជ្រលក់ រួចលាយថ្នមៗដើម្បីកុំឱ្យត្រីបែក។ ",
+                                item.cookingInstructionsEn,
                                 style: TextStyle(
                                     color: Theme.of(context)
                                         .textTheme
@@ -581,9 +595,7 @@ Widget _detailContents({
 
             return Icon(Icons.sentiment_neutral);
           },
-          onRatingUpdate: (rating) {
-            throw (rating);
-          },
+          onRatingUpdate: (rating) => controller.handleRating(rating),
         )
       ],
     );

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:pisa/features/home_screen/model/cooking_step_model.dart';
 import 'package:pisa/features/home_screen/model/ingredients_model.dart';
 
 class RecipeModel {
@@ -14,6 +15,7 @@ class RecipeModel {
   final String recipesDuration;
   final int recipeCategoriesId;
   final List<IngredientsModel> ingredients;
+  final List<CookingStepModel> cookingSteps;
   // final List<>
 
   RecipeModel({
@@ -28,6 +30,7 @@ class RecipeModel {
     required this.recipesDuration,
     required this.recipeCategoriesId,
     required this.ingredients,
+    required this.cookingSteps,
   });
 
   factory RecipeModel.fromJson(Map<String, dynamic> json) {
@@ -44,6 +47,8 @@ class RecipeModel {
       recipeCategoriesId: json['recipe_category']['recipe_categories_id'],
       ingredients: List<IngredientsModel>.from(
           json['ingredients'].map((x) => IngredientsModel.fromJson(x))),
+      cookingSteps: List<CookingStepModel>.from(
+          json['cooking_steps'].map((x) => CookingStepModel.fromJson(x))),
     );
   }
 
@@ -62,6 +67,7 @@ class RecipeModel {
         'recipe_categories_id': recipeCategoriesId,
       },
       'ingredients': List<dynamic>.from(ingredients.map((x) => x.toJson())),
+      'cooking_steps': List<dynamic>.from(cookingSteps.map((x) => x.toJson())),
     };
   }
 }
