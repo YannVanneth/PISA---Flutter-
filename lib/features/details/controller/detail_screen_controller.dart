@@ -8,23 +8,24 @@ import '../model/comment_model.dart';
 
 class DetailScreenController extends GetxController {
   bool isExpanded = false;
-  var selectedRating = 0.obs;
+  // var selectedRating = 0.obs;
   var commentList = <CommentModel>[].obs;
   final commentController = TextEditingController().obs;
   final isReplying = false.obs;
   final index = 0.obs;
   late final RecipeModel recipe;
   late final UserModel account;
+  final recipeRating = 0.0.obs;
 
   @override
   void onInit() {
-    loadComments();
-    super.onInit();
-
     recipe =
         RecipeModel.fromJson(Get.arguments['recipe'] as Map<String, dynamic>);
     account =
         UserModel.fromJson(Get.arguments['account'] as Map<String, dynamic>);
+    // recipeRating.value = recipe.rec
+    loadComments();
+    super.onInit();
   }
 
   void toggleExpanded() {
@@ -36,7 +37,9 @@ class DetailScreenController extends GetxController {
     try {
       final comment = await PisaServer()
           .dio
-          .get('${PisaServer().baseURL}/v1/comment/index');
+          .get('${PisaServer().baseURL}/v1/comment/index', queryParameters: {
+        'recipes_id': recipe.recipesId,
+      });
 
       if (comment.statusCode == 200) {
         final decode = (comment.data['data'] as List)
@@ -84,6 +87,11 @@ class DetailScreenController extends GetxController {
   void handleUserReplyCancel() {
     commentController.value.text = '';
     isReplying.value = false;
+    update();
+  }
+
+  void handleRating(double rating) {
+    recipeRating.value = rating;
     update();
   }
 }

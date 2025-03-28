@@ -5,8 +5,12 @@ class NoComment extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Text('No comment'),
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Text('No comment yet'),
+        Text('Please be the first to comment.'),
+      ],
     );
   }
 }
