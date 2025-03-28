@@ -14,7 +14,6 @@ import 'package:pisa/features/home_screen/views/home_view.dart';
 import 'package:pisa/features/notification/views/notification_screen.dart';
 import 'package:pisa/features/search_screen/search_screen.dart';
 import 'package:pisa/features/welcome_user/view/welcome_splash_screen.dart';
-import 'package:pisa/features/wistlist_screen/wistlist_screen.dart';
 import 'package:pisa/routes/app_routes.dart';
 
 import '../features/authentication/binding/login_screen_binding.dart';
@@ -23,6 +22,7 @@ import '../features/authentication/binding/setting_binding.dart';
 import '../features/authentication/views/setting_screen.dart';
 import '../features/authentication/views/update_information.dart';
 import '../features/authentication/views/verify_screen.dart';
+import '../features/favorite_screen/wistlist_screen.dart';
 
 var appRoutes = [
   GetPage(name: RoutesName.details, page: () => DetailScreen()),
@@ -39,7 +39,7 @@ var appRoutes = [
     page: () => NavigationBarScreen(),
     binding: HomeBinding(),
   ),
-  GetPage(name: RoutesName.wistlist, page: () => WistlistScreen()),
+  GetPage(name: RoutesName.favorite, page: () => FavoriteScreen()),
   GetPage(name: RoutesName.updateinfo, page: () => UpdateInformation()),
   GetPage(name: RoutesName.verify, page: () => VerifyScreen()),
   GetPage(name: RoutesName.settings, page: () => SettingsScreen()),
