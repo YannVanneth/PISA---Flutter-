@@ -1,5 +1,7 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:get/get.dart' hide FormData, MultipartFile;
+import 'package:image_picker/image_picker.dart';
 import 'package:pisa/core/constants/pisa_server.dart';
 
 import '../../../routes/app_routes.dart';
@@ -16,6 +18,7 @@ class RegisterScreenController extends GetxController {
   var passwordError = ''.obs;
   var firstNameError = ''.obs;
   var lastNameError = ''.obs;
+  var userProfileImage = XFile('').obs;
 
   void togglePasswordVisibility() {
     passwordObsecure.value = !passwordObsecure.value;
@@ -105,7 +108,7 @@ class RegisterScreenController extends GetxController {
     return true;
   }
 
-  void registerHandle() async {
+  Future<void> registerHandle() async {
     // Clear previous errors
     emailError.value = '';
     passwordError.value = '';
@@ -117,23 +120,40 @@ class RegisterScreenController extends GetxController {
     bool isPasswordValid = validatePassword();
     bool isFirstNameValid = validateFirstName();
     bool isLastNameValid = validateLastName();
-    bool isUsernameValid = validateUsername();
 
     if (isEmailValid &&
         isPasswordValid &&
         isFirstNameValid &&
-        isLastNameValid &&
-        isUsernameValid) {
-      final login = await PisaServer().dio.post(
-        '${PisaServer().baseURL}/auth/register',
-        data: {
-          'username': usernameController.text,
+        isLastNameValid) {
+      print(
+          'User filename ${userProfileImage.value.name}.${userProfileImage.value.mimeType}');
+
+      late final formdata;
+      if (userProfileImage.value.path.isNotEmpty) {
+        formdata = await FormData.fromMap({
           'email': emailController.text,
           'first_name': firstNameController.text,
           'last_name': lastNameController.text,
           'password': passwordController.text,
-        },
-      );
+          'user_profile_image': await MultipartFile.fromFile(
+            userProfileImage.value.path,
+            filename:
+                '${userProfileImage.value.name}.${userProfileImage.value.mimeType}',
+          ),
+        });
+      } else {
+        formdata = await FormData.fromMap({
+          'email': emailController.text,
+          'first_name': firstNameController.text,
+          'last_name': lastNameController.text,
+          'password': passwordController.text,
+        });
+      }
+
+      final login = await PisaServer().dio.post(
+            '${PisaServer().baseURL}/auth/register',
+            data: formdata,
+          );
 
       if (login.data['is_available']) {
         Get.snackbar(
@@ -148,11 +168,8 @@ class RegisterScreenController extends GetxController {
         );
 
         // send OTP MAIL
-        PisaServer()
-            .dio
-            .post('${PisaServer().baseURL}/auth/RegisterVerifyOTP', data: {
-          'email': emailController.text,
-        });
+        PisaServer().dio.get(
+            '${PisaServer().baseURL}/auth/RegisterVerifyOTP?email=${emailController.text}');
 
         Future.delayed(Duration(seconds: 2)).then(
           (_) {
@@ -178,6 +195,18 @@ class RegisterScreenController extends GetxController {
           ),
         );
       }
+    } else {
+      Get.snackbar("Error", "Error log");
+    }
+  }
+
+  void handleImagePicker() async {
+    final ImagePicker picker = ImagePicker();
+    final XFile? image = await picker.pickImage(
+      source: ImageSource.gallery,
+    );
+    if (image != null) {
+      userProfileImage.value = image;
     }
   }
 }

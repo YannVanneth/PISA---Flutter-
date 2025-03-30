@@ -48,7 +48,7 @@ class LoginScreen extends StatelessWidget {
                           children: [
                             Obx(
                               () => PisaTextField(
-                                labelText: "Email or Username",
+                                labelText: "Email",
                                 icon: Icons.alternate_email,
                                 controller: controller.emailController.value,
                                 errorText: controller.emailError.value,

@@ -83,7 +83,6 @@ dependencies:
   cupertino_icons: ^1.0.8
   bouncing_widget: ^2.0.0
   smart_auth: ^3.2.0
-  flutter_otp_text_field: ^1.5.0+1
   image_picker: ^1.1.2
   flutter_secure_storage: ^9.2.4
 
@@ -114,6 +113,9 @@ dependencies:
 
   # User Comment
   flutter_fancy_tree_view: ^1.6.0
+
+  # OTP
+  pinput: ^5.0.1
 
 
 dev_dependencies:
