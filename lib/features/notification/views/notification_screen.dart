@@ -25,7 +25,7 @@ class NotificationScreen extends StatelessWidget {
             child: const Icon(Icons.arrow_back_ios_new_rounded),
           ),
           title: Text(
-            controller.message.value,
+            'noti_notification'.tr,
             style: TextStyle(
               fontWeight: FontWeight.w600,
             ),

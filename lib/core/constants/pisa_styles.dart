@@ -26,6 +26,9 @@ class AppColor extends PisaStyles {
   static const Color textSecondaryColor = Color(0xFF111827);
   static const Color texttieraryColor = Color(0x34343434);
   static const Color errorColor = Color(0xFFFF3333);
+  static const Color backgrounddark = Color(0xFF181C14);
+  static const Color backButton = Color(0xFF18230F);
+  static const Color textDark = Color(0xFFEEEEEE);
 
   // Dark theme colors
   static const Color darkPrimaryColor = Color(0xFF121212);
