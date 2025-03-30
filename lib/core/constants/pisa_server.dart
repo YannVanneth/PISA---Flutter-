@@ -10,7 +10,7 @@ import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
       #1
 
         PisaServer server = PisaServer();
-        server.dio.get("/endpoint");
+        server.dio.get("${PisaServer().baseurl}/endpoint");
         server.dio.post("/endpoint");
 
       #2

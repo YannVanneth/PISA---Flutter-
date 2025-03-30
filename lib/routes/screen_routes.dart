@@ -8,13 +8,14 @@ import 'package:pisa/features/boarding_screen/boarding1.dart';
 import 'package:pisa/features/bottom_nav/binding/home_binding.dart';
 import 'package:pisa/features/bottom_nav/nav_screen.dart';
 import 'package:pisa/features/chat/chat_screen.dart';
-import 'package:pisa/features/details/view/detail_screen.dart';
+import 'package:pisa/features/details/binding/detail_binding.dart';
+import 'package:pisa/features/details/detail_screen.dart';
+// import 'package:pisa/features/details/view/detail_screen.dart';
 import 'package:pisa/features/filter_screen/filter_screen.dart';
 import 'package:pisa/features/home_screen/views/home_view.dart';
 import 'package:pisa/features/notification/views/notification_screen.dart';
 import 'package:pisa/features/search_screen/search_screen.dart';
 import 'package:pisa/features/welcome_user/view/welcome_splash_screen.dart';
-import 'package:pisa/features/wistlist_screen/wistlist_screen.dart';
 import 'package:pisa/routes/app_routes.dart';
 
 import '../core/widgets/pisa_widgets.dart';
@@ -27,6 +28,8 @@ import '../features/authentication/views/setting_screen.dart';
 import '../features/authentication/views/update_information.dart';
 import '../features/authentication/views/verify_screen.dart';
 import '../features/details/binding/detail_screen_binding.dart';
+import '../features/details/detail_screen.dart';
+import '../features/favorite_screen/favorite_screen.dart';
 
 var appRoutes = [
   GetPage(
@@ -55,7 +58,9 @@ var appRoutes = [
     page: () => NavigationBarScreen(),
     binding: HomeBinding(),
   ),
-  GetPage(name: RoutesName.wistlist, page: () => WistlistScreen()),
+  GetPage(name: RoutesName.favorite, page: () => FavoriteScreen()),
+  GetPage(name: RoutesName.updateinfo, page: () => UpdateInformation()),
+  GetPage(name: RoutesName.verify, page: () => VerifyScreen()),
   GetPage(
     name: RoutesName.updateinfo,
     page: () => UpdateInformation(),

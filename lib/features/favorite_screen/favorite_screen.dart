@@ -3,20 +3,20 @@ import 'package:get/get.dart';
 import 'package:pisa/routes/app_routes.dart';
 import 'package:pisa/widgets/pisa_food_item_card.dart';
 
-import 'controller/wistlist_controller.dart';
+import 'controller/favorite_controller.dart';
 
-class WistlistScreen extends StatefulWidget {
-  const WistlistScreen({super.key});
+class FavoriteScreen extends StatefulWidget {
+  const FavoriteScreen({super.key});
 
   @override
-  State<WistlistScreen> createState() => _WistlistScreenState();
+  State<FavoriteScreen> createState() => _WistlistScreenState();
 }
 
-class _WistlistScreenState extends State<WistlistScreen> {
+class _WistlistScreenState extends State<FavoriteScreen> {
   @override
   Widget build(BuildContext context) {
     return GetX(
-      init: WistlistController(),
+      init: FavoriteController(),
       builder: (controller) => Scaffold(
         appBar: AppBar(
           title: Text(
@@ -38,7 +38,7 @@ class _WistlistScreenState extends State<WistlistScreen> {
     );
   }
 
-  Widget body(WistlistController controller) {
+  Widget body(FavoriteController controller) {
     return SizedBox(
       width: Get.width,
       child: ListView.separated(

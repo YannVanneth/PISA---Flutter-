@@ -39,7 +39,7 @@ class PISAapp extends StatelessWidget {
         darkTheme: PisaTheme.darkTheme,
         translations: PISATranslations(),
         locale: PISATranslations.locale,
-        initialRoute: RoutesName.splashScreen,
+        initialRoute: RoutesName.navigation,
         getPages: appRoutes,
       ),
     );
