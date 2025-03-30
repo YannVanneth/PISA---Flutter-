@@ -28,6 +28,10 @@ class SettingScreenController extends GetxController {
     super.onInit();
   }
 
+  void loadAccount(UserModel user) {
+    account.value = user;
+  }
+
   void loadLoginWith() async {
     final storage = FlutterSecureStorage(
         aOptions: AndroidOptions(encryptedSharedPreferences: true));
@@ -66,5 +70,9 @@ class SettingScreenController extends GetxController {
       Get.changeThemeMode(ThemeMode.light);
       isDarkMode(false);
     }
+  }
+
+  void navigateToChangeUserInfo() {
+    Get.toNamed(RoutesName.updateinfo, arguments: account.toJson());
   }
 }

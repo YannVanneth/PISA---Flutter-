@@ -84,7 +84,7 @@ class LoginScreen extends StatelessWidget {
                             ),
                             SizedBox(height: 20),
                             GestureDetector(
-                              onTap: () {},
+                              onTap: controller.navigateToForgotPassword,
                               child: Text("Forgot your password?"),
                             ),
                             SizedBox(height: 20),
