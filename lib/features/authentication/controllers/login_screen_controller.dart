@@ -50,6 +50,7 @@ class LoginScreenController extends GetxController {
           'account': UserModel.fromJson(user.data),
           'fromRegistration': false,
           'firstName': user.data['first_name'],
+          'loginWith': 'Google',
         });
       } else {
         Get.snackbar('Error', 'Failed to login with Google');
@@ -70,6 +71,7 @@ class LoginScreenController extends GetxController {
           'account': UserModel.fromJson(user.data),
           'fromRegistration': false,
           'firstName': user.data['first_name'],
+          'loginWith': 'Facebook',
         });
 
         Get.snackbar('data', user.data);
@@ -162,7 +164,7 @@ class LoginScreenController extends GetxController {
       final login = await PisaServer()
           .dio
           .post('${PisaServer().baseURL}/auth/login', data: {
-        'username': emailController.value.text,
+        'email': emailController.value.text,
         'password': passwordController.value.text,
       }, options: Options(
         validateStatus: (status) {
@@ -190,6 +192,7 @@ class LoginScreenController extends GetxController {
               'account': UserModel.fromJson(user.data),
               'fromRegistration': false,
               'firstName': user.data['first_name'],
+              'loginWith': 'email',
             },
           );
         },

@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
-import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
 import 'package:flutter_timer_countdown/flutter_timer_countdown.dart';
 import 'package:get/get.dart';
+import 'package:pinput/pinput.dart';
 import 'package:pisa/widgets/main_button.dart';
 
+import '../../../core/constants/pisa_styles.dart';
 import '../../../core/widgets/pisa_widgets.dart';
 import '../../../main.dart';
 import '../controllers/opt_screen_controller.dart';
@@ -34,18 +35,50 @@ class OtpScreen extends GetView<OptScreenController> {
                     "Verification Code",
                     style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
                   ),
-                  OtpTextField(
-                    borderColor: Colors.red,
-                    borderWidth: 2,
-                    showFieldAsBox: true,
-                    handleControllers: (controllers) {
-                      if (controllers.isNotEmpty) {
-                        final optCode =
-                            controllers.map((value) => value?.text).join();
-
-                        controller.updateOptCode(optCode);
+                  Pinput(
+                    controller: controller.optController,
+                    errorPinTheme: PinTheme(
+                      width: 56,
+                      height: 56,
+                      textStyle: TextStyle(
+                        fontSize: 20,
+                        color: Colors.red,
+                      ),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(color: Colors.red),
+                      ),
+                    ),
+                    length: 4,
+                    onCompleted: (value) {
+                      if (value.isNotEmpty) {
+                        controller.updateOptCode(controller.optController.text);
                       }
                     },
+                    defaultPinTheme: PinTheme(
+                      width: 56,
+                      height: 56,
+                      textStyle: TextStyle(
+                        fontSize: 20,
+                        color: Colors.black,
+                      ),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(color: Colors.grey),
+                      ),
+                    ),
+                    focusedPinTheme: PinTheme(
+                      width: 56,
+                      height: 56,
+                      textStyle: TextStyle(
+                        fontSize: 20,
+                        color: Colors.black,
+                      ),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(color: AppColor.secondaryColor),
+                      ),
+                    ),
                   ),
                   Obx(
                     () => controller.isTimeOut.value
@@ -61,8 +94,8 @@ class OtpScreen extends GetView<OptScreenController> {
                                   Duration(
                                     days: 0,
                                     hours: 0,
-                                    minutes: 5,
-                                    seconds: 0,
+                                    minutes: 1,
+                                    seconds: 30,
                                   ),
                                 ),
                                 onEnd: () {
@@ -71,9 +104,22 @@ class OtpScreen extends GetView<OptScreenController> {
                               )
                             ],
                           )
-                        : Bounceable(
-                            onTap: () => controller.resendOtpCode(),
-                            child: Text('Resend code'),
+                        : Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            spacing: 5,
+                            children: [
+                              Text('Didn\'t receive the code?'),
+                              Bounceable(
+                                onTap: () => controller.resendOtpCode(),
+                                child: Text(
+                                  'Resend code',
+                                  style: TextStyle(
+                                    color: AppColor.secondaryColor,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              )
+                            ],
                           ),
                   ),
                   MainButton(
