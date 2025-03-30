@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_chat_ui/flutter_chat_ui.dart';
@@ -15,6 +17,8 @@ import 'package:rich_readmore/rich_readmore.dart';
 import 'package:timeline_list/timeline_list.dart';
 import 'package:pisa/widgets/pisa_text_field.dart';
 
+import 'controller/detail_controller.dart';
+
 class DetailScreen extends StatefulWidget {
   const DetailScreen({super.key});
 
@@ -24,12 +28,14 @@ class DetailScreen extends StatefulWidget {
 
 class _DetailScreenState extends State<DetailScreen> {
   var isExpanded = false;
-  var controller = InfiniteScrollController();
+  var controller = Get.find<DetailController>();
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder(
-      init: DetailState(),
+    final brightness = Theme.of(context).brightness;
+    final isDarkMode = brightness == Brightness.dark;
+    return GetBuilder<DetailController>(
+      init: DetailController(),
       builder: (controller) {
         var buildCarousel = _buildCarousel();
         return Scaffold(
@@ -48,7 +54,9 @@ class _DetailScreenState extends State<DetailScreen> {
               onTap: () => Get.back(),
               child: Icon(
                 Icons.arrow_back_ios_new_rounded,
-                color: Colors.white,
+                color: isDarkMode
+                    ? AppColor.secondaryColor
+                    : AppColor.primaryColor,
               ),
             ),
           ),
@@ -68,7 +76,7 @@ class _DetailScreenState extends State<DetailScreen> {
                     ),
                     SliverToBoxAdapter(
                       child: _detailContents(
-                        isExpanded: controller.isExpanded,
+                        isExpanded: controller.isExpanded.value,
                         controller: controller,
                       ),
                     ),
@@ -276,21 +284,50 @@ class _DetailScreenState extends State<DetailScreen> {
     return Column(
       children: [
         Expanded(
-          child: InfiniteCarousel.builder(
-            itemCount: 4,
-            itemExtent: Get.width * 0.95,
-            center: true,
-            anchor: 0.5,
-            velocityFactor: 0.6,
-            onIndexChanged: (index) {},
-            controller: controller,
-            axisDirection: Axis.horizontal,
-            loop: true,
-            physics: const AlwaysScrollableScrollPhysics(),
-            itemBuilder: (context, itemIndex, realIndex) {
-              return KeyedSubtree(
-                key: ValueKey(realIndex),
-                child: _carouselCartItem(child: _detailFigures()),
+          child: Builder(
+            builder: (context) {
+              final imageCount =
+                  controller.recipe.value?.recipesImageURL?.length ?? 0;
+              final images = controller.recipe.value?.recipesImageURL ?? [];
+
+              // Handle case when there's exactly one image
+              if (imageCount == 1) {
+                return _carouselCartItem(
+                  child: _detailFigures(),
+                  imageUrl: images.first,
+                );
+              }
+
+              // Handle case when there are no images
+              if (imageCount == 0) {
+                return _carouselCartItem(
+                  child: _detailFigures(),
+                  imageUrl: 'https://via.placeholder.com/400',
+                );
+              }
+
+              // Handle multiple images with carousel
+              return InfiniteCarousel.builder(
+                itemCount: imageCount,
+                itemExtent: Get.width * 0.95,
+                center: true,
+                anchor: 0.5,
+                velocityFactor: 0.6,
+                onIndexChanged: (index) {},
+                axisDirection: Axis.horizontal,
+                loop: imageCount > 1,
+                // Only loop if multiple images
+                physics: imageCount > 1
+                    ? const AlwaysScrollableScrollPhysics()
+                    : const NeverScrollableScrollPhysics(),
+                // Disable scroll for single image
+                itemBuilder: (context, itemIndex, realIndex) {
+                  final safeIndex = realIndex % imageCount;
+                  return _carouselCartItem(
+                    child: _detailFigures(),
+                    imageUrl: images[safeIndex],
+                  );
+                },
               );
             },
           ),
@@ -299,14 +336,16 @@ class _DetailScreenState extends State<DetailScreen> {
     );
   }
 
-  Widget _carouselCartItem({required Widget? child}) {
+  Widget _carouselCartItem({required Widget? child, required String imageUrl}) {
     return Container(
       width: Get.width,
-      margin: EdgeInsets.symmetric(horizontal: 16),
+      margin: const EdgeInsets.symmetric(horizontal: 16),
       decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(8),
         image: DecorationImage(
-            image: NetworkImage(dataURL[0]['food-01']), fit: BoxFit.cover),
-        borderRadius: BorderRadius.all(Radius.circular(8)),
+          image: NetworkImage(imageUrl),
+          fit: BoxFit.cover,
+        ),
       ),
       child: Center(
         child: child,
@@ -327,7 +366,7 @@ class _DetailScreenState extends State<DetailScreen> {
         "ម្ហូបបុកកាពិត្រីផ្លាធូមានចំណុចពិសេសជាច្រើនដែលធ្វើឱ្យវាមានរសជាតិឆ្ងាញ់ និងទាក់ទាញ​​ មានរសជាតិផ្អែម ប្រៃ ហឹរ និងជូរ ដែលរួមបញ្ចូលគ្នាយ៉ាងចុះសម្រុង។ រសជាតិនេះបានមកពីគ្រឿងផ្សំដូចជា កាពិ ខ្ទឹមស ម្ទេស ស្ករស ទឹកត្រី និងក្រូចឆ្មារ។ ម្ហូបបុកកាពិត្រីផ្លាធូមានចំណុចពិសេសជាច្រើនដែលធ្វើឱ្យវាមានរសជាតិឆ្ងាញ់ និងទាក់ទាញ​​ មានរសជាតិផ្អែម ប្រៃ ហឹរ និងជូរ ដែលរួមបញ្ចូលគ្នាយ៉ាងចុះសម្រុង។ រសជាតិនេះបានមកពីគ្រឿងផ្សំដូចជា កាពិ ខ្ទឹមស ម្ទេស ស្ករស ទឹកត្រី និងក្រូចឆ្មារ។",
     double ratingValue = 3.5,
     bool isExpanded = false,
-    required DetailState controller,
+    required DetailController controller,
   }) {
     Widget titleSection() {
       Widget ratingSection() {
@@ -361,6 +400,19 @@ class _DetailScreenState extends State<DetailScreen> {
         );
       }
 
+      String getRecipeName() {
+        // First check if recipe exists
+        if (controller.recipe.value == null) {
+          return PISATranslations.locale == Language.english
+              ? 'No Recipe Name'
+              : 'គ្មានឈ្មោះម្ហូប';
+        }
+        final isEnglish = PISATranslations.locale == Language.english.lang;
+        return isEnglish
+            ? controller.recipe.value?.recipesTitleEn ?? 'No Recipe Name'
+            : controller.recipe.value?.recipesTitleKm ?? 'គ្មានឈ្មោះម្ហូប';
+      }
+
       return Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -368,7 +420,7 @@ class _DetailScreenState extends State<DetailScreen> {
           SizedBox(
             width: Get.width / 2,
             child: Text(
-              title,
+              getRecipeName(),
               style: TextStyle(
                 fontSize: 28,
                 fontWeight: FontWeight.bold,
@@ -395,13 +447,15 @@ class _DetailScreenState extends State<DetailScreen> {
                   onPressReadLess: () => controller.toggleExpanded(),
                   onPressReadMore: () => controller.toggleExpanded(),
                   lessStyle: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                      color: pisa_styles.AppColor.secondaryColor),
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                    color: pisa_styles.AppColor.secondaryColor,
+                  ),
                   moreStyle: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                      color: pisa_styles.AppColor.secondaryColor),
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                    color: pisa_styles.AppColor.secondaryColor,
+                  ),
                   trimLength: Get.locale == Language.english.lang ? 140 : 160),
             ),
           );

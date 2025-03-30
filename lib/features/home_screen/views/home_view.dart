@@ -8,9 +8,11 @@ import 'package:pisa/core/constants/pisa_styles.dart';
 import 'package:pisa/features/details/detail_screen.dart' as detail;
 import 'package:pisa/features/search_screen/search_screen.dart';
 import 'package:pisa/routes/app_routes.dart';
+import 'package:pisa/translations/pisa_localizations.dart';
 import 'package:pisa/widgets/pisa_food_item_card.dart';
 import 'package:soft_edge_blur/soft_edge_blur.dart';
 
+import '../../../core/models/recipes_model.dart';
 import '../controller/home_controller.dart';
 import '../model/user_model.dart';
 
@@ -79,13 +81,12 @@ class HomeView extends GetView<HomeController> {
             style: TextStyle(
               color: isDarkMode ? Colors.white : AppColor.secondaryColor,
             ),
-            onTap: ()=> Get.toNamed(RoutesName.search),
+            onTap: () => Get.toNamed(RoutesName.search),
             decoration: InputDecoration(
               hintText: 'home_search'.tr,
               hintStyle: TextStyle(
-                color: isDarkMode
-                    ? Colors.grey[400]
-                    : AppColor.textSecondaryColor,
+                color:
+                    isDarkMode ? Colors.grey[400] : AppColor.textSecondaryColor,
               ),
               prefixIcon: Icon(
                 Icons.search,
@@ -112,8 +113,7 @@ class HomeView extends GetView<HomeController> {
                 borderRadius: BorderRadius.circular(16),
               ),
               filled: true,
-              fillColor:
-                  isDarkMode ? Colors.grey[800] : AppColor.primaryColor,
+              fillColor: isDarkMode ? Colors.grey[800] : AppColor.primaryColor,
             ),
           ),
         ),
@@ -259,11 +259,13 @@ class HomeView extends GetView<HomeController> {
                     fit: BoxFit.cover,
                     placeholder: (context, url) => Center(
                       child: CircularProgressIndicator(
-                        color: isDarkMode ? Colors.grey.shade900
+                        color: isDarkMode
+                            ? Colors.grey.shade900
                             : Colors.grey.shade200,
                       ),
                     ),
-                    errorWidget: (context, url, error) => const Icon(Icons.error),
+                    errorWidget: (context, url, error) =>
+                        const Icon(Icons.error),
                   ),
                 ),
                 Expanded(
@@ -448,7 +450,8 @@ class HomeView extends GetView<HomeController> {
                     placeholder: (context, url) => const Center(
                       child: CircularProgressIndicator(),
                     ),
-                    errorWidget: (context, url, error) => const Icon(Icons.error),
+                    errorWidget: (context, url, error) =>
+                        const Icon(Icons.error),
                   ),
                 )),
             Positioned(
@@ -543,16 +546,26 @@ class HomeView extends GetView<HomeController> {
     }
 
     Widget listCard3() {
-      Widget listCardItem(HomeController controller) {
+      Widget listCardItem(RecipeModel item) {
+        String recipestitle;
+        if (PISATranslations.locale == Language.english.lang) {
+          recipestitle = item.recipesTitleEn;
+        } else {
+          recipestitle = item.recipesTitleKm;
+        }
         return PisaFoodItemCard(
-          onTap: () {
-            Get.toNamed(RoutesName.details);
-          },
-          heroTag: "heroTag",
-          imageUrl: carousel[0],
-          name: "ម្ជូរសាច់គោ",
-          duration: 10,
+          onTap: () => Get.toNamed(
+            RoutesName.details,
+            arguments: item,
+          ),
+          heroTag: "heroTag_${item.recipesId}",
+          imageUrl:
+              item.recipesImageURL.isNotEmpty ? item.recipesImageURL.first : '',
+          name: recipestitle,
+          duration: 11,
           rating: 4.5,
+          isFavorite: ValueNotifier<bool>(false),
+          onFavoritePressed: (isFav) => print("Favorite status: $isFav"),
         );
       }
 
@@ -569,7 +582,9 @@ class HomeView extends GetView<HomeController> {
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
-                    color: isDarkMode ? Colors.white : Colors.black,
+                    color: Theme.of(context).brightness == Brightness.dark
+                        ? Colors.white
+                        : Colors.black,
                   ),
                 ),
                 Bounceable(
@@ -579,46 +594,105 @@ class HomeView extends GetView<HomeController> {
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
-                      color:
-                          isDarkMode ? AppColor.secondaryColor : Colors.black,
+                      color: Theme.of(context).brightness == Brightness.dark
+                          ? AppColor.secondaryColor
+                          : Colors.black,
                     ),
                   ),
                 )
               ],
             ),
-            EnhancedPaginatedView(
-              hasReachedMax: true,
-              onRefresh: () async {
-                await Future.delayed(const Duration(milliseconds: 300));
-                // Your refresh logic here
-                return Future.value();
-              },
-              onLoadMore: (page) async {
-                // Load more data
-                return Future.value();
-              },
-              itemsPerPage: 15,
-              delegate: EnhancedDelegate(
-                listOfData: List.generate(20, (index) => index),
-                status: EnhancedStatus.loaded,
-              ),
-              builder: (items, physics, reverse, shrinkWrap) {
-                return ListView.separated(
-                  itemCount: 10,
-                  physics: physics,
-                  shrinkWrap: shrinkWrap,
-                  reverse: reverse,
-                  itemBuilder: (context, index) {
-                    return listCardItem(controller);
-                  },
-                  separatorBuilder: (context, index) {
-                    return SizedBox(
-                      height: 15,
-                    );
-                  },
+            Obx(() {
+              if (controller.isLoading.value && controller.recipes.isEmpty) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              if (controller.hasError.value) {
+                return Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(controller.errorMessage.value),
+                      const SizedBox(height: 20),
+                      ElevatedButton(
+                        onPressed: controller.loadRecipes,
+                        child: const Text('Retry'),
+                      ),
+                    ],
+                  ),
                 );
-              },
-            ),
+              }
+
+              // Empty state
+              if (controller.recipes.isEmpty) {
+                return const Center(child: Text('No recipes available'));
+              }
+
+              return EnhancedPaginatedView(
+                hasReachedMax: !controller.hasMore.value,
+                onRefresh: () async {
+                  print('Refreshing data...');
+                  await controller.refreshRecipes();
+                },
+                onLoadMore: (_) async {
+                  if (controller.hasMore.value &&
+                      !controller.isLoadingMore.value) {
+                    print('Attempting to load more data...');
+                    await controller.loadMoreRecipes();
+                    print(
+                        'Load more completed. Has more: ${controller.hasMore.value}');
+                  }
+                },
+                itemsPerPage: controller.perPage,
+                delegate: EnhancedDelegate(
+                  listOfData: controller.recipes,
+                  status: controller.isLoading.value
+                      ? EnhancedStatus.loading
+                      : (controller.isLoadingMore.value
+                          ? EnhancedStatus.loading
+                          : EnhancedStatus.loaded),
+                ),
+                builder: (items, physics, reverse, shrinkWrap) {
+                  return RefreshIndicator(
+                    onRefresh: () async => controller.refreshRecipes(),
+                    child: CustomScrollView(
+                      physics: physics,
+                      reverse: reverse,
+                      shrinkWrap: shrinkWrap,
+                      slivers: [
+                        SliverList(
+                          delegate: SliverChildBuilderDelegate(
+                            (context, index) {
+                              if (index >= items.length) {
+                                return Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 16, vertical: 15),
+                                  child: Center(
+                                    child: controller.isLoadingMore.value
+                                        ? const CircularProgressIndicator()
+                                        : Bounceable(
+                                            onTap: () =>
+                                                controller.loadMoreRecipes(),
+                                            child: Text('Load More'),
+                                          ),
+                                  ),
+                                );
+                              }
+                              return Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 8),
+                                child: listCardItem(items[index]),
+                              );
+                            },
+                            childCount: items.length +
+                                (controller.hasMore.value ? 1 : 0),
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              );
+            }),
           ],
         ),
       );

@@ -9,7 +9,7 @@ class RoutesName {
   static const filterscreen = '/filterscreen';
   static const notification = '/notification';
   static const navigation = '/navigation';
-  static const wistlist = '/wistlist';
+  static const favorite = '/favorite';
   static const updateinfo = '/updateinfo';
   static const verify = '/verify';
   static const otp = '/otp';

@@ -4,8 +4,8 @@ import 'package:pisa/core/constants/pisa_styles.dart';
 import 'package:pisa/features/chat/chat_screen.dart';
 
 import '../authentication/views/setting_screen.dart';
+import '../favorite_screen/favorite_screen.dart';
 import '../home_screen/views/home_view.dart';
-import '../wistlist_screen/wistlist_screen.dart';
 import 'controller/nav_controller.dart';
 
 class NavigationBarScreen extends GetView<NavController> {
@@ -24,7 +24,7 @@ class NavigationBarScreen extends GetView<NavController> {
             HomeView(
               account: controller.account.value,
             ),
-            WistlistScreen(),
+            FavoriteScreen(),
             ChatScreen(),
             SettingsScreen(
               account: controller.account.value,
@@ -51,7 +51,7 @@ class NavigationBarScreen extends GetView<NavController> {
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.chat),
-              label: 'nav_chat'.tr,
+              label: 'chat'.tr,
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.settings),

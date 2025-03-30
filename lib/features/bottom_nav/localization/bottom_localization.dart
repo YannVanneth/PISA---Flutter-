@@ -7,7 +7,6 @@ class BottomLocalization implements PISALocalizations{
       "nav_home":"Home",
       "nav_favorite":"Favorite",
       "nav_setting":"Settings",
-      "nav_chat":"Chat",
     };
   }
 
@@ -17,7 +16,6 @@ class BottomLocalization implements PISALocalizations{
       "nav_home":"ទំព័រដើម",
       "nav_favorite":"ចំណូលចិត្ត",
       "nav_setting":"ការកំណត់",
-      "nav_chat":"ឆាត",
     };
   }
 
