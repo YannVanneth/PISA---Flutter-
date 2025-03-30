@@ -36,7 +36,7 @@ class LoginScreenController extends GetxController {
       final account = await AuthService().signInWithGoogle();
       if (!account.containsKey('error')) {
         final user = await PisaServer().dio.get(
-          '${PisaServer().baseURL}/v1/userProfile/${account['user_profile_id']}',
+          '${PisaServer().baseURL}/v1/user-profile/show/${account['user_profile_id']}',
           onReceiveProgress: (count, total) {
             if (count == total) {
               Get.snackbar('Login', 'Logged in with Google');
@@ -65,7 +65,7 @@ class LoginScreenController extends GetxController {
       final account = await AuthService().signInWithFacebook();
       if (!account.containsKey('error')) {
         final user = await PisaServer().dio.get(
-            '${PisaServer().baseURL}/v1/userProfile/${account['user_profile_id']}');
+            '${PisaServer().baseURL}/v1/user-profile/show/${account['user_profile_id']}');
 
         Get.offAllNamed(RoutesName.welcomeSplashScreen, arguments: {
           'account': UserModel.fromJson(user.data),
