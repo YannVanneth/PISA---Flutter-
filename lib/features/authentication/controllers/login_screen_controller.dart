@@ -199,4 +199,8 @@ class LoginScreenController extends GetxController {
       );
     }
   }
+
+  void navigateToForgotPassword() {
+    Get.toNamed(RoutesName.verify);
+  }
 }
