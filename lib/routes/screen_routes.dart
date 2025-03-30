@@ -8,9 +8,7 @@ import 'package:pisa/features/boarding_screen/boarding1.dart';
 import 'package:pisa/features/bottom_nav/binding/home_binding.dart';
 import 'package:pisa/features/bottom_nav/nav_screen.dart';
 import 'package:pisa/features/chat/chat_screen.dart';
-import 'package:pisa/features/details/binding/detail_binding.dart';
-import 'package:pisa/features/details/detail_screen.dart';
-// import 'package:pisa/features/details/view/detail_screen.dart';
+import 'package:pisa/features/details/view/detail_screen.dart';
 import 'package:pisa/features/filter_screen/filter_screen.dart';
 import 'package:pisa/features/home_screen/views/home_view.dart';
 import 'package:pisa/features/notification/views/notification_screen.dart';
@@ -28,7 +26,6 @@ import '../features/authentication/views/setting_screen.dart';
 import '../features/authentication/views/update_information.dart';
 import '../features/authentication/views/verify_screen.dart';
 import '../features/details/binding/detail_screen_binding.dart';
-import '../features/details/detail_screen.dart';
 import '../features/favorite_screen/favorite_screen.dart';
 
 var appRoutes = [
