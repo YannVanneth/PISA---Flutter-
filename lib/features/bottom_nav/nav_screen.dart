@@ -4,7 +4,7 @@ import 'package:pisa/core/constants/pisa_styles.dart';
 import 'package:pisa/features/chat/chat_screen.dart';
 
 import '../authentication/views/setting_screen.dart';
-import '../favorite_screen/wistlist_screen.dart';
+import '../favorite_screen/favorite_screen.dart';
 import '../home_screen/views/home_view.dart';
 import 'controller/nav_controller.dart';
 
