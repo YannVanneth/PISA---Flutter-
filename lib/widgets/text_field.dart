@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pisa/core/constants/pisa_styles.dart';
 
-// ignore: must_be_immutable
 class TextFieldWidget extends StatelessWidget {
   String labelText;
   IconData icon;

@@ -1,4 +1,9 @@
+import 'package:dio/dio.dart';
 import 'package:get/get.dart';
+import 'package:pisa/core/constants/pisa_server.dart';
+import 'package:pisa/translations/pisa_localizations.dart';
+
+import '../../../core/models/recipes_model.dart';
 
 class HomeController extends GetxController {
   var imgurl =
@@ -7,10 +12,27 @@ class HomeController extends GetxController {
   var title = "ឆាឡុកឡាក់".obs;
   final greeting = "អរុណសួស្តី".obs;
 
+  var soupRecipes = <RecipeModel>[].obs;
+  var isLoading = false.obs;
+  var errorMessage = ''.obs;
+  final hasError = false.obs;
+
+  final RxList<RecipeModel> recipes = <RecipeModel>[].obs;
+
+  final isLoadingMore = false.obs;
+  int currentPage = 1;
+  final int perPage = 10;
+  final hasMore = true.obs;
+
+  var isEnglish = false.obs;
+
+  var homeServer = PisaServer();
+
   @override
   void onInit() {
     super.onInit();
     greetingTime();
+    loadRecipes();
   }
 
   void greetingTime() {
@@ -24,5 +46,75 @@ class HomeController extends GetxController {
     } else {
       greeting('HomeScreen_Good_Night'.tr);
     }
+  }
+
+  Future<void> loadRecipes({bool loadMore = false}) async {
+    try {
+      if (isLoading.value || (loadMore && (!hasMore.value || isLoadingMore.value))) {
+        return;
+      }
+
+      loadMore ? isLoadingMore(true) : isLoading(true);
+
+      if (!loadMore) {
+        currentPage = 1;
+        hasMore(true);
+      }
+
+      final response = await homeServer.dio.get(
+        '${homeServer.baseURL}/v1/recipes',
+        queryParameters: {
+          'page': currentPage,
+          'per_page': perPage,
+        },
+        options: Options(
+          receiveTimeout: const Duration(seconds: 15),
+          sendTimeout: const Duration(seconds: 15),
+        ),
+      );
+
+      if (response.statusCode == 200) {
+        final responseData = response.data['data'] as List; // Assuming Laravel pagination format
+        final meta = response.data['meta'];
+
+        final newRecipes = responseData
+            .map((item) => RecipeModel.fromJson(item))
+            .where((recipe) => recipe.recipesId != 0)
+            .toList();
+
+        // Update pagination info
+        hasMore(meta['current_page'] < meta['last_page']);
+
+        if (loadMore) {
+          recipes.addAll(newRecipes);
+          currentPage++;
+        } else {
+          recipes.assignAll(newRecipes);
+        }
+      }
+    } on DioException catch (e) {
+      if (e.response?.statusCode == 404) {
+        // Handle empty results gracefully
+        if (!loadMore) {
+          recipes.clear();
+        }
+        hasMore(false);
+      } else {
+        errorMessage(e.message ?? 'Unknown error occurred');
+        hasError(true);
+      }
+      if (loadMore) currentPage--;
+    } finally {
+      isLoading(false);
+      isLoadingMore(false);
+    }
+  }
+
+  Future<void> loadMoreRecipes() async {
+    await loadRecipes(loadMore: true);
+  }
+
+  Future<void> refreshRecipes() async {
+    await loadRecipes();
   }
 }
