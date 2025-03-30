@@ -58,6 +58,7 @@ class PisaFoodItemCard extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.all(8.0),
             child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Hero(
                   tag: heroTag,
@@ -215,7 +216,7 @@ class PisaFoodItemCard extends StatelessWidget {
                           value
                               ? Icons.favorite_rounded
                               : Icons.favorite_outline_rounded,
-                          color: value ? Colors.red : Colors.grey,
+                          color: value ? Colors.green : Colors.grey,
                         );
                       },
                     ),

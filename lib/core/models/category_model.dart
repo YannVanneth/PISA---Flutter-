@@ -2,7 +2,7 @@ class CategoryModel {
   final int recipeCategoriesId;
   final String recipeCategoriesKm;
   final String recipeCategoriesEn;
-  final String imageUrl;  // Keep imageUrl as String, but it can be null in the response
+  final String? imageUrl;
   final String? createdAt;
   final String? updatedAt;
 
@@ -10,19 +10,27 @@ class CategoryModel {
     required this.recipeCategoriesId,
     required this.recipeCategoriesKm,
     required this.recipeCategoriesEn,
-    required this.imageUrl,  // Keep imageUrl as String
+    required this.imageUrl,
     this.createdAt,
     this.updatedAt,
   });
 
   factory CategoryModel.fromJson(Map<String, dynamic> json) {
+    if (json == null) {
+      return CategoryModel(
+        recipeCategoriesId: 0,
+        recipeCategoriesKm: 'Unknown',
+        recipeCategoriesEn: 'Unknown',
+        imageUrl: null,
+      );
+    }
     return CategoryModel(
-      recipeCategoriesId: json['recipe_categories_id'],
-      recipeCategoriesKm: json['recipe_categories_km'] ?? '',  // Provide empty string if null
-      recipeCategoriesEn: json['recipe_categories_en'] ?? '',  // Provide empty string if null
-      imageUrl: json['imageUrl'] ?? '',  // Provide empty string if null
-      createdAt: json['created_at'] ?? '',  // Provide empty string if null
-      updatedAt: json['updated_at'] ?? '',  // Provide empty string if null
+      recipeCategoriesId: json['recipe_categories_id'] ?? 0,
+      recipeCategoriesKm: json['recipe_categories_km'] ?? '',
+      recipeCategoriesEn: json['recipe_categories_en'] ?? '',
+      imageUrl: json['imageUrl'] ?? '',
+      createdAt: json['created_at'] ?? '',
+      updatedAt: json['updated_at'] ?? '',
     );
   }
 

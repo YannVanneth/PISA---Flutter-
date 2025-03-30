@@ -19,7 +19,7 @@ class RecipeModel {
   final int recipeCategoriesId;
   final String? createdAt;
   final String? updatedAt;
-  final CategoryModel category;
+  final CategoryModel? category;
   final List<IngredientModel> ingredients;
   final List<CookingStepModel> cookingSteps;
 
@@ -43,17 +43,27 @@ class RecipeModel {
   });
 
   factory RecipeModel.fromJson(Map<String, dynamic> json) {
+    List<String> _parseImageUrls(dynamic imageData) {
+      if (imageData == null) return [];
+      if (imageData is String) {
+        try {
+          return List<String>.from(jsonDecode(imageData));
+        } catch (e) {
+          return [imageData];
+        }
+      }
+      if (imageData is List) {
+        return List<String>.from(imageData);
+      }
+      return [];
+    }
     return RecipeModel(
       recipesId: json['recipes_id'] ?? 0,
       recipesTitleKm: json['recipes_title_km'] ?? '',
       recipesTitleEn: json['recipes_title_en'] ?? '',
       recipesDescriptionKm: json['recipes_description_km'] ?? '',
       recipesDescriptionEn: json['recipes_description_en'] ?? '',
-      recipesImageURL: json['recipes_imageURL'] != null
-          ? (json['recipes_imageURL'] is String
-          ? List<String>.from(jsonDecode(json['recipes_imageURL']))
-          : List<String>.from(json['recipes_imageURL']))
-          : [],
+      recipesImageURL: _parseImageUrls(json['recipes_imageURL']),
       recipesVideoURL: json['recipes_videoURL'] ?? '',
       recipesCreatedBy: json['recipes_created_by'] ?? '',
       recipesViewCounts: json['recipes_view_counts'] ?? 0,
@@ -61,7 +71,9 @@ class RecipeModel {
       recipeCategoriesId: json['recipe_categories_id'] ?? 0,
       createdAt: json['created_at'] ?? '',
       updatedAt: json['updated_at'] ?? '',
-      category: CategoryModel.fromJson(json['category']),
+      category: json['category'] != null
+          ? CategoryModel.fromJson(json['category'] as Map<String, dynamic>)
+          : null,
       ingredients: (json['ingredients'] as List?)
               ?.map((ingredient) => IngredientModel.fromJson(ingredient))
               .toList() ??
@@ -74,6 +86,7 @@ class RecipeModel {
   }
 
   Map<String, dynamic> toJson() {
+
     return {
       'recipes_id': recipesId,
       'recipes_title_km': recipesTitleKm,
@@ -88,7 +101,7 @@ class RecipeModel {
       'recipe_categories_id': recipeCategoriesId,
       'created_at': createdAt,
       'updated_at': updatedAt,
-      'category': category.toJson(),
+      'category': category,
       'ingredients':
           ingredients.map((ingredient) => ingredient.toJson()).toList(),
       'cooking_steps': cookingSteps.map((step) => step.toJson()).toList(),
