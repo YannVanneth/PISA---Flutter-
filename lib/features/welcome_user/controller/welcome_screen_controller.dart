@@ -11,6 +11,7 @@ class WelcomeScreenController extends GetxController {
   final fromRegistration = false.obs;
   final user = 'Vanneth'.obs;
   UserModel account = UserModel();
+  final loginWith = '_account'.obs;
 
   @override
   void onInit() {
@@ -19,6 +20,7 @@ class WelcomeScreenController extends GetxController {
       user.value = (Get.arguments as Map)['firstName'];
       account = (Get.arguments as Map)['account'];
       fromRegistration((Get.arguments as Map)['fromRegistration']);
+      loginWith((Get.arguments as Map)['loginWith']);
     }
   }
 
@@ -28,7 +30,8 @@ class WelcomeScreenController extends GetxController {
     );
     storage.write(key: 'IS_LOGIN', value: 'true');
     storage.write(key: 'USER_ACCOUNT', value: jsonEncode(account.toJson()));
-    // storage.write(key: 'LOGIN_WITH', value: '_account');
+    storage.write(key: 'LOGIN_WITH', value: loginWith.value);
+
     Future.delayed(
       Duration(seconds: 8),
     ).then((_) => Get.offNamed(RoutesName.navigation, arguments: account));

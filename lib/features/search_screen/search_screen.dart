@@ -1,11 +1,8 @@
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:choice/choice.dart';
 import 'package:filter_list/filter_list.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:multiple_search_selection/multiple_search_selection.dart';
 import 'package:pisa/core/constants/pisa_styles.dart';
 import 'package:pisa/features/search_screen/controller/search_controller.dart';
 import 'package:pisa/routes/app_routes.dart';
@@ -14,9 +11,9 @@ import 'package:wolt_modal_sheet/wolt_modal_sheet.dart';
 
 import '../../core/models/Ingredient_models.dart';
 import '../../core/models/category_model.dart';
-import '../../core/models/recipes_model.dart';
 import '../../data/search_category.dart';
 import '../../translations/pisa_localizations.dart';
+import '../home_screen/model/recipe_model.dart';
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});
@@ -88,7 +85,7 @@ class _SearchScreenState extends State<SearchScreen> {
                         name: recipestitle,
                         duration: 10,
                         rating: 4.5,
-                        imageUrl: recipeItem.recipesImageURL.first,
+                        imageUrl: recipeItem.recipesImageUrl.first,
                         onTap: () {
                           Get.toNamed(RoutesName.details);
                         },

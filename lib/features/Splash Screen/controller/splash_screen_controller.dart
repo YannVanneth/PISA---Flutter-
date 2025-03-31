@@ -11,7 +11,6 @@ class SplashScreenController extends GetxController {
 
   @override
   void onInit() {
-    // TODO: implement onInit
     super.onInit();
     checkLogin();
   }
@@ -29,6 +28,7 @@ class SplashScreenController extends GetxController {
         'fromRegistration': false,
         'firstName': account.firstName,
         'account': account,
+        'loginWith': await storage.read(key: 'LOGIN_WITH'),
       });
     } else {
       Get.offAllNamed(RoutesName.boardingone);

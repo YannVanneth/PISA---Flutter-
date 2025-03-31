@@ -1,6 +1,7 @@
 // detail_controller.dart
 import 'package:get/get.dart';
-import '../../../core/models/recipes_model.dart';
+
+import '../../home_screen/model/recipe_model.dart';
 
 class DetailController extends GetxController {
   final Rx<RecipeModel?> recipe = Rx<RecipeModel?>(null);
@@ -34,11 +35,16 @@ class DetailController extends GetxController {
 
   String getTitle(bool isEnglish) {
     if (recipe.value == null) return isEnglish ? 'No title' : 'គ្មានចំណងជើង';
-    return isEnglish ? recipe.value!.recipesTitleEn : recipe.value!.recipesTitleKm;
+    return isEnglish
+        ? recipe.value!.recipesTitleEn
+        : recipe.value!.recipesTitleKm;
   }
 
   String getDescription(bool isEnglish) {
-    if (recipe.value == null) return isEnglish ? 'No description' : 'គ្មានការពិពណ៌នា';
-    return isEnglish ? recipe.value!.recipesDescriptionEn : recipe.value!.recipesDescriptionKm;
+    if (recipe.value == null)
+      return isEnglish ? 'No description' : 'គ្មានការពិពណ៌នា';
+    return isEnglish
+        ? recipe.value!.recipesDescriptionEn
+        : recipe.value!.recipesDescriptionKm;
   }
 }

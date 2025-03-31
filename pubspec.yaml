@@ -88,7 +88,6 @@ dependencies:
   cupertino_icons: ^1.0.8
   bouncing_widget: ^2.0.0
   smart_auth: ^3.2.0
-  flutter_otp_text_field: ^1.5.0+1
   image_picker: ^1.1.2
   flutter_secure_storage: ^9.2.4
 
@@ -114,6 +113,15 @@ dependencies:
   # Json Serialization
   json_annotation: ^4.9.0
 
+  app_links: ^6.4.0
+  pusher_channels_flutter: ^2.4.0
+
+  # User Comment
+  flutter_fancy_tree_view: ^1.6.0
+
+  # OTP
+  pinput: ^5.0.1
+
 
 dev_dependencies:
   flutter_test:
@@ -138,6 +146,7 @@ flutter:
   assets:
     - assets/images/png/
     - assets/images/svg/
+    - assets/gif/
     - assets/images/boarding/
     - assets/
     - assets/icons/
