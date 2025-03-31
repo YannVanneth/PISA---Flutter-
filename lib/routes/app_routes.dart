@@ -17,4 +17,5 @@ class RoutesName {
   static const welcomeSplashScreen = '/welcomeSplashScreen';
   static const boardingone = '/boardingone';
   static const chat = '/chat';
+  static const lostConnection = '/lostConnection';
 }

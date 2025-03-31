@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pisa/core/constants/pisa_server.dart';
@@ -10,15 +11,34 @@ class OptScreenController extends GetxController {
   var optCode = '';
   var email = '';
   Map<dynamic, dynamic> data = {};
+  var optController = TextEditingController();
 
   @override
   void onInit() {
     super.onInit();
     data = Get.arguments as Map;
+    email = data['email'];
   }
 
   void updateOptCode(String value) {
     optCode = value;
+  }
+
+  Future<bool> validateOptCode() async {
+    final response = await PisaServer().dio.post(
+        '${PisaServer().baseURL}/auth/verifyOTP',
+        data: {'email': email, 'otp_code': optCode});
+
+    if (optCode.isEmpty) {
+      Get.snackbar('Error', 'Please enter the OTP code');
+      return false;
+    } else if (optCode.length < 4) {
+      Get.snackbar('Error', 'OTP code must be 4 digits');
+      return false;
+    } else if (!response.data['is_valid']) {
+      return false;
+    }
+    return true;
   }
 
   void backToRegister() async {
@@ -37,7 +57,7 @@ class OptScreenController extends GetxController {
   void resendOtpCode() async {
     try {
       await PisaServer().dio.get(
-            '${PisaServer().baseURL}/auth/RegisterVerifyOTP?email=${Get.arguments['email']}',
+            '${PisaServer().baseURL}/auth/RegisterVerifyOTP?email=${Get.arguments['email']}&isResend=true',
           );
       Get.snackbar('OTP', 'OTP code has been sent to your email');
       isTimeOut(true);
@@ -58,38 +78,61 @@ class OptScreenController extends GetxController {
 
   Future<void> verifyOtpCode() async {
     try {
-      // send OTP MAIL
-      PisaServer().dio.post(
-        '${PisaServer().baseURL}/auth/RegisterVerifyOTP',
-        data: {
-          'email': (Get.arguments as Map)['email'],
+      final response = await PisaServer()
+          .dio
+          .get('${PisaServer().baseURL}/auth/verifyOTP', queryParameters: {
+        'email': email,
+        'otp_code': optCode,
+      }, options: Options(
+        validateStatus: (status) {
+          if (status != 200) {
+            return false;
+          }
+          return true;
         },
-      );
-
-      final response = await PisaServer().dio.post(
-          '${PisaServer().baseURL}/auth/verifyOTP',
-          data: {'email': email, 'otp_code': optCode});
+      ));
 
       if (response.data['is_valid']) {
-        Get.snackbar('OTP', 'your code is Correct');
+        Get.snackbar(
+          'OTP',
+          'your code is Correct',
+          backgroundColor: Colors.green,
+          colorText: Colors.white,
+          duration: Duration(seconds: 10),
+          messageText: Text(
+            'your code is Correct',
+            style: TextStyle(color: Colors.white),
+          ),
+        );
 
         Get.offAllNamed(RoutesName.welcomeSplashScreen, arguments: {
           'account': UserModel.fromJson(response.data['user']),
           'fromRegistration': true,
           'firstName': (Get.arguments as Map)['firstName'],
+          'loginWith': 'email',
         });
       } else {
-        Get.snackbar('OTP', 'your code is Incorrect');
+        Get.snackbar(
+          'OTP',
+          'your code is Incorrect',
+          backgroundColor: Colors.red,
+          colorText: Colors.white,
+          duration: Duration(seconds: 10),
+          messageText: Text(
+            'your code is Incorrect',
+            style: TextStyle(color: Colors.white),
+          ),
+        );
       }
     } catch (e) {
       Get.snackbar(
-        'error',
-        e.toString(),
+        'Invalid OTP',
+        'Please enter a valid OTP code',
         backgroundColor: Colors.red,
         colorText: Colors.white,
         duration: Duration(seconds: 10),
         messageText: Text(
-          e.toString(),
+          'Please enter a valid OTP code',
           style: TextStyle(color: Colors.white),
         ),
       );

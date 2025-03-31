@@ -1,9 +1,11 @@
 import 'package:dio/dio.dart';
 import 'package:get/get.dart';
 import 'package:pisa/core/constants/pisa_server.dart';
-import 'package:pisa/translations/pisa_localizations.dart';
+import 'package:pisa/features/notification/controller/notification_controller.dart';
 
-import '../../../core/models/recipes_model.dart';
+import '../../../routes/app_routes.dart';
+import '../model/recipe_model.dart';
+import '../model/user_model.dart';
 
 class HomeController extends GetxController {
   var imgurl =
@@ -11,6 +13,8 @@ class HomeController extends GetxController {
           .obs;
   var title = "ឆាឡុកឡាក់".obs;
   final greeting = "អរុណសួស្តី".obs;
+  final unReadNotification = 0.obs;
+  final List<RecipeModel> popularRecipes = <RecipeModel>[].obs;
 
   var soupRecipes = <RecipeModel>[].obs;
   var isLoading = false.obs;
@@ -33,6 +37,24 @@ class HomeController extends GetxController {
     super.onInit();
     greetingTime();
     loadRecipes();
+    loadPopular();
+  }
+
+  Future<void> loadPopular() async {
+    final response =
+        await PisaServer().dio.get('${PisaServer().baseURL}/v1/recipes');
+    if (response.statusCode == 200) {
+      final data = List<RecipeModel>.from(
+          response.data.map((x) => RecipeModel.fromJson(x)));
+
+      popularRecipes.addAll(data);
+    }
+    update();
+  }
+
+  Future<void> updateUnReadNotification() async {
+    unReadNotification(
+        Get.find<NotificationController>().countUnreadNotifications());
   }
 
   void greetingTime() {
@@ -50,7 +72,8 @@ class HomeController extends GetxController {
 
   Future<void> loadRecipes({bool loadMore = false}) async {
     try {
-      if (isLoading.value || (loadMore && (!hasMore.value || isLoadingMore.value))) {
+      if (isLoading.value ||
+          (loadMore && (!hasMore.value || isLoadingMore.value))) {
         return;
       }
 
@@ -76,6 +99,8 @@ class HomeController extends GetxController {
       if (response.statusCode == 200) {
         print("Data Response ${response.data}");
         final responseData = response.data['data'] as List; // Assuming Laravel pagination format
+//         final responseData =
+//             response.data['data'] as List; // Assuming Laravel pagination format
         final meta = response.data['meta'];
         print("Data Response ${meta}");
         final newRecipes = responseData
@@ -117,5 +142,12 @@ class HomeController extends GetxController {
 
   Future<void> refreshRecipes() async {
     await loadRecipes();
+  }
+
+  void navigateToDetail(RecipeModel recipe, UserModel account) {
+    Get.toNamed(RoutesName.details, arguments: {
+      'recipe': recipe.toJson(),
+      'account': account.toJson(),
+    });
   }
 }

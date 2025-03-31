@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pretty_animated_text/pretty_animated_text.dart';
+
 import '../../controller/chat_controller.dart';
 
 class ChatScreen extends StatelessWidget {
@@ -30,66 +31,77 @@ class ChatScreen extends StatelessWidget {
         children: [
           Expanded(
             child: Obx(() => ListView.builder(
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              itemCount: controller.messages.length,
-              itemBuilder: (context, index) {
-                final message = controller.messages[index];
-                return Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  color: message.isUser 
-                      ? (isDarkMode ? const Color(0xFF343541) : Colors.white)
-                      : (isDarkMode ? const Color(0xFF444654) : Colors.grey[50]),
-                  child: Center(
-                    child: Container(
-                      constraints: BoxConstraints(
-                        maxWidth: 800,
-                      ),
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Container(
-                            width: 30,
-                            height: 30,
-                            margin: const EdgeInsets.only(right: 16),
-                            decoration: BoxDecoration(
-                              color: message.isUser 
-                                  ? Colors.blue[400]
-                                  : Colors.green[400],
-                              borderRadius: BorderRadius.circular(4),
-                            ),
-                            child: Icon(
-                              message.isUser ? Icons.person : Icons.auto_awesome,
-                              color: Colors.white,
-                              size: 20,
-                            ),
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  itemCount: controller.messages.length,
+                  itemBuilder: (context, index) {
+                    final message = controller.messages[index];
+                    return Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      color: message.isUser
+                          ? (isDarkMode
+                              ? const Color(0xFF343541)
+                              : Colors.white)
+                          : (isDarkMode
+                              ? const Color(0xFF444654)
+                              : Colors.grey[50]),
+                      child: Center(
+                        child: Container(
+                          constraints: BoxConstraints(
+                            maxWidth: 800,
                           ),
-                          Expanded(
-                            child: message.isUser
-                                ? Text(
-                                    message.content,
-                                    style: TextStyle(
-                                      color: isDarkMode ? Colors.white : Colors.black,
-                                      fontSize: 16,
-                                    ),
-                                  )
-                                : ChimeBellText(
-                                    text: message.content,
-                                    duration: const Duration(milliseconds: 50),
-                                    textStyle: TextStyle(
-                                      color: isDarkMode ? Colors.white : Colors.black87,
-                                      fontSize: 16,
-                                    ),
-                                  ),
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                width: 30,
+                                height: 30,
+                                margin: const EdgeInsets.only(right: 16),
+                                decoration: BoxDecoration(
+                                  color: message.isUser
+                                      ? Colors.blue[400]
+                                      : Colors.green[400],
+                                  borderRadius: BorderRadius.circular(4),
+                                ),
+                                child: Icon(
+                                  message.isUser
+                                      ? Icons.person
+                                      : Icons.auto_awesome,
+                                  color: Colors.white,
+                                  size: 20,
+                                ),
+                              ),
+                              Expanded(
+                                child: message.isUser
+                                    ? Text(
+                                        message.content,
+                                        style: TextStyle(
+                                          color: isDarkMode
+                                              ? Colors.white
+                                              : Colors.black,
+                                          fontSize: 16,
+                                        ),
+                                      )
+                                    : ChimeBellText(
+                                        text: message.content,
+                                        duration:
+                                            const Duration(milliseconds: 50),
+                                        textStyle: TextStyle(
+                                          color: isDarkMode
+                                              ? Colors.white
+                                              : Colors.black87,
+                                          fontSize: 16,
+                                        ),
+                                      ),
+                              ),
+                            ],
                           ),
-                        ],
+                        ),
                       ),
-                    ),
-                  ),
-                );
-              },
-            )),
+                    );
+                  },
+                )),
           ),
           if (controller.isLoading.value)
             Container(
@@ -136,7 +148,8 @@ class ChatScreen extends StatelessWidget {
                             Text(
                               'Gemini is thinking...',
                               style: TextStyle(
-                                color: isDarkMode ? Colors.white : Colors.black87,
+                                color:
+                                    isDarkMode ? Colors.white : Colors.black87,
                                 fontSize: 16,
                               ),
                             ),
@@ -181,25 +194,33 @@ class ChatScreen extends StatelessWidget {
                         decoration: InputDecoration(
                           hintText: 'Send a message...',
                           hintStyle: TextStyle(
-                            color: isDarkMode ? Colors.grey[400] : Colors.grey[600],
+                            color: isDarkMode
+                                ? Colors.grey[400]
+                                : Colors.grey[600],
                             fontSize: 16,
                           ),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
                             borderSide: BorderSide(
-                              color: isDarkMode ? Colors.grey[700]! : Colors.grey[300]!,
+                              color: isDarkMode
+                                  ? Colors.grey[700]!
+                                  : Colors.grey[300]!,
                             ),
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
                             borderSide: BorderSide(
-                              color: isDarkMode ? Colors.grey[700]! : Colors.grey[300]!,
+                              color: isDarkMode
+                                  ? Colors.grey[700]!
+                                  : Colors.grey[300]!,
                             ),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
                             borderSide: BorderSide(
-                              color: isDarkMode ? Colors.grey[600]! : Colors.grey[400]!,
+                              color: isDarkMode
+                                  ? Colors.grey[600]!
+                                  : Colors.grey[400]!,
                             ),
                           ),
                           contentPadding: const EdgeInsets.symmetric(
@@ -237,4 +258,4 @@ class ChatScreen extends StatelessWidget {
       ),
     );
   }
-} 
+}
