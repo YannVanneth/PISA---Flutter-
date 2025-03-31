@@ -440,7 +440,10 @@ class _DetailScreenState extends State<DetailScreen> {
             width: Get.width,
             padding: EdgeInsets.symmetric(horizontal: 16),
             child: RichReadMoreText(
-              TextSpan(text: description),
+              TextSpan(
+                  text: controller.isEnglish.value
+                      ? controller.recipe.value!.recipesDescriptionEn
+                      : controller.recipe.value!.recipesDescriptionKm),
               settings: LengthModeSettings(
                   trimExpandedText: "detail_seeless".tr,
                   trimCollapsedText: "detail_seemore".tr,
