@@ -74,9 +74,10 @@ class HomeController extends GetxController {
       );
 
       if (response.statusCode == 200) {
+        print("Data Response ${response.data}");
         final responseData = response.data['data'] as List; // Assuming Laravel pagination format
         final meta = response.data['meta'];
-
+        print("Data Response ${meta}");
         final newRecipes = responseData
             .map((item) => RecipeModel.fromJson(item))
             .where((recipe) => recipe.recipesId != 0)

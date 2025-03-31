@@ -43,6 +43,8 @@ class RecipeModel {
   });
 
   factory RecipeModel.fromJson(Map<String, dynamic> json) {
+    final dynamic imageData = json['recipes_imageURL'] ?? json['recipes_image_url'];
+    final dynamic videoData = json['recipes_videoURL'] ?? json['recipes_video_url'];
     List<String> _parseImageUrls(dynamic imageData) {
       if (imageData == null) return [];
       if (imageData is String) {
@@ -57,18 +59,22 @@ class RecipeModel {
       }
       return [];
     }
+    String parseVideoUrl(dynamic videoData) {
+      if (videoData == null) return '';
+      return videoData.toString();
+    }
     return RecipeModel(
       recipesId: json['recipes_id'] ?? 0,
       recipesTitleKm: json['recipes_title_km'] ?? '',
       recipesTitleEn: json['recipes_title_en'] ?? '',
       recipesDescriptionKm: json['recipes_description_km'] ?? '',
       recipesDescriptionEn: json['recipes_description_en'] ?? '',
-      recipesImageURL: _parseImageUrls(json['recipes_imageURL']),
-      recipesVideoURL: json['recipes_videoURL'] ?? '',
+      recipesImageURL: _parseImageUrls(imageData),
+      recipesVideoURL: parseVideoUrl(videoData),
       recipesCreatedBy: json['recipes_created_by'] ?? '',
       recipesViewCounts: json['recipes_view_counts'] ?? 0,
       recipesDuration: json['recipes_duration'] ?? '',
-      recipeCategoriesId: json['recipe_categories_id'] ?? 0,
+      recipeCategoriesId: json['recipe_category']?['recipe_categories_id'] ?? 0,
       createdAt: json['created_at'] ?? '',
       updatedAt: json['updated_at'] ?? '',
       category: json['category'] != null
