@@ -1,8 +1,5 @@
-import 'dart:math';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_chat_ui/flutter_chat_ui.dart';
 import 'package:flutter_layout_grid/flutter_layout_grid.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -11,11 +8,9 @@ import 'package:infinite_carousel/infinite_carousel.dart';
 import 'package:pisa/core/constants/pisa_styles.dart' as pisa_styles;
 import 'package:pisa/core/constants/pisa_styles.dart';
 import 'package:pisa/core/widgets/pisa_widgets.dart';
-import 'package:pisa/features/details/state/detail_state.dart';
 import 'package:pisa/translations/pisa_localizations.dart';
 import 'package:rich_readmore/rich_readmore.dart';
 import 'package:timeline_list/timeline_list.dart';
-import 'package:pisa/widgets/pisa_text_field.dart';
 
 import 'controller/detail_controller.dart';
 
@@ -287,8 +282,8 @@ class _DetailScreenState extends State<DetailScreen> {
           child: Builder(
             builder: (context) {
               final imageCount =
-                  controller.recipe.value?.recipesImageURL?.length ?? 0;
-              final images = controller.recipe.value?.recipesImageURL ?? [];
+                  controller.recipe.value?.recipesImageUrl.length ?? 0;
+              final images = controller.recipe.value?.recipesImageUrl ?? [];
 
               // Handle case when there's exactly one image
               if (imageCount == 1) {
@@ -403,7 +398,7 @@ class _DetailScreenState extends State<DetailScreen> {
       String getRecipeName() {
         // First check if recipe exists
         if (controller.recipe.value == null) {
-          return PISATranslations.locale == Language.english
+          return PISATranslations.locale == Language.english.lang
               ? 'No Recipe Name'
               : 'គ្មានឈ្មោះម្ហូប';
         }

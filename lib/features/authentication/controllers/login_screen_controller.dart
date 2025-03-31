@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/pisa_server.dart';
@@ -36,12 +36,21 @@ class LoginScreenController extends GetxController {
       final account = await AuthService().signInWithGoogle();
       if (!account.containsKey('error')) {
         final user = await PisaServer().dio.get(
-            '${PisaServer().baseURL}/v1/userProfile/${account['user_profile_id']}');
+          '${PisaServer().baseURL}/v1/user-profile/show/${account['user_profile_id']}',
+          onReceiveProgress: (count, total) {
+            if (count == total) {
+              Get.snackbar('Login', 'Logged in with Google');
+            } else {
+              LinearProgressIndicator();
+            }
+          },
+        );
 
         Get.offAllNamed(RoutesName.welcomeSplashScreen, arguments: {
           'account': UserModel.fromJson(user.data),
           'fromRegistration': false,
           'firstName': user.data['first_name'],
+          'loginWith': 'Google',
         });
       } else {
         Get.snackbar('Error', 'Failed to login with Google');
@@ -53,15 +62,16 @@ class LoginScreenController extends GetxController {
 
   Future<void> loginWithFacebook() async {
     try {
-      final account = await AuthService().loginWithFacebook();
+      final account = await AuthService().signInWithFacebook();
       if (!account.containsKey('error')) {
         final user = await PisaServer().dio.get(
-            '${PisaServer().baseURL}/v1/userProfile/${account['user_profile_id']}');
+            '${PisaServer().baseURL}/v1/user-profile/show/${account['user_profile_id']}');
 
         Get.offAllNamed(RoutesName.welcomeSplashScreen, arguments: {
           'account': UserModel.fromJson(user.data),
           'fromRegistration': false,
           'firstName': user.data['first_name'],
+          'loginWith': 'Facebook',
         });
 
         Get.snackbar('data', user.data);
@@ -154,7 +164,7 @@ class LoginScreenController extends GetxController {
       final login = await PisaServer()
           .dio
           .post('${PisaServer().baseURL}/auth/login', data: {
-        'username': emailController.value.text,
+        'email': emailController.value.text,
         'password': passwordController.value.text,
       }, options: Options(
         validateStatus: (status) {
@@ -182,10 +192,15 @@ class LoginScreenController extends GetxController {
               'account': UserModel.fromJson(user.data),
               'fromRegistration': false,
               'firstName': user.data['first_name'],
+              'loginWith': 'email',
             },
           );
         },
       );
     }
+  }
+
+  void navigateToForgotPassword() {
+    Get.toNamed(RoutesName.verify);
   }
 }

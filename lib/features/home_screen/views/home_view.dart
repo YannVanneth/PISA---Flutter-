@@ -3,17 +3,17 @@ import 'package:enhanced_paginated_view/enhanced_paginated_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:m3_carousel/m3_carousel.dart';
 import 'package:pisa/core/constants/pisa_styles.dart';
-import 'package:pisa/features/details/detail_screen.dart' as detail;
-import 'package:pisa/features/search_screen/search_screen.dart';
+import 'package:pisa/features/notification/controller/notification_controller.dart';
 import 'package:pisa/routes/app_routes.dart';
 import 'package:pisa/translations/pisa_localizations.dart';
 import 'package:pisa/widgets/pisa_food_item_card.dart';
 import 'package:soft_edge_blur/soft_edge_blur.dart';
 
-import '../../../core/models/recipes_model.dart';
 import '../controller/home_controller.dart';
+import '../model/recipe_model.dart';
 import '../model/user_model.dart';
 
 class HomeView extends GetView<HomeController> {
@@ -140,9 +140,46 @@ class HomeView extends GetView<HomeController> {
                 ),
                 Bounceable(
                   onTap: () => Get.toNamed(RoutesName.notification),
-                  child: Icon(
-                    Icons.notifications_none,
-                    color: isDarkMode ? Colors.white : AppColor.primaryColor,
+                  child: Stack(
+                    children: [
+                      Icon(
+                        size: 28,
+                        Icons.notifications_none,
+                        color:
+                            isDarkMode ? Colors.white : AppColor.primaryColor,
+                      ),
+                      Positioned(
+                        right: 0,
+                        top: 0,
+                        child: Obx(
+                          () => Get.find<NotificationController>()
+                                      .countUnreadNotifications() >
+                                  0
+                              ? Container(
+                                  padding: EdgeInsets.all(
+                                      Get.find<NotificationController>()
+                                                  .countUnreadNotifications() >=
+                                              10
+                                          ? 3
+                                          : 5),
+                                  decoration: BoxDecoration(
+                                    color: Colors.red,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Text(
+                                    Get.find<NotificationController>()
+                                        .countUnreadNotifications()
+                                        .toString(),
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 10,
+                                    ),
+                                  ),
+                                )
+                              : SizedBox(),
+                        ),
+                      ),
+                    ],
                   ),
                 )
               ],
@@ -231,9 +268,13 @@ class HomeView extends GetView<HomeController> {
       );
     }
 
-    Widget listCard() {
+    Widget listCard(
+        {required String imageURL,
+        required String title,
+        required String duration,
+        required RecipeModel recipe}) {
       return Bounceable(
-        onTap: () => Get.toNamed(RoutesName.details),
+        onTap: () => controller.navigateToDetail(recipe, account),
         child: Container(
           clipBehavior: Clip.hardEdge,
           decoration: BoxDecoration(
@@ -255,7 +296,7 @@ class HomeView extends GetView<HomeController> {
                 Expanded(
                   flex: 3,
                   child: CachedNetworkImage(
-                    imageUrl: carousel[0],
+                    imageUrl: imageURL,
                     fit: BoxFit.cover,
                     placeholder: (context, url) => Center(
                       child: CircularProgressIndicator(
@@ -278,7 +319,9 @@ class HomeView extends GetView<HomeController> {
                       spacing: 5,
                       children: [
                         Text(
-                          "ម្ជូរសាច់គោ",
+                          title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w500,
@@ -297,7 +340,7 @@ class HomeView extends GetView<HomeController> {
                               size: 14,
                             ),
                             Text(
-                              " 10 នាទី",
+                              " $duration នាទី",
                               style: TextStyle(
                                 color: isDarkMode
                                     ? Colors.grey.shade400
@@ -398,15 +441,23 @@ class HomeView extends GetView<HomeController> {
           SizedBox(
             height: 200,
             child: ListView.separated(
-              itemCount: 10,
-              scrollDirection: Axis.horizontal,
-              separatorBuilder: (context, index) => SizedBox(
-                width: 15,
-              ),
-              itemBuilder: (context, index) => Bounceable(
-                  onTap: () => Get.to(detail.DetailScreen()),
-                  child: listCard()),
-            ),
+                itemCount: controller.popularRecipes.length,
+                scrollDirection: Axis.horizontal,
+                separatorBuilder: (context, index) => SizedBox(
+                      width: 15,
+                    ),
+                itemBuilder: (context, index) {
+                  final item = controller.popularRecipes[index];
+
+                  return Bounceable(
+                    onTap: () => controller.navigateToDetail(item, account),
+                    child: listCard(
+                        recipe: item,
+                        title: item.recipesTitleEn,
+                        duration: item.recipesDuration,
+                        imageURL: item.recipesImageUrl.first),
+                  );
+                }),
           ),
         ],
       );
@@ -506,40 +557,55 @@ class HomeView extends GetView<HomeController> {
     Widget listCard2() {
       return Container(
         height: Get.height * 0.3,
+        width: Get.width,
         padding: EdgeInsets.symmetric(vertical: 20),
         color: isDarkMode ? Colors.black : AppColor.secondaryColor,
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 16),
-          child: SingleChildScrollView(
-            child: Row(
-              children: [
-                SizedBox(
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            children: [
+              SizedBox(
                   width: Get.width * 0.25,
-                  child: Text(
-                    "home_khmer_food".tr,
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: isDarkMode ? Colors.white : AppColor.primaryColor,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-                Expanded(
-                  child: SizedBox(
-                    height: Get.height * 0.25,
-                    child: ListView.separated(
-                      itemBuilder: (context, index) => listCard(),
-                      separatorBuilder: (context, index) => SizedBox(
-                        width: 10,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        "home_khmer_food".tr,
+                        style: GoogleFonts.kantumruyPro(
+                          fontSize: 28,
+                          fontWeight: FontWeight.w500,
+                          color:
+                              isDarkMode ? Colors.white : AppColor.primaryColor,
+                        ),
                       ),
-                      itemCount: 10,
-                      scrollDirection: Axis.horizontal,
-                    ),
-                  ),
-                ),
-              ],
-            ),
+                    ],
+                  )),
+              Row(
+                spacing: 15,
+                children: [
+                  // for (var i in List.generate(10, (index) => index))
+                  //   listCard(
+                  //      recipe: ,
+                  //       duration: "10",
+                  //       title: "Apple",
+                  //       imageURL:
+                  //           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUaoato1UHQO1tmi4gYZzm4aH3QDNneQKZMQ&s")
+                ],
+              )
+
+              // SizedBox(
+              //   height: Get.height * 0.25,
+              //   child: ListView.separated(
+              //     itemBuilder: (context, index) => listCard(),
+              //     separatorBuilder: (context, index) => SizedBox(
+              //       width: 10,
+              //     ),
+              //     itemCount: 10,
+              //     scrollDirection: Axis.horizontal,
+              //   ),
+              // ),
+            ],
           ),
         ),
       );
@@ -560,7 +626,7 @@ class HomeView extends GetView<HomeController> {
           ),
           heroTag: "heroTag_${item.recipesId}",
           imageUrl:
-              item.recipesImageURL.isNotEmpty ? item.recipesImageURL.first : '',
+              item.recipesImageUrl.isNotEmpty ? item.recipesImageUrl.first : '',
           name: recipestitle,
           duration: 11,
           rating: 4.5,

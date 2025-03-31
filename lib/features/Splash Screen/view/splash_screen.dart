@@ -12,7 +12,7 @@ class SplashScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(SplashScreenController());
+    final controller = Get.find<SplashScreenController>();
     return Scaffold(
       body: FlutterSplashScreen(
         duration: Duration(seconds: 3),
@@ -24,47 +24,53 @@ class SplashScreen extends StatelessWidget {
             children: [
               Expanded(
                 flex: 2,
-                child: SvgPicture.asset(
-                  'assets/images/svg/PISA_logo.svg',
-                  width: 345,
-                ).elasticInDown(),
-              ),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20, vertical: 24),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "Sponsored by",
-                      style: TextStyle(
-                        color: Colors.black54,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Row(
-                          spacing: 2,
-                          children: [
-                            Image.asset('assets/images/png/CBRD - Logo.png')
-                                .fadeIn(
-                              delay: Duration(seconds: 1),
-                            ),
-                            Image.asset('assets/images/png/MPTC - Logo.png')
-                                .fadeIn(
-                              delay: Duration(milliseconds: 1300),
-                            ),
-                          ],
-                        ),
-                        Image.asset('assets/images/png/ANT_logo.png')
-                            .elasticIn(),
-                      ],
-                    )
-                  ],
+                child: SizedBox(
+                  width: Get.width * 0.75,
+                  child: SvgPicture.asset(
+                    'assets/images/svg/PISA_logo.svg',
+                    width: 345,
+                  ).elasticInDown(),
                 ),
               ),
+              SizedBox(
+                width: Get.width * 0.90,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(vertical: 24),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "Sponsored by",
+                        style: TextStyle(
+                          color: Colors.black54,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Row(
+                            spacing: 2,
+                            children: [
+                              Image.asset('assets/images/png/CBRD - Logo.png')
+                                  .fadeIn(
+                                delay: Duration(seconds: 1),
+                              ),
+                              Image.asset('assets/images/png/MPTC - Logo.png')
+                                  .fadeIn(
+                                delay: Duration(milliseconds: 1300),
+                              ),
+                            ],
+                          ),
+                          Image.asset('assets/images/png/ANT_logo.png')
+                              .elasticIn(),
+                        ],
+                      )
+                    ],
+                  ),
+                ),
+              )
             ],
           ),
         ),

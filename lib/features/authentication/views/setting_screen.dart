@@ -20,8 +20,8 @@ class SettingsScreen extends GetView<SettingScreenController> {
     // Get the theme controller
     final ThemeController themeController = Get.find<ThemeController>();
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
-
     // Get current locale
+    controller.loadAccount(account);
     final currentLocale =
         Get.locale?.languageCode == 'km' ? 'ភាសាខ្មែរ' : 'English';
 
@@ -87,7 +87,6 @@ class SettingsScreen extends GetView<SettingScreenController> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        // "profile_name".tr,
                         "${account.firstName} ${account.lastName}",
                         style: TextStyle(
                           fontSize: 18,
@@ -113,7 +112,7 @@ class SettingsScreen extends GetView<SettingScreenController> {
                   ),
                 ),
                 IconButton(
-                  onPressed: () {},
+                  onPressed: controller.navigateToChangeUserInfo,
                   icon: Icon(
                     Icons.edit,
                     color: AppColor.secondaryColor,
@@ -177,18 +176,12 @@ class SettingsScreen extends GetView<SettingScreenController> {
                     )),
 
                 // Information tile
-                Tile(
-                  title: 'change_info'.tr,
-                  icon: Icons.info_outline_rounded,
-                  onTap: () {
-                    // Handle change information action
-                    Get.snackbar(
-                      'change_info'.tr,
-                      'Feature coming soon!',
-                      snackPosition: SnackPosition.BOTTOM,
-                    );
-                  },
-                ),
+                if (controller.loginWith.value == 'email')
+                  Tile(
+                    title: 'change_info'.tr,
+                    icon: Icons.info_outline_rounded,
+                    onTap: controller.navigateToChangeUserInfo,
+                  ),
 
                 // Logout tile
                 Tile(
