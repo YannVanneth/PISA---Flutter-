@@ -41,7 +41,7 @@ android {
             signingConfig signingConfigs.debug
         }
         release {
-            // TODO: Add your own signing config for the release build.
+            //O: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig signingConfigs.debug
         }
@@ -51,6 +51,7 @@ android {
 
 dependencies{
     implementation 'com.facebook.android:facebook-android-sdk:latest.release'
+    implementation 'com.pusher:pusher-java-client:2.4.4'
 }
 
 

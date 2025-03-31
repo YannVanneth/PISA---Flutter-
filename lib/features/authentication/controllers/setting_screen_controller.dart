@@ -19,6 +19,29 @@ class SettingScreenController extends GetxController {
   late Rx<Color> heroBackgroundColor = Colors.white.obs;
 
   final Rx<UserModel> account = UserModel().obs;
+  final RxString loginWith = ''.obs;
+
+  @override
+  void onInit() {
+    loadLoginWith();
+
+    super.onInit();
+  }
+
+  void loadAccount(UserModel user) {
+    account.value = user;
+  }
+
+  void loadLoginWith() async {
+    final storage = FlutterSecureStorage(
+        aOptions: AndroidOptions(encryptedSharedPreferences: true));
+
+    final loginWithValue = await storage.read(key: 'LOGIN_WITH');
+    if (loginWithValue != null) {
+      loginWith.value = loginWithValue;
+    }
+  }
+
   // methods
   void changeLanguage() {
     final lang = PISATranslations.locale == Language.english.lang
@@ -34,6 +57,7 @@ class SettingScreenController extends GetxController {
 
     storage.write(key: 'IS_LOGIN', value: 'false');
     storage.delete(key: 'USER_ACCOUNT');
+    storage.delete(key: 'LOGIN_WITH');
 
     Get.offAllNamed(RoutesName.login);
   }
@@ -46,5 +70,9 @@ class SettingScreenController extends GetxController {
       Get.changeThemeMode(ThemeMode.light);
       isDarkMode(false);
     }
+  }
+
+  void navigateToChangeUserInfo() {
+    Get.toNamed(RoutesName.updateinfo, arguments: account.toJson());
   }
 }

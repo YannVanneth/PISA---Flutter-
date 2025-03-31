@@ -11,9 +11,6 @@ class WelcomeSplashScreen extends GetView<WelcomeScreenController> {
 
   @override
   Widget build(BuildContext context) {
-    Get.lazyPut(
-      () => WelcomeScreenController(),
-    );
     return GetX(
       init: controller,
       builder: (_) => Scaffold(
@@ -101,4 +98,11 @@ Widget afterLogin() {
       ],
     ),
   );
+}
+
+class WelcomeSplashScreenBinding extends Bindings {
+  @override
+  void dependencies() {
+    Get.lazyPut<WelcomeScreenController>(() => WelcomeScreenController());
+  }
 }

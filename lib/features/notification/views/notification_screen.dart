@@ -1,48 +1,59 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:get/get.dart';
+import 'package:pisa/features/notification/controller/notification_controller.dart';
 
 class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = Get.theme;
+    final controller = Get.find<NotificationController>();
 
-    return Scaffold(
-      backgroundColor: theme.scaffoldBackgroundColor,
-      appBar: AppBar(
-        surfaceTintColor: theme.scaffoldBackgroundColor,
-        leading: Bounceable(
-          onTap: () => Get.back(),
-          child: const Icon(Icons.arrow_back_ios_new_rounded),
-        ),
-        title: Text(
-          'noti_notification'.tr,
-          style: TextStyle(
-            fontWeight: FontWeight.w600,
+    return GetX(
+      init: controller,
+      builder: (_) => Scaffold(
+        backgroundColor: theme.scaffoldBackgroundColor,
+        appBar: AppBar(
+          surfaceTintColor: theme.scaffoldBackgroundColor,
+          leading: Bounceable(
+            onTap: () async {
+              await controller.markAsRead();
+              Get.back(result: controller.countUnreadNotifications());
+            },
+            child: const Icon(Icons.arrow_back_ios_new_rounded),
           ),
-        ),
-        centerTitle: true,
-        backgroundColor: theme.appBarTheme.backgroundColor,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.more_vert_rounded),
-            onPressed: () {},
+          title: Text(
+            'noti_notification'.tr,
+            style: TextStyle(
+              fontWeight: FontWeight.w600,
+            ),
           ),
-        ],
-      ),
-      body: ListView.separated(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        itemCount: 5,
-        separatorBuilder: (context, index) => const SizedBox(height: 8),
-        itemBuilder: (context, index) => NotificationCard(
-          title: "New Recipes Added!",
-          description: "We have updated 20 recipes. Check it out!",
-          date: "19-09-2022",
-          time: "10:49 PM",
-          isUnread: index < 2,
-          type: NotificationType.values[index % NotificationType.values.length],
+          centerTitle: true,
+          backgroundColor: theme.appBarTheme.backgroundColor,
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.more_vert_rounded),
+              onPressed: () {},
+            ),
+          ],
+        ),
+        body: ListView.separated(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          itemCount: controller.notifications.length,
+          separatorBuilder: (context, index) => const SizedBox(height: 8),
+          itemBuilder: (context, index) {
+            final notification = controller.notifications[index];
+            return NotificationCard(
+              title: notification.title,
+              description: notification.description,
+              date: notification.date,
+              time: notification.time,
+              isUnread: notification.isUnread,
+              type: notification.type,
+            );
+          },
         ),
       ),
     );
