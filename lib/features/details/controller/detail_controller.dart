@@ -1,7 +1,9 @@
 // detail_controller.dart
 import 'package:get/get.dart';
+import 'package:pisa/translations/pisa_localizations.dart';
+import '../../../core/models/recipes_model.dart';
 
-import '../../home_screen/model/recipe_model.dart';
+// import '../../home_screen/model/recipe_model.dart';
 
 class DetailController extends GetxController {
   final Rx<RecipeModel?> recipe = Rx<RecipeModel?>(null);
@@ -10,12 +12,14 @@ class DetailController extends GetxController {
   final RxBool isExpanded = false.obs;
   final RxInt selectedRating = 0.obs;
   late final RecipeModel arguments;
+  var isEnglish = false.obs;
 
   @override
   void onInit() {
     super.onInit();
     arguments = Get.arguments as RecipeModel;
     _loadRecipeData();
+    checkLanguage();
   }
 
   void toggleExpanded() {
@@ -32,6 +36,13 @@ class DetailController extends GetxController {
       Future.delayed(const Duration(seconds: 2), () => Get.back());
     }
   }
+  
+  void checkLanguage(){
+    if(PISATranslations.locale == Language.english.lang){
+      isEnglish.value = true;
+    }else{
+      isEnglish.value = false;
+    }
 
   String getTitle(bool isEnglish) {
     if (recipe.value == null) return isEnglish ? 'No title' : 'គ្មានចំណងជើង';
