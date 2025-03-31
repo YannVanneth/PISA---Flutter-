@@ -284,52 +284,55 @@ class _DetailScreenState extends State<DetailScreen> {
     return Column(
       children: [
         Expanded(
-          child: Builder(
-            builder: (context) {
-              final imageCount =
-                  controller.recipe.value?.recipesImageURL?.length ?? 0;
-              final images = controller.recipe.value?.recipesImageURL ?? [];
+          child: Hero(
+            tag: 'heroTag_${controller.recipe.value!.recipesId}',
+            child: Builder(
+              builder: (context) {
+                final imageCount =
+                    controller.recipe.value?.recipesImageURL?.length ?? 0;
+                final images = controller.recipe.value?.recipesImageURL ?? [];
 
-              // Handle case when there's exactly one image
-              if (imageCount == 1) {
-                return _carouselCartItem(
-                  child: _detailFigures(),
-                  imageUrl: images.first,
-                );
-              }
-
-              // Handle case when there are no images
-              if (imageCount == 0) {
-                return _carouselCartItem(
-                  child: _detailFigures(),
-                  imageUrl: 'https://via.placeholder.com/400',
-                );
-              }
-
-              // Handle multiple images with carousel
-              return InfiniteCarousel.builder(
-                itemCount: imageCount,
-                itemExtent: Get.width * 0.95,
-                center: true,
-                anchor: 0.5,
-                velocityFactor: 0.6,
-                onIndexChanged: (index) {},
-                axisDirection: Axis.horizontal,
-                loop: imageCount > 1,
-                // Only loop if multiple images
-                physics: imageCount > 1
-                    ? const AlwaysScrollableScrollPhysics()
-                    : const NeverScrollableScrollPhysics(),
-                // Disable scroll for single image
-                itemBuilder: (context, itemIndex, realIndex) {
-                  final safeIndex = realIndex % imageCount;
+                // Handle case when there's exactly one image
+                if (imageCount == 1) {
                   return _carouselCartItem(
                     child: _detailFigures(),
-                    imageUrl: images[safeIndex],
+                    imageUrl: images.first,
                   );
-                },
-              );
-            },
+                }
+
+                // Handle case when there are no images
+                if (imageCount == 0) {
+                  return _carouselCartItem(
+                    child: _detailFigures(),
+                    imageUrl: 'https://via.placeholder.com/400',
+                  );
+                }
+
+                // Handle multiple images with carousel
+                return InfiniteCarousel.builder(
+                  itemCount: imageCount,
+                  itemExtent: Get.width * 0.95,
+                  center: true,
+                  anchor: 0.5,
+                  velocityFactor: 0.6,
+                  onIndexChanged: (index) {},
+                  axisDirection: Axis.horizontal,
+                  loop: imageCount > 1,
+                  // Only loop if multiple images
+                  physics: imageCount > 1
+                      ? const AlwaysScrollableScrollPhysics()
+                      : const NeverScrollableScrollPhysics(),
+                  // Disable scroll for single image
+                  itemBuilder: (context, itemIndex, realIndex) {
+                    final safeIndex = realIndex % imageCount;
+                    return _carouselCartItem(
+                      child: _detailFigures(),
+                      imageUrl: images[safeIndex],
+                    );
+                  },
+                );
+              },
+            ),
           ),
         ),
       ],
@@ -459,7 +462,7 @@ class _DetailScreenState extends State<DetailScreen> {
                     fontWeight: FontWeight.bold,
                     color: pisa_styles.AppColor.secondaryColor,
                   ),
-                  trimLength: Get.locale == Language.english.lang ? 140 : 160),
+                  trimLength: Get.locale == Language.english.lang ? 70 : 140),
             ),
           );
         }

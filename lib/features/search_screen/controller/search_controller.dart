@@ -223,6 +223,7 @@ class SearchDataController extends GetxController {
         uniqueIds.add(recipesId);
       }
     }
+    print("Handle Response Data ${uniqueData}");
     return uniqueData;
   }
 
