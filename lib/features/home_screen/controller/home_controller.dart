@@ -42,10 +42,10 @@ class HomeController extends GetxController {
 
   Future<void> loadPopular() async {
     final response =
-        await PisaServer().dio.get('${PisaServer().baseURL}/v1/recipes');
+        await homeServer.dio.get('${homeServer.baseURL}/v1/recipes');
     if (response.statusCode == 200) {
       final data = List<RecipeModel>.from(
-          response.data.map((x) => RecipeModel.fromJson(x)));
+          response.data['data'].map((x) => RecipeModel.fromJson(x)));
 
       popularRecipes.addAll(data);
     }
@@ -84,23 +84,21 @@ class HomeController extends GetxController {
         hasMore(true);
       }
 
-      final response = await homeServer.dio.get(
+      var response = await homeServer.dio.get(
         '${homeServer.baseURL}/v1/recipes',
         queryParameters: {
           'page': currentPage,
           'per_page': perPage,
         },
         options: Options(
-          receiveTimeout: const Duration(seconds: 15),
-          sendTimeout: const Duration(seconds: 15),
+          receiveTimeout: const Duration(seconds: 8),
+          sendTimeout: const Duration(seconds: 10),
         ),
       );
 
       if (response.statusCode == 200) {
         print("Data Response ${response.data}");
-        final responseData = response.data['data'] as List; // Assuming Laravel pagination format
-//         final responseData =
-//             response.data['data'] as List; // Assuming Laravel pagination format
+        final responseData = response.data['data'] as List;
         final meta = response.data['meta'];
         print("Data Response ${meta}");
         final newRecipes = responseData
@@ -120,13 +118,12 @@ class HomeController extends GetxController {
       }
     } on DioException catch (e) {
       if (e.response?.statusCode == 404) {
-        // Handle empty results gracefully
         if (!loadMore) {
           recipes.clear();
         }
         hasMore(false);
       } else {
-        errorMessage(e.message ?? 'Unknown error occurred');
+        errorMessage("Error: ${e.message}");
         hasError(true);
       }
       if (loadMore) currentPage--;

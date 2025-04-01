@@ -620,10 +620,7 @@ class HomeView extends GetView<HomeController> {
           recipestitle = item.recipesTitleKm;
         }
         return PisaFoodItemCard(
-          onTap: () => Get.toNamed(
-            RoutesName.details,
-            arguments: item,
-          ),
+          onTap: () => controller.navigateToDetail(item, account),
           heroTag: "heroTag_${item.recipesId}",
           imageUrl:
               item.recipesImageUrl.isNotEmpty ? item.recipesImageUrl.first : '',

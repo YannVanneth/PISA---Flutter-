@@ -457,7 +457,7 @@ class _DetailScreenState extends State<DetailScreen> {
                     fontWeight: FontWeight.bold,
                     color: pisa_styles.AppColor.secondaryColor,
                   ),
-                  trimLength: Get.locale == Language.english.lang ? 70 : 140),
+                  trimLength: Get.locale == Language.english.lang ? 80 : 140),
             ),
           );
         }
