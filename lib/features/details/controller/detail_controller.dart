@@ -36,26 +36,27 @@ class DetailController extends GetxController {
       Future.delayed(const Duration(seconds: 2), () => Get.back());
     }
   }
-  
-  void checkLanguage(){
-    if(PISATranslations.locale == Language.english.lang){
+
+  void checkLanguage() {
+    if (PISATranslations.locale == Language.english.lang) {
       isEnglish.value = true;
-    }else{
+    } else {
       isEnglish.value = false;
     }
 
-  String getTitle(bool isEnglish) {
-    if (recipe.value == null) return isEnglish ? 'No title' : 'គ្មានចំណងជើង';
-    return isEnglish
-        ? recipe.value!.recipesTitleEn
-        : recipe.value!.recipesTitleKm;
-  }
+    String getTitle(bool isEnglish) {
+      if (recipe.value == null) return isEnglish ? 'No title' : 'គ្មានចំណងជើង';
+      return isEnglish
+          ? recipe.value!.recipesTitleEn
+          : recipe.value!.recipesTitleKm;
+    }
 
-  String getDescription(bool isEnglish) {
-    if (recipe.value == null)
-      return isEnglish ? 'No description' : 'គ្មានការពិពណ៌នា';
-    return isEnglish
-        ? recipe.value!.recipesDescriptionEn
-        : recipe.value!.recipesDescriptionKm;
+    String getDescription(bool isEnglish) {
+      if (recipe.value == null)
+        return isEnglish ? 'No description' : 'គ្មានការពិពណ៌នា';
+      return isEnglish
+          ? recipe.value!.recipesDescriptionEn
+          : recipe.value!.recipesDescriptionKm;
+    }
   }
 }

@@ -9,10 +9,10 @@ import 'package:pisa/routes/app_routes.dart';
 import 'package:pisa/widgets/pisa_food_item_card.dart';
 import 'package:wolt_modal_sheet/wolt_modal_sheet.dart';
 
-import '../../core/models/Ingredient_models.dart';
 import '../../core/models/category_model.dart';
 import '../../data/search_category.dart';
 import '../../translations/pisa_localizations.dart';
+import '../home_screen/model/ingredients_model.dart';
 import '../home_screen/model/recipe_model.dart';
 
 class SearchScreen extends StatefulWidget {
@@ -361,7 +361,7 @@ class _SearchScreenState extends State<SearchScreen> {
     final isDarkMode = brightness == Brightness.dark;
     var controller = Get.find<SearchDataController>();
     final isKhmer = PISATranslations.locale == Language.khmer.lang;
-    await FilterListDialog.display<IngredientModel>(
+    await FilterListDialog.display<IngredientsModel>(
       context,
       listData: controller.ingredientList,
       selectedListData: controller.selectedIngredients,

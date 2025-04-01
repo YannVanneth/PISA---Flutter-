@@ -35,20 +35,26 @@ class RecipeModel {
 
   factory RecipeModel.fromJson(Map<String, dynamic> json) {
     return RecipeModel(
-      recipesId: json['recipes_id'],
-      recipesTitleKm: json['recipes_title_km'],
-      recipesTitleEn: json['recipes_title_en'],
-      recipesDescriptionKm: json['recipes_description_km'],
-      recipesDescriptionEn: json['recipes_description_en'],
+      recipesId: json['recipes_id'] ?? 0,
+      recipesTitleKm: json['recipes_title_km'] ?? '',
+      recipesTitleEn: json['recipes_title_en'] ?? '',
+      recipesDescriptionKm: json['recipes_description_km'] ?? '',
+      recipesDescriptionEn: json['recipes_description_en'] ?? '',
       recipesImageUrl: List<String>.from(jsonDecode(json['recipes_image_url'])),
-      recipesVideoUrl: json['recipes_video_url'],
-      recipesViewCounts: json['recipes_view_counts'],
-      recipesDuration: json['recipes_duration'],
-      recipeCategoriesId: json['recipe_category']['recipe_categories_id'],
-      ingredients: List<IngredientsModel>.from(
-          json['ingredients'].map((x) => IngredientsModel.fromJson(x))),
-      cookingSteps: List<CookingStepModel>.from(
-          json['cooking_steps'].map((x) => CookingStepModel.fromJson(x))),
+      recipesVideoUrl: json['recipes_video_url'] ?? '',
+      recipesViewCounts: json['recipes_view_counts'] ?? 0,
+      recipesDuration: json['recipes_duration'] ?? '',
+      recipeCategoriesId: json['recipe_category'] != null
+          ? json['recipe_category']['recipe_categories_id'] ?? 0
+          : 0,
+      ingredients: json['ingredients'] != null
+          ? List<IngredientsModel>.from(
+          (json['ingredients'] as List).map((x) => IngredientsModel.fromJson(x)))
+          : [],
+      cookingSteps: json['cooking_steps'] != null
+          ? List<CookingStepModel>.from(
+          (json['cooking_steps'] as List).map((x) => CookingStepModel.fromJson(x)))
+          : [],
     );
   }
 
