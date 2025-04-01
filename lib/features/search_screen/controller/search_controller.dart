@@ -8,9 +8,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pisa/core/constants/pisa_server.dart';
-import '../../../core/models/Ingredient_models.dart';
 import '../../../core/models/category_model.dart';
-import '../../../core/models/recipes_model.dart';
+import '../../home_screen/model/ingredients_model.dart';
 
 enum SearchType { recipe, category, ingredient, all }
 
@@ -20,7 +19,7 @@ class LRUCache<K, V> {
 
   LRUCache({required this.maxSize});
 
-  bool containsKey(K key) => _cache.containsKey(key);
+  bool containsKey(K key) => _cache.containsValue(key);
 
   V? operator [](K key) {
     final value = _cache.remove(key);
@@ -50,9 +49,9 @@ class SearchDataController extends GetxController {
   final selectedCategoryIndex = RxInt(0);
   final selectedValue = RxString('');
   final recipesList = RxList<dynamic>([]);
-  final ingredientList = RxList<IngredientModel>([]);
+  final ingredientList = RxList<IngredientsModel>([]);
   final categoryList = RxList<CategoryModel>([]);
-  final selectedIngredients = RxList<IngredientModel>([]);
+  final selectedIngredients = RxList<IngredientsModel>([]);
   final categorySelected = RxList<CategoryModel>([]);
 
   // Controllers and Focus
@@ -72,8 +71,8 @@ class SearchDataController extends GetxController {
 
   // Dio Client with optimized configuration
   final Dio _dio = Dio(BaseOptions(
-    connectTimeout: const Duration(seconds: 8),
-    receiveTimeout: const Duration(seconds: 10),
+    connectTimeout: const Duration(seconds: 15),
+    receiveTimeout: const Duration(seconds: 15),
     persistentConnection: true,
   ));
 
@@ -171,11 +170,13 @@ class SearchDataController extends GetxController {
     _retryCount = 0;
 
     try {
-      final response = await _dio.get(
-        "${serverSearch.baseURL}/v1/search",
+      final response = await serverSearch.dio.get(
+        "${serverSearch.baseURL}/v1/search/ingredients",
         queryParameters: {'ingredients': queryText},
         cancelToken: _currentCancelToken,
       );
+      print("API Response: ${response.data}");
+
 
       await _handleResponse(response, queryText);
       _retryCount = 0;
@@ -194,23 +195,24 @@ class SearchDataController extends GetxController {
     if (response.statusCode == 200) {
       try {
         final data = await compute(_parseResponseData, response.data);
+        print("Parsed Data: $data");
         if (data.isNotEmpty) {
           searchlist.assignAll(data);
-          _lastSuccessfulQuery = queryText;
-          _searchCache[queryText] = List.from(data);
         } else {
           searchlist.clear();
         }
       } catch (e) {
-        searchlist.clear();
         print('Data parsing error: $e');
+        searchlist.clear();
       }
     } else {
       searchlist.clear();
     }
   }
 
+
   static List<dynamic> _parseResponseData(dynamic data) {
+    print("Raw Data Before Parsing: $data");
     if (data is! List || data.isEmpty) return [];
 
     final uniqueData = <dynamic>[];
@@ -223,7 +225,7 @@ class SearchDataController extends GetxController {
         uniqueIds.add(recipesId);
       }
     }
-    print("Handle Response Data ${uniqueData}");
+    print("Filtered Unique Data: $uniqueData");
     return uniqueData;
   }
 
@@ -364,7 +366,7 @@ class SearchDataController extends GetxController {
 
       if (response.statusCode == 200) {
         ingredientList.assignAll(
-          (response.data as List).map((json) => IngredientModel.fromJson(json)).toList(),
+          (response.data as List).map((json) => IngredientsModel.fromJson(json)).toList(),
         );
       }
     } on DioException catch (e) {

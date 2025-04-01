@@ -3,7 +3,7 @@ class IngredientsModel {
   final int recipesId;
   final String ingredientsNameEn;
   final String ingredientsNameKm;
-  final int ingredientsQuantity;
+  final String ingredientsQuantity;
   final String ingredientsUnitEN;
   final String ingredientsUnitKM;
   final String ingredientsImageUrl;
