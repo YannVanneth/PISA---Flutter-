@@ -9,6 +9,7 @@ import 'package:pisa/features/bottom_nav/binding/home_binding.dart';
 import 'package:pisa/features/bottom_nav/nav_screen.dart';
 import 'package:pisa/features/chat/chat_screen.dart';
 import 'package:pisa/features/details/view/detail_screen.dart';
+import 'package:pisa/features/favorite_screen/binding/favorite_binding.dart';
 import 'package:pisa/features/filter_screen/filter_screen.dart';
 import 'package:pisa/features/home_screen/views/home_view.dart';
 import 'package:pisa/features/notification/views/notification_screen.dart';
@@ -55,7 +56,11 @@ var appRoutes = [
     page: () => NavigationBarScreen(),
     binding: HomeBinding(),
   ),
-  GetPage(name: RoutesName.favorite, page: () => FavoriteScreen()),
+  GetPage(
+    name: RoutesName.favorite,
+    page: () => FavoriteScreen(),
+    binding: FavoriteBinding(),
+  ),
   GetPage(name: RoutesName.updateinfo, page: () => UpdateInformation()),
   GetPage(name: RoutesName.verify, page: () => VerifyScreen()),
   GetPage(

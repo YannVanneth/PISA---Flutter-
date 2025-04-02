@@ -27,6 +27,7 @@ class HomeController extends GetxController {
   int currentPage = 1;
   final int perPage = 10;
   final hasMore = true.obs;
+  var isFavorite = false.obs;
 
   var isEnglish = false.obs;
 
@@ -41,8 +42,12 @@ class HomeController extends GetxController {
   }
 
   Future<void> loadPopular() async {
-    final response =
-        await homeServer.dio.get('${homeServer.baseURL}/v1/recipes');
+    final response = await homeServer.dio
+        .get('${homeServer.baseURL}/v1/recipes', queryParameters: {
+      'page': 1,
+      'per_page': 5,
+    });
+    print("Popular Recipes : ${response.data}");
     if (response.statusCode == 200) {
       final data = List<RecipeModel>.from(
           response.data['data'].map((x) => RecipeModel.fromJson(x)));
@@ -95,7 +100,7 @@ class HomeController extends GetxController {
           sendTimeout: const Duration(seconds: 10),
         ),
       );
-
+      print("Status code : ${response.statusCode}");
       if (response.statusCode == 200) {
         print("Data Response ${response.data}");
         final responseData = response.data['data'] as List;
@@ -122,6 +127,7 @@ class HomeController extends GetxController {
           recipes.clear();
         }
         hasMore(false);
+        Get.snackbar("Error", e.response.toString());
       } else {
         errorMessage("Error: ${e.message}");
         hasError(true);

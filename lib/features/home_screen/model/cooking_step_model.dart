@@ -13,10 +13,10 @@ class CookingStepModel {
 
   factory CookingStepModel.fromJson(Map<String, dynamic> json) {
     return CookingStepModel(
-      recipesId: json['recipes_id'],
-      stepNumber: json['steps_number'],
-      cookingInstructionsKm: json['cooking_instruction_km'],
-      cookingInstructionsEn: json['cooking_instruction_en'],
+      recipesId: json['recipes_id'] ?? 0,
+      stepNumber: json['steps_number'] ?? 0,
+      cookingInstructionsKm: json['cooking_instruction_km'] ?? '',
+      cookingInstructionsEn: json['cooking_instruction_en'] ?? '',
     );
   }
 

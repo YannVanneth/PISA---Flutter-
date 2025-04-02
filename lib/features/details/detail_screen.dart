@@ -280,12 +280,12 @@ class _DetailScreenState extends State<DetailScreen> {
       children: [
         Expanded(
           child: Hero(
-            tag: 'heroTag_${controller.recipe.value!.recipesId}',
+            tag: 'heroTag_${controller.recipe.recipesId}',
             child: Builder(
               builder: (context) {
                 final imageCount =
-                    controller.recipe.value?.recipesImageURL?.length ?? 0;
-                final images = controller.recipe.value?.recipesImageURL ?? [];
+                    controller.recipe.recipesImageURL.length;
+                final images = controller.recipe.recipesImageURL;
 
                 // Handle case when there's exactly one image
                 if (imageCount == 1) {
@@ -400,15 +400,15 @@ class _DetailScreenState extends State<DetailScreen> {
 
       String getRecipeName() {
         // First check if recipe exists
-        if (controller.recipe.value == null) {
+        if (controller.recipe.isNull) {
           return PISATranslations.locale == Language.english.lang
               ? 'No Recipe Name'
               : 'គ្មានឈ្មោះម្ហូប';
         }
         final isEnglish = PISATranslations.locale == Language.english.lang;
         return isEnglish
-            ? controller.recipe.value?.recipesTitleEn ?? 'No Recipe Name'
-            : controller.recipe.value?.recipesTitleKm ?? 'គ្មានឈ្មោះម្ហូប';
+            ? controller.recipe.recipesTitleEn
+            : controller.recipe.recipesTitleKm;
       }
 
       return Row(
@@ -440,8 +440,8 @@ class _DetailScreenState extends State<DetailScreen> {
             child: RichReadMoreText(
               TextSpan(
                   text: controller.isEnglish.value
-                      ? controller.recipe.value!.recipesDescriptionEn
-                      : controller.recipe.value!.recipesDescriptionKm),
+                      ? controller.recipe.recipesDescriptionEn
+                      : controller.recipe.recipesDescriptionKm),
               settings: LengthModeSettings(
                   trimExpandedText: "detail_seeless".tr,
                   trimCollapsedText: "detail_seemore".tr,
