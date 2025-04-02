@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:pisa/features/favorite_screen/model/favorite_model.dart';
 import 'package:pisa/features/home_screen/model/cooking_step_model.dart';
 import 'package:pisa/features/home_screen/model/ingredients_model.dart';
 
@@ -16,6 +17,7 @@ class RecipeModel {
   final int recipeCategoriesId;
   final List<IngredientsModel> ingredients;
   final List<CookingStepModel> cookingSteps;
+  final List<FavoriteModel> favorites;
   // final List<>
 
   RecipeModel({
@@ -31,6 +33,7 @@ class RecipeModel {
     required this.recipeCategoriesId,
     required this.ingredients,
     required this.cookingSteps,
+    required this.favorites,
   });
 
   factory RecipeModel.fromJson(Map<String, dynamic> json) {
@@ -54,6 +57,9 @@ class RecipeModel {
       cookingSteps: json['cooking_steps'] != null
           ? List<CookingStepModel>.from(
           (json['cooking_steps'] as List).map((x) => CookingStepModel.fromJson(x)))
+          : [],
+      favorites: json['favorites'] != null ? List<FavoriteModel>.from(
+          (json['favorites'] as List).map((x) => FavoriteModel.fromJson(x)))
           : [],
     );
   }
