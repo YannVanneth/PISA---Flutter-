@@ -21,14 +21,14 @@ class IngredientsModel {
 
   factory IngredientsModel.fromJson(Map<String, dynamic> json) {
     return IngredientsModel(
-      ingredientsId: json['ingredients_id'],
-      recipesId: json['recipes_id'],
-      ingredientsNameEn: json['ingredients_name_en'],
-      ingredientsNameKm: json['ingredients_name_km'],
-      ingredientsQuantity: json['ingredients_quantity'],
-      ingredientsUnitEN: json['ingredients_unit_en'],
-      ingredientsUnitKM: json['ingredients_unit_km'],
-      ingredientsImageUrl: json['ingredients_image_url'],
+      ingredientsId: json['ingredients_id'] ?? 0,
+      recipesId: json['recipes_id'] ?? 0,
+      ingredientsNameEn: json['ingredients_name_en'] ?? '',
+      ingredientsNameKm: json['ingredients_name_km'] ?? '',
+      ingredientsQuantity: json['ingredients_quantity'] ?? '',
+      ingredientsUnitEN: json['ingredients_unit_en'] ?? '',
+      ingredientsUnitKM: json['ingredients_unit_km'] ?? '',
+      ingredientsImageUrl: json['ingredients_image_url'] ?? '',
     );
   }
 
