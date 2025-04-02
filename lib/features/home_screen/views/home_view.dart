@@ -12,6 +12,7 @@ import 'package:pisa/translations/pisa_localizations.dart';
 import 'package:pisa/widgets/pisa_food_item_card.dart';
 import 'package:soft_edge_blur/soft_edge_blur.dart';
 
+import '../../favorite_screen/controller/favorite_controller.dart';
 import '../controller/home_controller.dart';
 import '../model/recipe_model.dart';
 import '../model/user_model.dart';
@@ -619,6 +620,13 @@ class HomeView extends GetView<HomeController> {
         } else {
           recipestitle = item.recipesTitleKm;
         }
+        final favController = Get.find<FavoriteController>();
+        bool isFavorite = item.favorites.isNotEmpty
+            ? item.favorites.first.favoriteStatus == 1
+            : false;
+        final isFavoriteNotifier = ValueNotifier<bool>(
+            item.favorites.isNotEmpty ? item.favorites.first.favoriteStatus == 1 : false
+        );
         return PisaFoodItemCard(
           onTap: () => controller.navigateToDetail(item, account),
           heroTag: "heroTag_${item.recipesId}",
@@ -627,8 +635,13 @@ class HomeView extends GetView<HomeController> {
           name: recipestitle,
           duration: 11,
           rating: 4.5,
-          isFavorite: ValueNotifier<bool>(false),
-          onFavoritePressed: (isFav) => print("Favorite status: $isFav"),
+          isFavorite: isFavoriteNotifier,
+          onFavoritePressed: (isFav) {
+            // isFavoriteNotifier =!isFavoriteNotifier;
+            // favController.addToFavorite(
+            //     item.recipesId, account.userProfileId!);
+            favController.toggleFavorite(item.recipesId, account.userProfileId!);
+          },
         );
       }
 

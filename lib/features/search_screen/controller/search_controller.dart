@@ -13,32 +13,6 @@ import '../../home_screen/model/ingredients_model.dart';
 
 enum SearchType { recipe, category, ingredient, all }
 
-class LRUCache<K, V> {
-  final int maxSize;
-  final LinkedHashMap<K, V> _cache = LinkedHashMap();
-
-  LRUCache({required this.maxSize});
-
-  bool containsKey(K key) => _cache.containsValue(key);
-
-  V? operator [](K key) {
-    final value = _cache.remove(key);
-    if (value != null) {
-      _cache[key] = value;
-    }
-    return value;
-  }
-
-  void operator []=(K key, V value) {
-    _cache[key] = value;
-    if (_cache.length > maxSize) {
-      _cache.remove(_cache.keys.first);
-    }
-  }
-
-  void clear() => _cache.clear();
-}
-
 class SearchDataController extends GetxController {
   // UI Related Observables
   final imgurl = RxString("https://example.com/default-image.jpg");
@@ -64,9 +38,15 @@ class SearchDataController extends GetxController {
   Timer? _debounce;
   CancelToken? _currentCancelToken;
 
-  // Cache and State Management
-  final _searchCache = LRUCache<String, List<dynamic>>(maxSize: 20);
-  String? _lastSuccessfulQuery;
+  //ingredient time
+  Timer? _searchDebounceTimer;
+  final _searchDebounceDuration = const Duration(seconds: 2);
+
+  //category time
+  Timer? _categorySearchTimer;
+  final _searchDelay = const Duration(seconds: 2);
+  Timer? _searchTimer;
+
   int _retryCount = 0;
 
   // Dio Client with optimized configuration
@@ -88,6 +68,7 @@ class SearchDataController extends GetxController {
     searchText.removeListener(_onSearchTextChanged);
     _debounce?.cancel();
     _currentCancelToken?.cancel();
+    _categorySearchTimer?.cancel();
     searchText.dispose();
     focusNode.dispose();
     super.onClose();
@@ -151,44 +132,48 @@ class SearchDataController extends GetxController {
   }
 
   Future<void> performSearchByAll() async {
-    if (isloading.value) return;
+    // Cancel any pending search
+    _searchTimer?.cancel();
+    _currentCancelToken?.cancel();
+    _currentCancelToken = CancelToken();
 
     final queryText = searchText.text.trim();
+
+    // Minimum search length check
     if (queryText.isEmpty || queryText.length < 2) {
       searchlist.clear();
       return;
     }
 
-    if (_searchCache.containsKey(queryText)) {
-      searchlist.assignAll(_searchCache[queryText]!);
-      return;
-    }
+    // Set up delayed search
+    _searchTimer = Timer(_searchDelay, () async {
+      if (isloading.value) return;
+      isloading.value = true;
 
-    if (_lastSuccessfulQuery == queryText) return;
+      try {
+        final response = await serverSearch.dio.get<List<dynamic>>(
+          "${serverSearch.baseURL}/v1/search/ingredients",
+          queryParameters: {'ingredients': queryText},
+          cancelToken: _currentCancelToken,
+          options: Options(
+            responseType: ResponseType.json,
+            validateStatus: (status) => true, // Handle all status codes
+          ),
+        );
 
-    isloading.value = true;
-    _retryCount = 0;
-
-    try {
-      final response = await serverSearch.dio.get(
-        "${serverSearch.baseURL}/v1/search/ingredients",
-        queryParameters: {'ingredients': queryText},
-        cancelToken: _currentCancelToken,
-      );
-      print("API Response: ${response.data}");
-
-
-      await _handleResponse(response, queryText);
-      _retryCount = 0;
-    } on DioException catch (e) {
-      _handleDioError(e, queryText);
-    } on TimeoutException catch (_) {
-      _handleTimeout(queryText);
-    } catch (e) {
-      _handleGenericError(e, queryText);
-    } finally {
-      isloading.value = false;
-    }
+        if (response.statusCode == 200) {
+          await _handleResponse(response, queryText);
+        } else {
+          throw Exception('API returned ${response.statusCode}');
+        }
+      } on DioException catch (e) {
+        if (e.type != DioExceptionType.cancel) {
+          _handleDioError(e, queryText);
+        }
+      } finally {
+        isloading.value = false;
+      }
+    });
   }
 
   Future<void> _handleResponse(response, String queryText) async {
@@ -209,7 +194,6 @@ class SearchDataController extends GetxController {
       searchlist.clear();
     }
   }
-
 
   static List<dynamic> _parseResponseData(dynamic data) {
     print("Raw Data Before Parsing: $data");
@@ -269,7 +253,10 @@ class SearchDataController extends GetxController {
   }
 
   Future<void> performSearchByRecipes() async {
-    if (isloading.value) return;
+    // Cancel any pending search
+    _categorySearchTimer?.cancel();
+    _currentCancelToken?.cancel();
+    _currentCancelToken = CancelToken();
 
     final queryText = searchText.text.trim();
     if (queryText.isEmpty) {
@@ -277,84 +264,107 @@ class SearchDataController extends GetxController {
       return;
     }
 
-    isloading.value = true;
+    // Set up new delayed search
+    _categorySearchTimer = Timer(_searchDelay, () async {
+      if (isloading.value) return;
+      isloading.value = true;
 
-    try {
-      final response = await _dio.get(
-        "${serverSearch.baseURL}/v1/search/recipes",
-        queryParameters: {'recipeName': queryText},
-        cancelToken: _currentCancelToken,
-      );
+      try {
+        final response = await _dio.get(
+          "${serverSearch.baseURL}/v1/search/recipes",
+          queryParameters: {'recipeName': queryText},
+          cancelToken: _currentCancelToken,
+        );
 
-      await _handleResponse(response, queryText);
-    } on DioException catch (e) {
-      _handleDioError(e, queryText);
-    } finally {
-      isloading.value = false;
-    }
+        await _handleResponse(response, queryText);
+      } on DioException catch (e) {
+        _handleDioError(e, queryText);
+      } finally {
+        isloading.value = false;
+      }
+    });
   }
 
   Future<void> performSearchByCategory() async {
-    if (isloading.value) return;
+    // Cancel any pending search timer and request
+    _categorySearchTimer?.cancel();
+    _currentCancelToken?.cancel();
+    _currentCancelToken = CancelToken();
 
-    isloading.value = true;
+    // Set up new delayed search
+    _categorySearchTimer = Timer(_searchDelay, () async {
+      if (isloading.value) return;
+      isloading.value = true;
 
-    try {
-      final response = await _dio.get(
-        "${serverSearch.baseURL}/v1/search/categoryies",
-        queryParameters: {'category': selectedValue.value},
-        cancelToken: _currentCancelToken,
-      );
-
-      if (response.statusCode == 200) {
-        searchlist.assignAll(response.data ?? []);
+      try {
+        final response = await _dio.get(
+          "${serverSearch.baseURL}/v1/search/categoryies",
+          queryParameters: {'category': selectedValue.value},
+          cancelToken: _currentCancelToken,
+        );
+        if (response.statusCode == 200) {
+          searchlist.assignAll((response.data as List?)
+                  ?.map((item) => item as Map<String, dynamic>)
+                  .toList() ??
+              []);
+        } else if (response.statusCode == 404) {
+          searchlist.clear();
+          Get.snackbar('Info', 'No recipes found for this category');
+        }
+      } on DioException catch (e) {
+        if (e.type != DioExceptionType.cancel) {
+          Get.snackbar(
+            'Error',
+            'Failed to search: ${e.message ?? "Unknown error"}',
+            snackPosition: SnackPosition.BOTTOM,
+          );
+        }
+      } finally {
+        isloading.value = false;
       }
-    } on DioException catch (e) {
-      _handleCategorySearchError(e);
-    } finally {
-      isloading.value = false;
-    }
-  }
-
-  void _handleCategorySearchError(DioException e) {
-    searchlist.clear();
-    if (e.type != DioExceptionType.cancel) {
-      Get.snackbar('Error', 'Failed to search categories');
-    }
+    });
   }
 
   Future<void> performSearchByIngredient() async {
-    if (isloading.value) return;
+    // 1. Cancel previous timer and request
+    _searchDebounceTimer?.cancel();
+    _currentCancelToken?.cancel();
+    _currentCancelToken = CancelToken();
 
-    isloading.value = true;
+    // 2. Start new debounce timer
+    _searchDebounceTimer = Timer(_searchDebounceDuration, () async {
+      if (isloading.value) return;
+      isloading.value = true;
 
-    try {
-      final ingredientsList = selectedIngredients
-          .where((ingredient) => ingredient.ingredientsNameEn.trim().isNotEmpty)
-          .map((ingredient) => ingredient.ingredientsNameEn.trim())
-          .toList();
+      try {
+        final ingredientsList = selectedIngredients
+            .where(
+                (ingredient) => ingredient.ingredientsNameEn.trim().isNotEmpty)
+            .map((ingredient) => ingredient.ingredientsNameEn.trim())
+            .toList();
 
-      if (ingredientsList.isEmpty) {
-        searchlist.clear();
-        return;
+        if (ingredientsList.isEmpty) {
+          searchlist.clear();
+          return;
+        }
+
+        final response = await _dio.get(
+          "${serverSearch.baseURL}/v1/search/ingredients",
+          queryParameters: {'ingredients': ingredientsList},
+          cancelToken: _currentCancelToken,
+        );
+
+        if (response.statusCode == 200) {
+          searchlist.assignAll((response.data as List? ?? []));
+        }
+      } on DioException catch (e) {
+        if (e.type != DioExceptionType.cancel) {
+          Get.snackbar('Error', 'Failed to search by ingredients');
+        }
+      } finally {
+        isloading.value = false;
       }
-
-      final response = await _dio.get(
-        "${serverSearch.baseURL}/v1/search/ingredients",
-        queryParameters: {'ingredients': ingredientsList},
-        cancelToken: _currentCancelToken,
-      );
-
-      if (response.statusCode == 200) {
-        searchlist.assignAll(response.data ?? []);
-      }
-    } on DioException catch (e) {
-      if (e.type != DioExceptionType.cancel) {
-        Get.snackbar('Error', 'Failed to search by ingredients');
-      }
-    } finally {
-      isloading.value = false;
-    }
+    });
   }
 
   Future<void> fetchIngredients() async {
@@ -366,7 +376,9 @@ class SearchDataController extends GetxController {
 
       if (response.statusCode == 200) {
         ingredientList.assignAll(
-          (response.data as List).map((json) => IngredientsModel.fromJson(json)).toList(),
+          (response.data as List)
+              .map((json) => IngredientsModel.fromJson(json))
+              .toList(),
         );
       }
     } on DioException catch (e) {
@@ -391,7 +403,8 @@ class SearchDataController extends GetxController {
 
         for (var json in data.cast<Map<String, dynamic>>()) {
           final category = CategoryModel.fromJson(json);
-          final uniqueKey = '${category.recipeCategoriesEn}|${category.recipeCategoriesKm}';
+          final uniqueKey =
+              '${category.recipeCategoriesEn}|${category.recipeCategoriesKm}';
           if (uniqueNames.add(uniqueKey)) {
             tempList.add(category);
           }

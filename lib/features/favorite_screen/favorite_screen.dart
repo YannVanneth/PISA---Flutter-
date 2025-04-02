@@ -9,10 +9,10 @@ class FavoriteScreen extends StatefulWidget {
   const FavoriteScreen({super.key});
 
   @override
-  State<FavoriteScreen> createState() => _WistlistScreenState();
+  State<FavoriteScreen> createState() => _FavoriteScreenState();
 }
 
-class _WistlistScreenState extends State<FavoriteScreen> {
+class _FavoriteScreenState extends State<FavoriteScreen> {
   @override
   Widget build(BuildContext context) {
     return GetX(
