@@ -17,7 +17,7 @@ Future main() async {
   await dotenv.load(fileName: ".env");
 
   Get.put(PISAappController(), permanent: true);
-  Get.put(NotificationController(), permanent: true); // Co
+  Get.put(NotificationController(), permanent: true);
   Get.lazyPut(
     () => ThemeController(),
   );

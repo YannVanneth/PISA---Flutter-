@@ -50,7 +50,7 @@ class WelcomeSplashScreen extends GetView<WelcomeScreenController> {
                     text: 'សួស្តី! ${controller.user.value}',
                     duration: const Duration(seconds: 2),
                     type: AnimationType.word,
-                    textStyle: GoogleFonts.bayon(
+                    textStyle: TextStyle(
                       color: Colors.white,
                       fontSize: 48,
                       // color: Colors.green,
