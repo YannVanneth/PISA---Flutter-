@@ -13,10 +13,6 @@ class AuthService {
     serverClientId:
         '131856609178-2frfm5thrdbkm7p3u37jkbmhof5854o0.apps.googleusercontent.com',
   );
-  // final Dio _dio = Dio();
-  // final _storage = const FlutterSecureStorage();
-  //
-  // final String baseUrl = "https://sheep-big-generally.ngrok-free.app/api";
 
   Future<Map<String, dynamic>> signInWithGoogle() async {
     String? code;
