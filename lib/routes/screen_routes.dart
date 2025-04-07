@@ -61,7 +61,6 @@ var appRoutes = [
     page: () => FavoriteScreen(),
     binding: FavoriteBinding(),
   ),
-  GetPage(name: RoutesName.updateinfo, page: () => UpdateInformation()),
   GetPage(name: RoutesName.verify, page: () => VerifyScreen()),
   GetPage(
     name: RoutesName.updateinfo,

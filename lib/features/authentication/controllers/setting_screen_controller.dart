@@ -78,7 +78,7 @@ class SettingScreenController extends GetxController {
     }
   }
 
-  void navigateToChangeUserInfo() {
+  void navigateToChangeUserInfo(UserModel account) {
     Get.toNamed(RoutesName.updateinfo, arguments: account.toJson());
   }
 }
