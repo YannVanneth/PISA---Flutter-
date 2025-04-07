@@ -112,7 +112,7 @@ class SettingsScreen extends GetView<SettingScreenController> {
                   ),
                 ),
                 IconButton(
-                  onPressed: controller.navigateToChangeUserInfo,
+                  onPressed: () => controller.navigateToChangeUserInfo(account),
                   icon: Icon(
                     Icons.edit,
                     color: AppColor.secondaryColor,
@@ -176,13 +176,11 @@ class SettingsScreen extends GetView<SettingScreenController> {
                     )),
 
                 // Information tile
-                if (controller.loginWith.value == 'email')
-                  Tile(
-                    title: 'change_info'.tr,
-                    icon: Icons.info_outline_rounded,
-                    onTap: controller.navigateToChangeUserInfo,
-                  ),
-
+                Tile(
+                  title: 'change_info'.tr,
+                  icon: Icons.info_outline_rounded,
+                  onTap: () => controller.navigateToChangeUserInfo(account),
+                ),
                 // Logout tile
                 Tile(
                   title: 'logout'.tr,
