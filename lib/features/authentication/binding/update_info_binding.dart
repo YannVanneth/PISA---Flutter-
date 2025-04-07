@@ -5,7 +5,6 @@ import '../controllers/update_information_controller.dart';
 class UpdateInfoBinding extends Bindings {
   @override
   void dependencies() {
-    Get.lazyPut<UpdateInformationController>(
-        () => UpdateInformationController());
+    Get.lazyPut(() => UpdateInformationController());
   }
 }
