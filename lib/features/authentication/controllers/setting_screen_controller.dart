@@ -3,6 +3,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get/get.dart';
 import 'package:pisa/core/constants/pisa_theme.dart';
 
+import '../../../core/utils/pisa_notification.dart';
 import '../../../routes/app_routes.dart';
 import '../../../translations/pisa_localizations.dart';
 import '../../home_screen/model/user_model.dart';
@@ -59,7 +60,12 @@ class SettingScreenController extends GetxController {
     storage.delete(key: 'USER_ACCOUNT');
     storage.delete(key: 'LOGIN_WITH');
 
-    Get.offAllNamed(RoutesName.login);
+    PisaNotification().show();
+
+    Future.delayed(const Duration(seconds: 7), () {
+      Get.offAllNamed(RoutesName.login);
+    });
+    // Get.offAllNamed(RoutesName.login);
   }
 
   void changeTheme() {
