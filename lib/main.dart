@@ -13,8 +13,11 @@ import 'package:pisa/routes/app_routes.dart';
 import 'package:pisa/routes/screen_routes.dart';
 import 'package:pisa/translations/pisa_localizations.dart';
 
+import 'core/utils/pisa_notification.dart';
+
 Future main() async {
   await dotenv.load(fileName: ".env");
+  await PisaNotification().initializeLocalNotifications();
 
   Get.put(PISAappController(), permanent: true);
   Get.put(NotificationController(), permanent: true);
