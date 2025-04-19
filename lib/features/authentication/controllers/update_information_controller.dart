@@ -1,18 +1,23 @@
+import 'dart:convert';
+
 import 'package:animate_do/animate_do.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get/get.dart' hide FormData, MultipartFile;
 import 'package:image_picker/image_picker.dart';
 import 'package:pisa/core/constants/pisa_server.dart';
 
+import '../../bottom_nav/controller/nav_controller.dart';
 import '../../home_screen/model/user_model.dart';
 
 class UpdateInformationController extends GetxController {
   final firstName = TextEditingController().obs;
   final lastName = TextEditingController().obs;
   final password = TextEditingController().obs;
-  final userProfileImage = XFile("").obs;
+  final Rx<XFile?> userProfileImage = Rx<XFile?>(null);
+
   final account = UserModel().obs;
   final isUpdateProfile = false.obs;
 
@@ -27,20 +32,24 @@ class UpdateInformationController extends GetxController {
 
   void handleUpdateInfo() async {
     late final formdata;
-    if (userProfileImage.value.path.isNotEmpty) {
+    if (userProfileImage.value == null) {
       formdata = FormData.fromMap({
-        "first_name": firstName.value.text,
-        "last_name": lastName.value.text,
-        "password": password.value.text,
+        "first_name":
+            firstName.value.text.isNotEmpty ? firstName.value.text : null,
+        "last_name":
+            lastName.value.text.isNotEmpty ? lastName.value.text : null,
+        "password": password.value.text.isNotEmpty ? password.value.text : null,
       });
     } else {
       formdata = FormData.fromMap({
-        "first_name": firstName.value.text,
-        "last_name": lastName.value.text,
-        "password": password.value.text,
+        "first_name":
+            firstName.value.text.isNotEmpty ? firstName.value.text : null,
+        "last_name":
+            lastName.value.text.isNotEmpty ? lastName.value.text : null,
+        "password": password.value.text.isNotEmpty ? password.value.text : null,
         "image_url": await MultipartFile.fromFile(
-          userProfileImage.value.path,
-          filename: userProfileImage.value.name,
+          userProfileImage.value!.path,
+          filename: userProfileImage.value!.name,
         ),
       });
     }
@@ -50,7 +59,18 @@ class UpdateInformationController extends GetxController {
           data: formdata,
         );
 
+    //
+
     if (response.statusCode == 200) {
+      final nav = Get.find<NavController>();
+      nav.account.value = UserModel.fromJson(response.data['data']);
+      nav.account.refresh();
+      final storage = FlutterSecureStorage();
+      storage.write(
+        key: 'USER_ACCOUNT',
+        value: jsonEncode(UserModel.fromJson(response.data['data']).toJson()),
+      );
+
       Get.dialog(
         Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -91,6 +111,18 @@ class UpdateInformationController extends GetxController {
     if (image != null) {
       userProfileImage.value = image;
       isUpdateProfile.value = true;
+    }
+  }
+
+  void handleBack() {
+    // nav.account = Get.back();
+  }
+
+  bool checkImageURL() {
+    if (account.value.imageURL == null || account.value.imageURL == '') {
+      return false;
+    } else {
+      return true;
     }
   }
 }

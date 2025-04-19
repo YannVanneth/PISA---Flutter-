@@ -50,42 +50,46 @@ class UpdateInformation extends GetView<UpdateInformationController> {
                   child: Stack(
                     children: [
                       Center(
-                        child: controller.account.value.imageURL != null
-                            ? null
-                            : controller.userProfileImage.value.path.isEmpty
-                                ? Icon(
-                                    Icons.person,
-                                    size: 50,
-                                    color: Colors.grey.shade600,
-                                  )
-                                : ClipOval(
-                                    child: Image.file(
-                                      File(controller
-                                          .userProfileImage.value.path),
-                                      fit: BoxFit.cover,
-                                      width: 120,
-                                      height: 120,
-                                    ),
-                                  ),
+                        child: !controller.checkImageURL()
+                            ? Icon(
+                                Icons.person,
+                                size: 50,
+                                color: Colors.grey.shade600,
+                              )
+                            : ClipOval(
+                                child: controller.userProfileImage.value != null
+                                    ? Image.file(
+                                        File(controller
+                                            .userProfileImage.value!.path),
+                                        fit: BoxFit.cover,
+                                        width: 120,
+                                        height: 120,
+                                      )
+                                    : Image.network(
+                                        controller.account.value.imageURL!,
+                                        fit: BoxFit.cover,
+                                        width: 120,
+                                        height: 120,
+                                      ),
+                              ),
                       ),
-                      if (controller.userProfileImage.value.path.isEmpty)
-                        Positioned(
-                          bottom: 0,
-                          right: 0,
-                          child: Container(
-                            padding: EdgeInsets.all(6),
-                            decoration: BoxDecoration(
-                              color: AppColor.tertiaryColor,
-                              shape: BoxShape.circle,
-                              border: Border.all(color: Colors.white, width: 2),
-                            ),
-                            child: Icon(
-                              Icons.add,
-                              size: 18,
-                              color: Colors.white,
-                            ),
+                      Positioned(
+                        bottom: 0,
+                        right: 0,
+                        child: Container(
+                          padding: EdgeInsets.all(6),
+                          decoration: BoxDecoration(
+                            color: AppColor.tertiaryColor,
+                            shape: BoxShape.circle,
+                            border: Border.all(color: Colors.white, width: 2),
+                          ),
+                          child: Icon(
+                            Icons.edit,
+                            size: 18,
+                            color: Colors.white,
                           ),
                         ),
+                      ),
                     ],
                   ),
                 ),
