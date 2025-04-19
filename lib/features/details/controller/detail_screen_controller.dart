@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:pisa/core/constants/pisa_server.dart';
+import 'package:pisa/features/details/widget/comment.dart';
 
 import '../../home_screen/model/recipe_model.dart';
 import '../../home_screen/model/user_model.dart';
@@ -8,14 +9,16 @@ import '../model/comment_model.dart';
 
 class DetailScreenController extends GetxController {
   bool isExpanded = false;
-  // var selectedRating = 0.obs;
   var commentList = <CommentModel>[].obs;
   final commentController = TextEditingController().obs;
   final isReplying = false.obs;
   final index = 0.obs;
+  final replyTo = ''.obs;
   late final RecipeModel recipe;
   late final UserModel account;
   final recipeRating = 0.0.obs;
+  final parentCommentId = 0.obs;
+  final allComments = <CommentModel>[].obs;
 
   @override
   void onInit() {
@@ -23,7 +26,6 @@ class DetailScreenController extends GetxController {
         RecipeModel.fromJson(Get.arguments['recipe'] as Map<String, dynamic>);
     account =
         UserModel.fromJson(Get.arguments['account'] as Map<String, dynamic>);
-    // recipeRating.value = recipe.rec
     loadComments();
     super.onInit();
   }
@@ -43,11 +45,13 @@ class DetailScreenController extends GetxController {
 
       if (comment.statusCode == 200) {
         final decode = (comment.data['data'] as List)
-            .map(
-              (e) => CommentModel.fromJson(e),
-            )
+            .map((e) => CommentModel.fromJson(e))
             .toList();
-        commentList.addAll(decode);
+
+        allComments.clear();
+        allComments.addAll(decode.toSet().toList());
+        commentList.clear();
+        commentList.addAll(_commentList(allComments));
       }
     } catch (e) {
       print(e);
@@ -55,33 +59,105 @@ class DetailScreenController extends GetxController {
     update();
   }
 
-  void handleUserReaction(int index) {
-    commentList[index].isLiked = !commentList[index].isLiked;
-    update();
-  }
+  List<CommentModel> _commentList(List<CommentModel> comments) {
+    final temp = <CommentModel>[];
 
-  void handleUserReply(int index) {
-    commentController.value.text = '';
-    commentController.value.text = '@${commentList[index].username} ';
-    isReplying.value = true;
-    this.index.value = index;
-    update();
-  }
+    for (var item in comments) {
+      if (item.parentCommentId != null) {
+        final parent = comments.firstWhereOrNull((element) =>
+            element.userCommentId == item.parentCommentId?.userCommentId);
 
-  void handleUserReplySent(int index, CommentModel comment) async {
-    if (isReplying.value) {
-      commentList[index].replies.add(comment);
-      isReplying.value = false;
-    } else {
-      commentList.add(comment);
-
-      await PisaServer().dio.post(
-          '${PisaServer().baseURL}/v1/comment/handleComment',
-          data: comment.toJson());
+        if (parent != null &&
+            !parent.replies.any(
+                (reply) => reply.comment.userCommentId == item.userCommentId)) {
+          parent.replies.add(PISAComment(
+            comment: item,
+          ));
+        }
+      } else {
+        if (!temp.any((e) => e.userCommentId == item.userCommentId)) {
+          temp.add(item);
+        }
+      }
     }
 
-    commentController.value.text = '';
+    return temp;
+  }
+
+  void handleUserReaction(CommentModel comment) async {
+    try {
+      final index = commentList.indexWhere(
+          (element) => element.userCommentId == comment.userCommentId);
+
+      if (index == -1) return;
+
+      await PisaServer().dio.post(
+        '${PisaServer().baseURL}/v1/comment/reaction',
+        data: {
+          'comment_id': comment.userCommentId,
+          'is_liked': !comment.isLiked,
+        },
+      );
+
+      if (allComments[index].isLiked) {
+        allComments[index].reactCount -= 1;
+      } else {
+        allComments[index].reactCount += 1;
+      }
+
+      allComments[index].isLiked = !allComments[index].isLiked;
+
+      commentList.clear();
+      commentList.addAll(_commentList(allComments));
+
+      update();
+    } catch (e) {
+      Get.snackbar(e.toString(), e.toString());
+    }
+  }
+
+  void handleUserReply(CommentModel comment) {
+    replyTo.value = comment.profileId.firstName ?? '';
+    parentCommentId.value = comment.userCommentId;
+    isReplying.value = true;
     update();
+  }
+
+  void handleUserReplySent(CommentModel comment) async {
+    try {
+      if (isReplying.value) {
+        final parent = allComments
+            .firstWhere((e) => e.userCommentId == parentCommentId.value);
+
+        comment.parentCommentId = parent;
+
+        allComments.add(comment);
+
+        commentList.clear();
+        commentList.addAll(_commentList(allComments));
+
+        await PisaServer().dio.post(
+              '${PisaServer().baseURL}/v1/comment/handleComment',
+              data: comment.toJson(),
+            );
+
+        isReplying.value = false;
+      } else {
+        allComments.add(comment);
+        commentList.clear();
+        commentList.addAll(_commentList(allComments));
+
+        await PisaServer().dio.post(
+              '${PisaServer().baseURL}/v1/comment/handleComment',
+              data: comment.toJson(),
+            );
+      }
+
+      commentController.value.text = '';
+      update();
+    } catch (e) {
+      Get.snackbar(e.toString(), e.toString());
+    }
   }
 
   void handleUserReplyCancel() {

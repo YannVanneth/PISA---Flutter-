@@ -31,7 +31,7 @@ class HomeController extends GetxController {
 
   var isEnglish = false.obs;
 
-  var homeServer = PisaServer();
+  final homeServer = PisaServer();
 
   @override
   void onInit() {
@@ -42,11 +42,16 @@ class HomeController extends GetxController {
   }
 
   Future<void> loadPopular() async {
-    final response = await homeServer.dio
-        .get('${homeServer.baseURL}/v1/recipes', queryParameters: {
-      'page': 1,
-      'per_page': 5,
-    });
+    final response = await homeServer.dio.get(
+      '${homeServer.baseURL}/v1/recipes',
+      queryParameters: {
+        'page': 1,
+        'per_page': 5,
+      },
+      options: Options(headers: {
+        'Authorization': 'Bearer ${PisaServer.token}',
+      }),
+    );
     print("Popular Recipes : ${response.data}");
     if (response.statusCode == 200) {
       final data = List<RecipeModel>.from(
@@ -96,10 +101,13 @@ class HomeController extends GetxController {
           'per_page': perPage,
         },
         options: Options(
-          receiveTimeout: const Duration(seconds: 8),
-          sendTimeout: const Duration(seconds: 10),
-        ),
+            receiveTimeout: const Duration(seconds: 8),
+            sendTimeout: const Duration(seconds: 10),
+            headers: {
+              'Authorization': 'Bearer ${PisaServer.token}',
+            }),
       );
+
       print("Status code : ${response.statusCode}");
       if (response.statusCode == 200) {
         print("Data Response ${response.data}");

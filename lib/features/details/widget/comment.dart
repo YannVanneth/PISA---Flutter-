@@ -2,258 +2,224 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/pisa_styles.dart';
+import '../../../core/utils/format_utils.dart';
+import '../controller/detail_screen_controller.dart';
 import '../model/comment_model.dart';
 
-class NestedCommentsWidget extends StatefulWidget {
-  final String tag;
+class PISAComment extends StatefulWidget {
   final CommentModel comment;
   final int depth;
   final VoidCallback? onReply;
+  final VoidCallback? onLike;
+  final int level;
 
-  const NestedCommentsWidget({
+  const PISAComment({
     super.key,
-    required this.tag,
     required this.comment,
+    this.onLike,
     this.depth = 0,
     this.onReply,
+    this.level = 0,
   });
 
   @override
-  _NestedCommentsWidgetState createState() => _NestedCommentsWidgetState();
+  State<PISAComment> createState() => _PISACommentState();
 }
 
-class _NestedCommentsWidgetState extends State<NestedCommentsWidget> {
+class _PISACommentState extends State<PISAComment> {
   bool _showReplies = false;
-
-  String _likeCount(int likes) {
-    if (likes >= 1000) {
-      return '${likes / 1000}k'.replaceAll('.0', '');
-    } else if (likes >= 1000000) {
-      return '${likes / 1000000}m'.replaceAll('.0', '');
-    } else if (likes >= 1000000000) {
-      return '${likes / 1000000000}b'.replaceAll('.0', '');
-    }
-
-    return '$likes';
-  }
-
-  String _formatTimestamp(DateTime timestamp) {
-    final now = DateTime.now();
-    final difference = now.difference(timestamp);
-
-    if (difference.inMinutes < 1) return 'Just now';
-    if (difference.inHours < 1) return '${difference.inMinutes}m';
-    if (difference.inDays < 1) return '${difference.inHours}h';
-    if (difference.inDays < 30) return '${difference.inDays}d';
-    return '${(difference.inDays / 30).floor()}mo';
-  }
 
   void _toggleLike() {
     setState(() {
       widget.comment.isLiked = !widget.comment.isLiked;
-      widget.comment.likes += widget.comment.isLiked ? 1 : -1;
+      widget.comment.reactCount += widget.comment.isLiked ? 1 : -1;
     });
   }
 
   @override
   Widget build(BuildContext context) {
+    final profile = widget.comment.profileId;
+    final controller = Get.find<DetailScreenController>();
+
     return Padding(
-      padding: EdgeInsets.only(
-        left: widget.depth * 5.0,
-        top: 8.0,
-        right: 16.0,
-        bottom: 8.0,
+      padding: EdgeInsets.symmetric(
+        horizontal: widget.level != 3
+            ? widget.depth * (widget.level == 1 ? 44.0 : 26.0)
+            : 0,
+        vertical: 8.0,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Main Comment Row
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Profile Image
-              Stack(
-                children: [
-                  CircleAvatar(
-                    radius: 20,
-                    backgroundImage:
-                        NetworkImage(widget.comment.profileImageUrl),
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Stack(children: [
+              CircleAvatar(
+                radius: 20,
+                backgroundImage: NetworkImage(profile.imageURL ?? ''),
+              ),
+              if (profile.isVerified != true)
+                Positioned(
+                  bottom: 0,
+                  right: 0,
+                  child: Container(
+                    padding: const EdgeInsets.all(2),
+                    decoration: BoxDecoration(
+                      color: Get.isDarkMode
+                          ? Get.theme.scaffoldBackgroundColor
+                          : Colors.white,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      Icons.verified,
+                      color: Get.isDarkMode
+                          ? AppColor.tertiaryColor
+                          : AppColor.secondaryColor,
+                      size: 16,
+                    ),
                   ),
-                  if (!widget.comment.isVerified)
-                    Positioned(
-                      bottom: 0,
-                      right: 0,
-                      child: Container(
-                          padding: const EdgeInsets.all(2),
-                          decoration: BoxDecoration(
-                            color: Get.isDarkMode
-                                ? Get.theme.scaffoldBackgroundColor
-                                : Colors.white,
-                            shape: BoxShape.circle,
-                          ),
-                          child: Stack(
-                            children: [
-                              Container(),
-                              Positioned(
-                                bottom: 4,
-                                left: 5,
-                                child: Container(
-                                  height: 8,
-                                  width: 8,
-                                  color: Colors.white,
-                                ),
-                              ),
-                              Icon(
-                                Icons.verified,
-                                color: Get.isDarkMode
-                                    ? AppColor.tertiaryColor
-                                    : AppColor.secondaryColor,
-                                size: 16,
-                              ),
-                            ],
-                          )),
-                    ),
-                ],
-              ),
-              const SizedBox(width: 10),
-
-              // Comment Content
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                        color: Get.isDarkMode
-                            ? Colors.grey[800]
-                            : Colors.grey[200],
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          // Username
-                          Text(
-                            widget.comment.username,
-                            style: const TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 14,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-
-                          // Comment Text
-                          Text(
-                            widget.comment.text,
-                            style: const TextStyle(fontSize: 14),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    // Action Row
-                    Padding(
-                      padding: const EdgeInsets.only(top: 6.0),
-                      child: Row(
-                        children: [
-                          // Timestamp
-                          Text(
-                            _formatTimestamp(widget.comment.timestamp!),
-                            style: TextStyle(
-                              color: Colors.grey[600],
-                              fontSize: 12,
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-
-                          // Like Button
-                          GestureDetector(
-                            onTap: _toggleLike,
-                            child: Row(
-                              children: [
-                                Icon(
-                                  widget.comment.isLiked
-                                      ? Icons.favorite
-                                      : Icons.favorite_border,
-                                  color: widget.comment.isLiked
-                                      ? Colors.red
-                                      : Colors.grey,
-                                  size: 16,
-                                ),
-                                const SizedBox(width: 4),
-                                if (widget.comment.likes > 0)
-                                  Text(
-                                    _likeCount(widget.comment.likes),
-                                    // '${widget.comment.likes}',
-                                    style: TextStyle(
-                                      color: widget.comment.isLiked
-                                          ? Colors.red
-                                          : Colors.grey,
-                                      fontSize: 12,
-                                    ),
-                                  ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-
-                          // Reply Button
-                          GestureDetector(
-                            onTap: widget.onReply,
-                            child: Text(
-                              'Reply',
-                              style: TextStyle(
-                                color: Colors.grey[600],
-                                fontWeight: FontWeight.bold,
-                                fontSize: 12,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
                 ),
-              ),
-            ],
-          ),
-
-          // Replies Section
-          if (widget.comment.replies.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.only(left: 50.0, top: 8.0),
+            ]),
+            const SizedBox(width: 10),
+            Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Show/Hide Replies Toggle
-                  GestureDetector(
-                    onTap: () {
-                      setState(() {
-                        _showReplies = !_showReplies;
-                      });
-                    },
-                    child: Text(
-                      _showReplies
-                          ? 'Hide Replies'
-                          : 'View ${widget.comment.replies.length} Replies',
-                      style: TextStyle(
-                        color: AppColor.secondaryColor,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 12,
-                      ),
+                  Container(
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color:
+                          Get.isDarkMode ? Colors.grey[800] : Colors.grey[200],
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          profile.firstName ?? 'Unknown',
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 14,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          spacing: 5,
+                          children: [
+                            if (widget.comment.parentCommentId != null)
+                              Text(
+                                "@${widget.comment.parentCommentId?.profileId.firstName}",
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColor.secondaryColor,
+                                ),
+                              ),
+                            Text(
+                              widget.comment.content,
+                              style: const TextStyle(fontSize: 14),
+                            ),
+                          ],
+                        )
+                      ],
                     ),
                   ),
+                  const SizedBox(height: 6),
+                  Row(
+                    children: [
+                      Text(
+                        FormatUtils.formatTimestamp(widget.comment.timestamp),
+                        style: TextStyle(
+                          color: Colors.grey[600],
+                          fontSize: 12,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      GestureDetector(
+                        onTap: widget.onLike,
+                        child: Row(
+                          children: [
+                            Icon(
+                              widget.comment.isLiked
+                                  ? Icons.favorite
+                                  : Icons.favorite_border,
+                              color: widget.comment.isLiked
+                                  ? Colors.red
+                                  : Colors.grey,
+                              size: 16,
+                            ),
+                            const SizedBox(width: 4),
+                            if (widget.comment.reactCount > 0)
+                              Text(
+                                FormatUtils.formatCount(
+                                    widget.comment.reactCount),
+                                style: TextStyle(
+                                  color: widget.comment.isLiked
+                                      ? Colors.red
+                                      : Colors.grey,
+                                  fontSize: 12,
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      GestureDetector(
+                        onTap: widget.onReply,
+                        child: Text(
+                          'Reply',
+                          style: TextStyle(
+                            color: Colors.grey[600],
+                            fontWeight: FontWeight.bold,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ]),
 
-                  // Nested Replies
-                  if (_showReplies)
-                    ...widget.comment.replies
-                        .map((reply) => NestedCommentsWidget(
-                              tag: widget.tag,
-                              comment: reply,
-                              depth: widget.depth + 1,
-                            ))
-                        .toList(),
+          /// Replies Section
+          if (widget.comment.replies.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 8.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (widget.comment.replies.length > 2)
+                    GestureDetector(
+                      onTap: () => setState(() => _showReplies = !_showReplies),
+                      child: Text(
+                        _showReplies
+                            ? 'Hide Replies'
+                            : 'View ${widget.comment.replies.length} Replies',
+                        style: TextStyle(
+                          color: AppColor.secondaryColor,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ),
+                  if (_showReplies || widget.comment.replies.length <= 2)
+                    AnimatedSize(
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeInOut,
+                      child: Column(
+                        children: widget.comment.replies
+                            .map((reply) => PISAComment(
+                                  comment: reply.comment,
+                                  depth: widget.depth + 1,
+                                  level: widget.level + 1,
+                                  onReply: () =>
+                                      controller.handleUserReply(reply.comment),
+                                  onLike: () => controller
+                                      .handleUserReaction(reply.comment),
+                                ))
+                            .toList(),
+                      ),
+                    ),
                 ],
               ),
             ),
