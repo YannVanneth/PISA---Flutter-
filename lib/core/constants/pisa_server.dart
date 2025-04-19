@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
 /*
 
@@ -23,6 +24,7 @@ class PisaServer {
   PusherChannelsFlutter? _pusher;
   Dio? _dio;
   PusherEvents pusherEvents = PusherEvents(eventName: '', data: {});
+  static String token = '';
 
   factory PisaServer() {
     return _instance;
@@ -56,11 +58,80 @@ class PisaServer {
     return _baseURL;
   }
 
+  Future<void> loadToken() async {
+    final storage = FlutterSecureStorage(
+      aOptions: AndroidOptions(encryptedSharedPreferences: true),
+    );
+    token = await storage.read(key: 'TOKEN') ?? '';
+
+    print("LOADED TOKEN : $token");
+
+    await interceptor();
+  }
+
+  // Future<String> tokenValue() async {
+  //   if (token.isEmpty) {
+  //     final storage = FlutterSecureStorage(
+  //       aOptions: AndroidOptions(encryptedSharedPreferences: true),
+  //     );
+  //
+  //     token = await storage.read(key: 'TOKEN') ?? '';
+  //   }
+  //   return token;
+  // }
+
+  Future<void> saveToken(String newToken) async {
+    final storage = FlutterSecureStorage(
+      aOptions: AndroidOptions(encryptedSharedPreferences: true),
+    );
+
+    token = newToken;
+
+    await storage.write(key: 'TOKEN', value: token);
+
+    await interceptor();
+  }
+
+  Future<void> interceptor() async {
+    _dio?.interceptors.add(
+      InterceptorsWrapper(
+        onRequest: (options, handler) {
+          if (token.isNotEmpty) {
+            options.headers['Authorization'] = "Bearer $token";
+          }
+
+          return handler.next(options); //continue
+        },
+        onResponse: (response, handler) {
+          // Do something with response data
+
+          return handler.next(response); // continue
+        },
+        onError: (DioError e, handler) {
+          // Handle errors
+          if (e.response?.statusCode == 401) {
+            // Handle unauthorized error
+            print("Unauthorized: ${e.message}");
+          } else if (e.response?.statusCode == 500) {
+            // Handle server error
+            print("Server Error: ${e.message}");
+          } else {
+            // Handle other errors
+            print("Error: ${e.message}");
+          }
+          return handler.next(e); //continue
+        },
+      ),
+    );
+  }
+
   Future<void> initDio() async {
     _dio = Dio(
       BaseOptions(
         baseUrl: _baseURL,
-        headers: {'Content-type': 'application/json'},
+        headers: {
+          'Content-type': 'application/json',
+        },
         responseType: ResponseType.json,
       ),
     );
