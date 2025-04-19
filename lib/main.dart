@@ -18,6 +18,9 @@ import 'core/utils/pisa_notification.dart';
 Future main() async {
   await dotenv.load(fileName: ".env");
   await PisaNotification().initializeLocalNotifications();
+  PisaServer()
+    ..loadToken()
+    ..interceptor();
 
   Get.put(PISAappController(), permanent: true);
   Get.put(NotificationController(), permanent: true);
