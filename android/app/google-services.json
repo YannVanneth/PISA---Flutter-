@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "700744939017",
+    "project_id": "pisa-dcc24",
+    "storage_bucket": "pisa-dcc24.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:700744939017:android:3ba599319fed730041ead8",
+        "android_client_info": {
+          "package_name": "com.ant.training.pisa"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyARUscXH9vvU-xyrPKsy3IXOGD0DQn_hGY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

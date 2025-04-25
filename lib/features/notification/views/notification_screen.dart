@@ -10,7 +10,6 @@ class NotificationScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Get.theme;
     final controller = Get.find<NotificationController>();
-
     return GetX(
       init: controller,
       builder: (_) => Scaffold(
