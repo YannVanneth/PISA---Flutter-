@@ -418,7 +418,7 @@ class _DetailScreenState extends State<DetailScreen> {
           SizedBox(
             width: Get.width / 2,
             child: Text(
-              getRecipeName(),
+              getRecipeName().isEmpty ? "Un Known" : getRecipeName(),
               style: TextStyle(
                 fontSize: 28,
                 fontWeight: FontWeight.bold,
