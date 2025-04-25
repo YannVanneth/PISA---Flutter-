@@ -7,10 +7,10 @@ import '../controller/nav_controller.dart';
 class HomeBinding extends Bindings {
   @override
   void dependencies() {
-    Get.lazyPut<HomeController>(
-      () => HomeController(),
-    );
-
+    Get.lazyPut<HomeController>(() {
+      final navController = Get.find<NavController>();
+      return HomeController(account: navController.account.value);
+    });
     Get.lazyPut(
       () => SettingScreenController(),
     );

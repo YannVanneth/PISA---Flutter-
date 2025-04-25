@@ -7,6 +7,7 @@ import 'package:pisa/translations/pisa_localization.dart';
 
 import '../features/bottom_nav/localization/bottom_localization.dart';
 import '../features/details/localization/detail_localization.dart';
+import '../features/filter_screen/localization/filter_localization.dart';
 import '../features/home_screen/home/localization/home_localization.dart';
 import '../features/notification/localization/notification_localization.dart';
 import '../widgets/Localization/item_card_localization.dart';
@@ -24,6 +25,7 @@ class PISATranslations extends Translations {
     ItemCardLocalization(),
     TileLocalization(),
     NotificationLocalization(),
+    FilterLocalizations(),
   ];
 
   @override

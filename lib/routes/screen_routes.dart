@@ -10,6 +10,7 @@ import 'package:pisa/features/bottom_nav/nav_screen.dart';
 import 'package:pisa/features/chat/chat_screen.dart';
 import 'package:pisa/features/details/view/detail_screen.dart';
 import 'package:pisa/features/favorite_screen/binding/favorite_binding.dart';
+import 'package:pisa/features/filter_screen/binding/filter_binding.dart';
 import 'package:pisa/features/filter_screen/filter_screen.dart';
 import 'package:pisa/features/home_screen/views/home_view.dart';
 import 'package:pisa/features/notification/views/notification_screen.dart';
@@ -50,7 +51,11 @@ var appRoutes = [
     page: () => NotificationScreen(),
     binding: HomeBinding(),
   ),
-  GetPage(name: RoutesName.filterscreen, page: () => FilterScreen()),
+  GetPage(
+    name: RoutesName.filterscreen,
+    page: () => FilterScreen(),
+    binding: FilterBinding(),
+  ),
   GetPage(
     name: RoutesName.navigation,
     page: () => NavigationBarScreen(),

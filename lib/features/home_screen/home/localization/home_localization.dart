@@ -17,6 +17,11 @@ class HomeLocalization implements PISALocalizations {
       "home_see_all": "See All",
       "home_khmer_food": "Khmer Food",
       "home_search": "Search",
+      "all_recipes": "All Recipes",
+      "home_duration" : "minutes",
+      "home_soup_category": "Soup",
+      "home_fried_category": "Fried",
+      "home_dessert_category": "Dessert",
     };
   }
 
@@ -36,6 +41,11 @@ class HomeLocalization implements PISALocalizations {
       "HomeScreen_Good_Afternoon": "ទិវារសួស្តី",
       "HomeScreen_Good_Evening": "សាយណ្ណសួស្ដី ",
       "HomeScreen_Good_Night": "រាត្រីសួស្តី",
+      "all_recipes": "ម្ហូបទាំងអស់",
+      "home_duration" : "នាទី",
+      "home_soup_category": "សម្លរ",
+      "home_fried_category": "ឆារ",
+      "home_dessert_category": "បង្អែម",
     };
   }
 }

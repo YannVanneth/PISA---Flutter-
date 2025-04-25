@@ -45,17 +45,14 @@ class RecipeModel {
   factory RecipeModel.fromJson(Map<String, dynamic> json) {
     final dynamic imageData = json['recipes_imageURL'] ?? json['recipes_image_url'];
     final dynamic videoData = json['recipes_videoURL'] ?? json['recipes_video_url'];
-    List<String> _parseImageUrls(dynamic imageData) {
-      if (imageData == null) return [];
-      if (imageData is String) {
+    List<String> parseImageUrls(dynamic urlData) {
+      if (urlData is List) return urlData.cast<String>();
+      if (urlData is String) {
         try {
-          return List<String>.from(jsonDecode(imageData));
+          return (jsonDecode(urlData) as List).cast<String>();
         } catch (e) {
-          return [imageData];
+          return [urlData]; // Fallback to single item list
         }
-      }
-      if (imageData is List) {
-        return List<String>.from(imageData);
       }
       return [];
     }
@@ -69,7 +66,7 @@ class RecipeModel {
       recipesTitleEn: json['recipes_title_en'] ?? '',
       recipesDescriptionKm: json['recipes_description_km'] ?? '',
       recipesDescriptionEn: json['recipes_description_en'] ?? '',
-      recipesImageURL: _parseImageUrls(imageData),
+      recipesImageURL: parseImageUrls(json['recipes_image_url']),
       recipesVideoURL: parseVideoUrl(videoData),
       recipesCreatedBy: json['recipes_created_by'] ?? '',
       recipesViewCounts: json['recipes_view_counts'] ?? 0,

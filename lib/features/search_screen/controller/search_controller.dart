@@ -152,7 +152,7 @@ class SearchDataController extends GetxController {
 
       try {
         final response = await serverSearch.dio.get<List<dynamic>>(
-          "${serverSearch.baseURL}/v1/search/ingredients",
+          "${serverSearch.baseURL}/v1/search",
           queryParameters: {'ingredients': queryText},
           cancelToken: _currentCancelToken,
           options: Options(
