@@ -2,12 +2,14 @@ import 'dart:async';
 
 import 'package:app_links/app_links.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
 import 'package:pisa/controller/theme_controller.dart';
 import 'package:pisa/core/constants/pisa_server.dart';
 import 'package:pisa/core/constants/pisa_theme.dart';
+import 'package:pisa/core/service/firebase_service.dart';
 import 'package:pisa/features/notification/controller/notification_controller.dart';
 import 'package:pisa/routes/app_routes.dart';
 import 'package:pisa/routes/screen_routes.dart';
@@ -16,11 +18,14 @@ import 'package:pisa/translations/pisa_localizations.dart';
 import 'core/utils/pisa_notification.dart';
 
 Future main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   await dotenv.load(fileName: ".env");
+  await Firebase.initializeApp();
+  await FirebaseService().initNotification();
+
   await PisaNotification().initializeLocalNotifications();
-  PisaServer()
-    ..loadToken()
-    ..interceptor();
+  await PisaServer().loadToken();
+  await PisaServer().interceptor();
 
   Get.put(PISAappController(), permanent: true);
   Get.put(NotificationController(), permanent: true);
@@ -63,7 +68,6 @@ class PISAappController extends GetxController {
     super.onInit();
     _connectivity.onConnectivityChanged.listen(_updateConnectivityStatus);
     _initDeepLinks();
-    initPusher();
   }
 
   @override
@@ -115,14 +119,6 @@ class PISAappController extends GetxController {
       Get.key.currentState?.pushReplacementNamed(
         uri.path,
       );
-    }
-  }
-
-  void initPusher() async {
-    try {
-      await PisaServer().initPusher();
-    } catch (e) {
-      print('Error decoding event data: $e');
     }
   }
 }

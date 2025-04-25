@@ -5,45 +5,70 @@ class PisaNotification {
       FlutterLocalNotificationsPlugin();
 
   Future<void> initializeLocalNotifications() async {
-    const AndroidInitializationSettings initializationSettingsAndroid =
+    const AndroidInitializationSettings androidSettings =
         AndroidInitializationSettings('@mipmap/ic_launcher');
 
-    const InitializationSettings initializationSettings =
-        InitializationSettings(android: initializationSettingsAndroid);
+    const DarwinInitializationSettings iOSSettings =
+        DarwinInitializationSettings(
+      requestAlertPermission: true,
+      requestBadgePermission: true,
+      requestSoundPermission: true,
+    );
 
-    await flutterLocalNotificationsPlugin.initialize(initializationSettings);
+    const InitializationSettings initSettings = InitializationSettings(
+      android: androidSettings,
+      iOS: iOSSettings,
+    );
 
+    await flutterLocalNotificationsPlugin.initialize(
+      initSettings,
+      onDidReceiveNotificationResponse: (NotificationResponse response) {
+        print('Notification clicked with payload: ${response.payload}');
+        // You can handle navigation or logic here
+      },
+    );
+
+    // Request Android 13+ permission (if applicable)
     await flutterLocalNotificationsPlugin
         .resolvePlatformSpecificImplementation<
             AndroidFlutterLocalNotificationsPlugin>()
         ?.requestNotificationsPermission();
   }
 
-  Future show() async {
+  Future<void> showNotification({
+    int id = 0,
+    String title = 'Hello Vanneth!',
+    String body = 'This is your local notification 🎉',
+    String? payload,
+  }) async {
     try {
-      const AndroidNotificationDetails androidPlatformChannelSpecifics =
+      const AndroidNotificationDetails androidDetails =
           AndroidNotificationDetails(
-        'your_channel_id',
-        'your_channel_name',
-        channelDescription: 'your_channel_description',
+        'pisa_channel_id',
+        'Pisa Notifications',
+        channelDescription: 'Notifications for Pisa app',
         importance: Importance.max,
         priority: Priority.high,
         ticker: 'ticker',
+        playSound: true,
       );
 
-      const NotificationDetails platformChannelSpecifics = NotificationDetails(
-        android: androidPlatformChannelSpecifics,
+      const DarwinNotificationDetails iOSDetails = DarwinNotificationDetails();
+
+      const NotificationDetails notificationDetails = NotificationDetails(
+        android: androidDetails,
+        iOS: iOSDetails,
       );
 
       await flutterLocalNotificationsPlugin.show(
-        0, // Notification ID
-        'Hello Vanneth!',
-        'This is your local notification 🎉',
-        platformChannelSpecifics,
+        id,
+        title,
+        body,
+        notificationDetails,
+        payload: payload,
       );
     } catch (e) {
-      // Handle any errors that occur during notification display
-      print('Error displaying notification: $e');
+      print('❌ Error displaying notification: $e');
     }
   }
 }

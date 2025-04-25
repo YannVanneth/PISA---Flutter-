@@ -19,10 +19,10 @@ class NotificationModel {
 
   NotificationModel.fromJson(Map<String, dynamic> json) {
     title = json['title'];
-    description = json['description'];
+    description = json['message'];
     date = json['date'] ?? "";
     time = json['time'];
-    isUnread = json['un_read'].toString() == "true" ? true : false;
+    isUnread = json['is_read'] == 1 ? true : false;
     type = json['type'].toString() == 'assignment'
         ? NotificationType.assignment
         : json['type'].toString() == 'announcement'

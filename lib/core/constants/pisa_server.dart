@@ -1,7 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
 /*
 
    HOW TO USE?
@@ -20,15 +19,8 @@ import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
 * */
 
 class PisaServer {
-  static final PisaServer _instance = PisaServer._internal();
-  PusherChannelsFlutter? _pusher;
-  Dio? _dio;
-  PusherEvents pusherEvents = PusherEvents(eventName: '', data: {});
+  static Dio? _dio;
   static String token = '';
-
-  factory PisaServer() {
-    return _instance;
-  }
 
   Dio get dio {
     if (_dio == null) {
@@ -36,15 +28,6 @@ class PisaServer {
     }
     return _dio!;
   }
-
-  PusherChannelsFlutter? get pusher {
-    if (_pusher == null) {
-      initPusher();
-    }
-    return _pusher;
-  }
-
-  PisaServer._internal();
 
   String get googleAndroidClientID {
     return _googleAndroidClientID;
@@ -137,43 +120,6 @@ class PisaServer {
     );
   }
 
-  Future<void> initPusher() async {
-    _pusher = PusherChannelsFlutter.getInstance();
-    try {
-      await _pusher!.init(
-        apiKey: pusherAPIKey,
-        cluster: cluster,
-        useTLS: true,
-        onError: (message, code, error) {
-          print("Pusher Error: $message, Code: $code, Error: $error");
-        },
-        onEvent: (event) => pusherEvent(event),
-      );
-      await _pusher!.connect();
-    } catch (e) {
-      print("Pusher Initialization Failed: $e");
-    }
-  }
-
-  void subscribe(
-      String channelName, String eventName, Function(dynamic) callback) {
-    _pusher?.subscribe(channelName: channelName);
-  }
-
-  void unsubscribe(String channelName) {
-    _pusher?.unsubscribe(channelName: channelName);
-  }
-
-  void disconnect() {
-    _pusher?.disconnect();
-  }
-
-  void pusherEvent(PusherEvent event) {
-    final decoded = event.data;
-    pusherEvents.data = decoded;
-    pusherEvents.eventName = event.eventName;
-  }
-
   final String _baseURL =
       dotenv.env['API_URL'] ?? 'https://sheep-big-generally.ngrok-free.app/api';
   // final String _baseURL = "http://10.0.2.2:8000/api";
@@ -187,27 +133,4 @@ class PisaServer {
   final String cluster = dotenv.env['PUSHER_CLUSTER'] ?? 'ap1';
   // Check internet Connectivity
   void checkInternetConnection() {}
-}
-
-class PusherService {
-  static final PusherService _instance = PusherService._internal();
-  PusherChannelsFlutter? _pusher;
-
-  factory PusherService() {
-    return _instance;
-  }
-
-  PusherService._internal();
-}
-
-class PusherEvents {
-  late String eventName;
-  late dynamic data;
-
-  PusherEvents({required this.eventName, required this.data});
-
-  PusherEvents.fromJson(Map<String, dynamic> json) {
-    eventName = json['eventName'];
-    data = json['data'];
-  }
 }

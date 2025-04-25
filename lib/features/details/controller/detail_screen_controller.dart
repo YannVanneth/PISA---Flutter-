@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:pisa/core/constants/pisa_server.dart';
@@ -138,6 +141,9 @@ class DetailScreenController extends GetxController {
 
         await PisaServer().dio.post(
               '${PisaServer().baseURL}/v1/comment/handleComment',
+              options: Options(headers: {
+                HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
+              }),
               data: comment.toJson(),
             );
 
@@ -149,6 +155,9 @@ class DetailScreenController extends GetxController {
 
         await PisaServer().dio.post(
               '${PisaServer().baseURL}/v1/comment/handleComment',
+              options: Options(headers: {
+                HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
+              }),
               data: comment.toJson(),
             );
       }
