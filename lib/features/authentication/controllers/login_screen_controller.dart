@@ -77,7 +77,10 @@ class LoginScreenController extends GetxController {
         await PisaServer().saveToken(account['token']);
 
         final user = await PisaServer().dio.get(
-            '${PisaServer().baseURL}/v1/user-profile/show/${account['user_profile_id']}');
+            '${PisaServer().baseURL}/v1/user-profile/show/${account['user_profile_id']}',
+            options: Options(headers: {
+              HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
+            }));
 
         Get.offAllNamed(RoutesName.welcomeSplashScreen, arguments: {
           'account': UserModel.fromJson(user.data),

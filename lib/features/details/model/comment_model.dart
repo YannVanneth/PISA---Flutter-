@@ -9,7 +9,6 @@ class CommentModel {
   CommentModel? parentCommentId;
   int reactCount;
   int isVerified;
-  // List<CommentModel> replies;
   List<PISAComment> replies;
   String content;
   bool isLiked;
@@ -28,11 +27,11 @@ class CommentModel {
     required this.timestamp,
   }) : replies = replies ?? [];
 
-  factory CommentModel.fromJson(Map<String, dynamic> json) {
+  factory CommentModel.fromJson(dynamic json) {
     return CommentModel(
       userCommentId: json['users_comment_id'] ?? 0,
       recipeId: json['recipes_id'] ?? 0,
-      profileId: UserModel.fromJson(json['profile_id']),
+      profileId: UserModel.fromJson(json['profile_id'] ?? {}),
       reactCount: json['react_count'] ?? 0,
       isVerified: json['is_verified'] ?? 0,
       replies: (json['replies'] as List<dynamic>?)

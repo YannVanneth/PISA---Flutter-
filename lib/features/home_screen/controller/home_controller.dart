@@ -4,6 +4,8 @@ import 'package:pisa/core/constants/pisa_server.dart';
 import 'package:pisa/features/notification/controller/notification_controller.dart';
 
 import '../../../routes/app_routes.dart';
+import '../../notification/utils/notificationHelper.dart';
+import '../../notification/utils/pusher_service.dart';
 import '../model/recipe_model.dart';
 import '../model/user_model.dart';
 
@@ -39,6 +41,8 @@ class HomeController extends GetxController {
     greetingTime();
     loadRecipes();
     loadPopular();
+    PusherService().initializePusher();
+    PusherService().pusher.subscribe(channelName: 'pisa-users');
   }
 
   Future<void> loadPopular() async {
@@ -160,5 +164,10 @@ class HomeController extends GetxController {
       'recipe': recipe.toJson(),
       'account': account.toJson(),
     });
+  }
+
+  void navigateToNotification() async {
+    await NotificationHelper.loadNotification();
+    Get.toNamed(RoutesName.notification);
   }
 }

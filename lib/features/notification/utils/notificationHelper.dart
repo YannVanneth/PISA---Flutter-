@@ -9,7 +9,7 @@ class NotificationHelper {
 
   static List<NotificationModel> notifications = [];
 
-  static void loadNotification() async {
+  static Future<void> loadNotification() async {
     try {
       final response = await PisaServer().dio.get(
             '${PisaServer().baseURL}/v1/notifications',
@@ -18,8 +18,10 @@ class NotificationHelper {
             }),
           );
 
-      if (!response.data['error']) {
-        for (var item in response.data['data'] as List) {
+      if (response.data['error'] == null && response.statusCode == 200) {
+        notifications.clear();
+        final data = response.data['data'];
+        for (var item in data) {
           addNotification(NotificationModel.fromJson(item));
         }
       }
@@ -41,12 +43,10 @@ class NotificationHelper {
   }
 
   static List<NotificationModel> getUnreadNotifications() {
-    return notifications
-        .where((notification) => notification.isUnread)
-        .toList();
+    return notifications.where((notification) => notification.isRead).toList();
   }
 
   static int countUnreadNotifications() {
-    return notifications.where((notification) => notification.isUnread).length;
+    return notifications.where((notification) => notification.isRead).length;
   }
 }

@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:pisa/features/notification/controller/notification_controller.dart';
 
 import '../../authentication/controllers/setting_screen_controller.dart';
 import '../../home_screen/controller/home_controller.dart';
@@ -18,6 +19,8 @@ class HomeBinding extends Bindings {
     Get.lazyPut(
       () => NavController(),
     );
+
+    Get.put(NotificationController(), permanent: true);
     // Add more controllers here
   }
 }
