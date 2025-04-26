@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../home_screen/model/user_model.dart';
+import '../../notification/utils/pusher_service.dart';
 
 class NavController extends GetxController {
   RxInt currentIndex = 0.obs;
@@ -13,6 +14,11 @@ class NavController extends GetxController {
     super.onInit();
     pageController = PageController(initialPage: currentIndex.value);
     loadAccountInfo(Get.arguments ?? UserModel());
+    PusherService().initializePusher();
+    PusherService().pusher.subscribe(channelName: 'pisa-users');
+    PusherService()
+        .pusher
+        .subscribe(channelName: 'pisa-users.${account.value.userProfileId}');
   }
 
   void changePage(int index) {

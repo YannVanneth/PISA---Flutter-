@@ -17,9 +17,11 @@ class FirebaseService {
     FirebaseMessaging.onBackgroundMessage(handleBackgroundMessage);
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
       PisaNotification().showNotification(
-          id: 0,
-          title: message.notification?.title ?? "",
-          body: message.notification?.body ?? "");
+        id: 0,
+        title: message.notification?.title ?? "",
+        body: message.notification?.body ?? "",
+        payload: message.data['payload'] ?? "",
+      );
     });
   }
 
