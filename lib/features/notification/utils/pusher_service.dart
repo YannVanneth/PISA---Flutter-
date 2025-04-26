@@ -1,12 +1,14 @@
 import 'dart:convert';
 
 import 'package:get/get.dart';
+import 'package:pisa/core/utils/pisa_notification.dart';
 import 'package:pisa/features/details/controller/detail_screen_controller.dart';
 import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
 
 import '../../../core/constants/pisa_server.dart';
 import '../../details/model/comment_model.dart';
 import '../controller/notification_controller.dart';
+import '../model/notification_model.dart';
 
 class PusherService {
   static final PusherChannelsFlutter _pusher =
@@ -54,14 +56,25 @@ class PusherService {
 
       if (!isCommentExist) {
         detailController.allComments.add(comment);
-        // remove duplicate comments
         detailController.allComments.removeWhere(
           (element) => element.userCommentId == comment.userCommentId,
         );
 
         await detailController.refreshComments();
-        print("Success Updated");
       }
+    }
+
+    if (event.eventName == 'comment.reply' ||
+        event.eventName == 'comment.like') {
+      final notification = NotificationModel.fromJson(jsonDecode(event.data));
+      final controller = Get.find<NotificationController>();
+      controller.notifications.add(notification);
+
+      PisaNotification().showNotification(
+        title: notification.title,
+        body: notification.description,
+      );
+      controller.update();
     }
   }
 }

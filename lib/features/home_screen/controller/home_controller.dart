@@ -5,7 +5,6 @@ import 'package:pisa/features/notification/controller/notification_controller.da
 
 import '../../../routes/app_routes.dart';
 import '../../notification/utils/notificationHelper.dart';
-import '../../notification/utils/pusher_service.dart';
 import '../model/recipe_model.dart';
 import '../model/user_model.dart';
 
@@ -41,8 +40,6 @@ class HomeController extends GetxController {
     greetingTime();
     loadRecipes();
     loadPopular();
-    PusherService().initializePusher();
-    PusherService().pusher.subscribe(channelName: 'pisa-users');
   }
 
   Future<void> loadPopular() async {

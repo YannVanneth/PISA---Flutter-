@@ -171,12 +171,16 @@ class DetailScreenController extends GetxController {
         commentList.addAll(_commentList(allComments));
 
         await PisaServer().dio.post(
-              '${PisaServer().baseURL}/v1/comment/handleComment',
-              options: Options(headers: {
-                HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
-              }),
-              data: comment.toJson(),
-            );
+          '${PisaServer().baseURL}/v1/comment/handleComment',
+          options: Options(headers: {
+            HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
+          }),
+          data: {
+            'recipes_id': recipe.recipesId,
+            'contents': comment.content,
+            'parent_comment_id': parentCommentId.value,
+          },
+        );
 
         isReplying.value = false;
       } else {
