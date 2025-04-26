@@ -45,6 +45,8 @@ dependencies:
     path: packages/multiple_search_selection-develop/multiple_search_selection-develop
   choice: ^2.3.2
   wolt_modal_sheet: ^0.11.0
+  waterfall_flow: ^3.1.1
+  pagination_view: ^2.0.0
 
   # getX
   get: ^4.7.2

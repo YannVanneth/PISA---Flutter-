@@ -28,7 +28,7 @@ class CategoryModel {
       recipeCategoriesId: json['recipe_categories_id'] ?? 0,
       recipeCategoriesKm: json['recipe_categories_km'] ?? '',
       recipeCategoriesEn: json['recipe_categories_en'] ?? '',
-      imageUrl: json['imageUrl'] ?? '',
+      imageUrl: json['image_url'] ?? '',
       createdAt: json['created_at'] ?? '',
       updatedAt: json['updated_at'] ?? '',
     );
@@ -39,7 +39,7 @@ class CategoryModel {
       'recipe_categories_id': recipeCategoriesId,
       'recipe_categories_km': recipeCategoriesKm,
       'recipe_categories_en': recipeCategoriesEn,
-      'imageUrl': imageUrl,  // Send imageUrl as string
+      'image_url': imageUrl,
       'created_at': createdAt,
       'updated_at': updatedAt,
     };

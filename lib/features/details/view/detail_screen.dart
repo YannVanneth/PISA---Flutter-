@@ -67,7 +67,7 @@ class DetailScreen extends GetView<DetailScreenController> {
                               title: controller.recipe.recipesTitleEn,
                               description:
                                   controller.recipe.recipesDescriptionEn,
-                              isExpanded: controller.isExpanded,
+                              isExpanded: controller.isExpanded.value,
                               controller: controller,
                             ),
                           ),
