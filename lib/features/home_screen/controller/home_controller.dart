@@ -1,16 +1,15 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
-import 'package:enhanced_paginated_view/enhanced_paginated_view.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:pisa/core/constants/pisa_server.dart';
+import 'package:pisa/features/favorite_screen/controller/favorite_controller.dart';
+import 'package:pisa/features/favorite_screen/model/favorite_model.dart';
 import 'package:pisa/features/notification/controller/notification_controller.dart';
 import 'package:pisa/translations/pisa_localizations.dart';
 
 import '../../../routes/app_routes.dart';
-import '../../favorite_screen/controller/favorite_controller.dart';
-import '../../favorite_screen/model/favorite_model.dart';
 import '../model/recipe_model.dart';
 import '../model/user_model.dart';
 
@@ -229,7 +228,7 @@ class HomeController extends GetxController {
           validateStatus: (status) => status! < 500,
         ),
       );
-
+      print("Status code : ${response.statusCode}");
       if (response.statusCode == 200) {
         final String responseStr = response.data.toString();
         final cleanedStr = responseStr
@@ -341,6 +340,7 @@ class HomeController extends GetxController {
       isLoadingMore.value = false;
     }
   }
+
   Future<void> loadMoreRecipes() async {
     if (isLoadingMore.value || !hasMore.value) return;
 

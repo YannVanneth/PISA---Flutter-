@@ -74,7 +74,7 @@ class DetailScreen extends GetView<DetailScreenController> {
                               title: controller.recipe.recipesTitleEn,
                               description:
                                   controller.recipe.recipesDescriptionEn,
-                              isExpanded: controller.isExpanded,
+                              isExpanded: controller.isExpanded.value,
                               controller: controller,
                             ),
                           ),
@@ -137,29 +137,22 @@ class DetailScreen extends GetView<DetailScreenController> {
                                             crossAxisAlignment:
                                                 CrossAxisAlignment.start,
                                             children: [
-                                              NestedCommentsWidget(
-                                                tag: "parent",
+                                              PISAComment(
                                                 comment: CommentModel(
-                                                    id: comment.id,
-                                                    username: comment.username,
-                                                    profileImageUrl:
-                                                        comment.profileImageUrl,
-                                                    text: comment.text,
-                                                    timestamp:
-                                                        comment.timestamp,
-                                                    likes: 1500,
-                                                    isLiked: true,
-                                                    replies: comment
-                                                            .replies.isNotEmpty
-                                                        ? comment.replies
-                                                            .map(
-                                                              (e) => e,
-                                                            )
-                                                            .toList()
-                                                        : []),
+                                                  content: comment.content,
+                                                  profileId: controller.account,
+                                                  timestamp: DateTime.now(),
+                                                  replies: comment.replies,
+                                                  isLiked: comment.isLiked,
+                                                  reactCount:
+                                                      comment.reactCount,
+                                                ),
                                                 onReply: () => controller
-                                                    .handleUserReply(index),
-                                              ),
+                                                    .handleUserReply(comment),
+                                                onLike: () => controller
+                                                    .handleUserReaction(
+                                                        comment),
+                                              )
                                             ],
                                           ),
                                         );
@@ -528,6 +521,7 @@ Widget _detailContents({
                   auto
               ],
               rowGap: 30,
+              autoPlacement: AutoPlacement.columnSparse,
               gridFit: GridFit.expand,
               children: [
                 ...controller.recipe.ingredients.map(
@@ -618,120 +612,120 @@ Widget _detailContents({
   );
 }
 
-Widget userCommentWidget({
-  required String imageUrl,
-  required String username,
-  required String date,
-  required String content,
-  bool isVerified = false,
-  bool isReacted = false,
-  required DetailScreenController controller,
-  required int index,
-}) {
-  return Row(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Container(
-        width: 36,
-        height: 36,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          image: DecorationImage(
-            image: NetworkImage(imageUrl),
-            fit: BoxFit.cover,
-          ),
-        ),
-      ),
-      SizedBox(width: 12),
-      Expanded(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Text(
-                  username,
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    color: Get.theme.textTheme.titleLarge?.color,
-                  ),
-                ),
-                if (isVerified) ...[
-                  SizedBox(width: 4),
-                  Icon(
-                    Icons.verified,
-                    size: 16,
-                    color: AppColor.secondaryColor,
-                  ),
-                ],
-              ],
-            ),
-            Text(
-              date,
-              style: TextStyle(
-                fontSize: 12,
-                color: Colors.grey,
-              ),
-            ),
-            SizedBox(height: 8),
-            Text(
-              content,
-              style: TextStyle(
-                color: Get.theme.textTheme.bodyLarge?.color,
-              ),
-            ),
-            SizedBox(height: 12),
-            Row(
-              children: [
-                InkWell(
-                  onTap: () => controller.handleUserReaction(index),
-                  child: Row(
-                    children: [
-                      Icon(
-                        isReacted ? Icons.favorite : Icons.favorite_border,
-                        size: 20,
-                        color: isReacted ? Colors.red : Colors.grey[600],
-                      ),
-                      SizedBox(width: 4),
-                      Text(
-                        isReacted ? "Loved" : "Love",
-                        style: TextStyle(
-                          color: Colors.grey[600],
-                          fontSize: 14,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(width: 16),
-                InkWell(
-                  onTap: () => controller.handleUserReply(index),
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.reply,
-                        size: 20,
-                        color: Colors.grey[600],
-                      ),
-                      SizedBox(width: 4),
-                      Text(
-                        'Reply',
-                        style: TextStyle(
-                          color: Colors.grey[600],
-                          fontSize: 14,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    ],
-  );
-}
+// Widget userCommentWidget({
+//   required String imageUrl,
+//   required String username,
+//   required String date,
+//   required String content,
+//   bool isVerified = false,
+//   bool isReacted = false,
+//   required DetailScreenController controller,
+//   required int index,
+// }) {
+//   return Row(
+//     crossAxisAlignment: CrossAxisAlignment.start,
+//     children: [
+//       Container(
+//         width: 36,
+//         height: 36,
+//         decoration: BoxDecoration(
+//           shape: BoxShape.circle,
+//           image: DecorationImage(
+//             image: NetworkImage(imageUrl),
+//             fit: BoxFit.cover,
+//           ),
+//         ),
+//       ),
+//       SizedBox(width: 12),
+//       Expanded(
+//         child: Column(
+//           crossAxisAlignment: CrossAxisAlignment.start,
+//           children: [
+//             Row(
+//               children: [
+//                 Text(
+//                   username,
+//                   style: TextStyle(
+//                     fontWeight: FontWeight.bold,
+//                     color: Get.theme.textTheme.titleLarge?.color,
+//                   ),
+//                 ),
+//                 if (isVerified) ...[
+//                   SizedBox(width: 4),
+//                   Icon(
+//                     Icons.verified,
+//                     size: 16,
+//                     color: AppColor.secondaryColor,
+//                   ),
+//                 ],
+//               ],
+//             ),
+//             Text(
+//               date,
+//               style: TextStyle(
+//                 fontSize: 12,
+//                 color: Colors.grey,
+//               ),
+//             ),
+//             SizedBox(height: 8),
+//             Text(
+//               content,
+//               style: TextStyle(
+//                 color: Get.theme.textTheme.bodyLarge?.color,
+//               ),
+//             ),
+//             SizedBox(height: 12),
+//             Row(
+//               children: [
+//                 InkWell(
+//                   onTap: () => controller.handleUserReaction(index),
+//                   child: Row(
+//                     children: [
+//                       Icon(
+//                         isReacted ? Icons.favorite : Icons.favorite_border,
+//                         size: 20,
+//                         color: isReacted ? Colors.red : Colors.grey[600],
+//                       ),
+//                       SizedBox(width: 4),
+//                       Text(
+//                         isReacted ? "Loved" : "Love",
+//                         style: TextStyle(
+//                           color: Colors.grey[600],
+//                           fontSize: 14,
+//                         ),
+//                       ),
+//                     ],
+//                   ),
+//                 ),
+//                 SizedBox(width: 16),
+//                 InkWell(
+//                   onTap: () => controller.handleUserReply(index),
+//                   child: Row(
+//                     children: [
+//                       Icon(
+//                         Icons.reply,
+//                         size: 20,
+//                         color: Colors.grey[600],
+//                       ),
+//                       SizedBox(width: 4),
+//                       Text(
+//                         'Reply',
+//                         style: TextStyle(
+//                           color: Colors.grey[600],
+//                           fontSize: 14,
+//                         ),
+//                       ),
+//                     ],
+//                   ),
+//                 ),
+//               ],
+//             ),
+//           ],
+//         ),
+//       ),
+//     ],
+//   );
+// }
 
 Widget commentWidget(
     {required TextEditingController controller,
@@ -761,7 +755,7 @@ Widget commentWidget(
             children: [
               Text("Replying to "),
               Text(
-                "@${detailController.commentList[index].username}",
+                "@${detailController.replyTo.value}",
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
                   color: AppColor.secondaryColor,
@@ -828,14 +822,10 @@ Widget commentWidget(
                 child: IconButton(
                   icon: Icon(Icons.send_rounded, color: Colors.white, size: 20),
                   onPressed: () => detailController.handleUserReplySent(
-                    index,
                     CommentModel(
                       recipeId: detailController.recipe.recipesId,
-                      userProfileId: detailController.account.userProfileId!,
-                      username: detailController.account.firstName.toString(),
-                      profileImageUrl:
-                          detailController.account.imageURL.toString(),
-                      text: detailController.commentController.value.text,
+                      content: controller.text,
+                      profileId: detailController.account,
                       timestamp: DateTime.now(),
                     ),
                   ),

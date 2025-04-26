@@ -34,7 +34,11 @@ class LoginScreenController extends GetxController {
   Future<void> loginWithGoogle() async {
     try {
       final account = await AuthService().signInWithGoogle();
+
       if (!account.containsKey('error')) {
+        // Set up the interceptor for the Dio instance
+        await PisaServer().saveToken(account['token']);
+
         final user = await PisaServer().dio.get(
           '${PisaServer().baseURL}/v1/user-profile/show/${account['user_profile_id']}',
           onReceiveProgress: (count, total) {
@@ -64,6 +68,8 @@ class LoginScreenController extends GetxController {
     try {
       final account = await AuthService().signInWithFacebook();
       if (!account.containsKey('error')) {
+        await PisaServer().saveToken(account['token']);
+
         final user = await PisaServer().dio.get(
             '${PisaServer().baseURL}/v1/user-profile/show/${account['user_profile_id']}');
 

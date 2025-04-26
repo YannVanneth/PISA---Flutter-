@@ -13,6 +13,7 @@ import 'package:rich_readmore/rich_readmore.dart';
 import 'package:timeline_list/timeline_list.dart';
 
 import 'controller/detail_controller.dart';
+import 'controller/detail_screen_controller.dart';
 
 class DetailScreen extends StatefulWidget {
   const DetailScreen({super.key});
@@ -23,14 +24,14 @@ class DetailScreen extends StatefulWidget {
 
 class _DetailScreenState extends State<DetailScreen> {
   var isExpanded = false;
-  var controller = Get.find<DetailController>();
+  var controller = Get.find<DetailScreenController>();
 
   @override
   Widget build(BuildContext context) {
     final brightness = Theme.of(context).brightness;
     final isDarkMode = brightness == Brightness.dark;
-    return GetBuilder<DetailController>(
-      init: DetailController(),
+    return GetBuilder<DetailScreenController>(
+      init: DetailScreenController(),
       builder: (controller) {
         var buildCarousel = _buildCarousel();
         return Scaffold(
@@ -284,8 +285,8 @@ class _DetailScreenState extends State<DetailScreen> {
             child: Builder(
               builder: (context) {
                 final imageCount =
-                    controller.recipe.recipesImageURL.length;
-                final images = controller.recipe.recipesImageURL;
+                    controller.recipe.recipesImageUrl.length;
+                final images = controller.recipe.recipesImageUrl;
 
                 // Handle case when there's exactly one image
                 if (imageCount == 1) {
@@ -364,7 +365,7 @@ class _DetailScreenState extends State<DetailScreen> {
         "ម្ហូបបុកកាពិត្រីផ្លាធូមានចំណុចពិសេសជាច្រើនដែលធ្វើឱ្យវាមានរសជាតិឆ្ងាញ់ និងទាក់ទាញ​​ មានរសជាតិផ្អែម ប្រៃ ហឹរ និងជូរ ដែលរួមបញ្ចូលគ្នាយ៉ាងចុះសម្រុង។ រសជាតិនេះបានមកពីគ្រឿងផ្សំដូចជា កាពិ ខ្ទឹមស ម្ទេស ស្ករស ទឹកត្រី និងក្រូចឆ្មារ។ ម្ហូបបុកកាពិត្រីផ្លាធូមានចំណុចពិសេសជាច្រើនដែលធ្វើឱ្យវាមានរសជាតិឆ្ងាញ់ និងទាក់ទាញ​​ មានរសជាតិផ្អែម ប្រៃ ហឹរ និងជូរ ដែលរួមបញ្ចូលគ្នាយ៉ាងចុះសម្រុង។ រសជាតិនេះបានមកពីគ្រឿងផ្សំដូចជា កាពិ ខ្ទឹមស ម្ទេស ស្ករស ទឹកត្រី និងក្រូចឆ្មារ។",
     double ratingValue = 3.5,
     bool isExpanded = false,
-    required DetailController controller,
+    required DetailScreenController controller,
   }) {
     Widget titleSection() {
       Widget ratingSection() {
