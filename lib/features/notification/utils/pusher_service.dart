@@ -1,7 +1,11 @@
+import 'dart:convert';
+
 import 'package:get/get.dart';
+import 'package:pisa/features/details/controller/detail_screen_controller.dart';
 import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
 
 import '../../../core/constants/pisa_server.dart';
+import '../../details/model/comment_model.dart';
 import '../controller/notification_controller.dart';
 
 class PusherService {
@@ -33,12 +37,31 @@ class PusherService {
     _pusher.disconnect();
   }
 
-  void _onEvent(PusherEvent event) {
+  void _onEvent(PusherEvent event) async {
     data = event.data;
     channelName = event.channelName;
     eventName = event.eventName;
 
     final notificationController = Get.find<NotificationController>();
     notificationController.fetchNotifications();
+
+    if (event.eventName == 'comment.post') {
+      final comment = CommentModel.fromJson(jsonDecode(event.data));
+      final detailController = Get.find<DetailScreenController>();
+
+      bool isCommentExist = detailController.allComments
+          .any((element) => element.userCommentId == comment.userCommentId);
+
+      if (!isCommentExist) {
+        detailController.allComments.add(comment);
+        // remove duplicate comments
+        detailController.allComments.removeWhere(
+          (element) => element.userCommentId == comment.userCommentId,
+        );
+
+        await detailController.refreshComments();
+        print("Success Updated");
+      }
+    }
   }
 }

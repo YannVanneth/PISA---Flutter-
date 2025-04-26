@@ -140,7 +140,7 @@ class HomeView extends GetView<HomeController> {
                       color: isDarkMode ? Colors.white : AppColor.primaryColor),
                 ),
                 Bounceable(
-                  onTap: () => Get.toNamed(RoutesName.notification),
+                  onTap: controller.navigateToNotification,
                   child: Stack(
                     children: [
                       Icon(
@@ -624,9 +624,9 @@ class HomeView extends GetView<HomeController> {
         bool isFavorite = item.favorites.isNotEmpty
             ? item.favorites.first.favoriteStatus == 1
             : false;
-        final isFavoriteNotifier = ValueNotifier<bool>(
-            item.favorites.isNotEmpty ? item.favorites.first.favoriteStatus == 1 : false
-        );
+        final isFavoriteNotifier = ValueNotifier<bool>(item.favorites.isNotEmpty
+            ? item.favorites.first.favoriteStatus == 1
+            : false);
         return PisaFoodItemCard(
           onTap: () => controller.navigateToDetail(item, account),
           heroTag: "heroTag_${item.recipesId}",
@@ -640,7 +640,8 @@ class HomeView extends GetView<HomeController> {
             // isFavoriteNotifier =!isFavoriteNotifier;
             // favController.addToFavorite(
             //     item.recipesId, account.userProfileId!);
-            favController.toggleFavorite(item.recipesId, account.userProfileId!);
+            favController.toggleFavorite(
+                item.recipesId, account.userProfileId!);
           },
         );
       }

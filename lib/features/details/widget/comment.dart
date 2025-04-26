@@ -29,13 +29,6 @@ class PISAComment extends StatefulWidget {
 class _PISACommentState extends State<PISAComment> {
   bool _showReplies = false;
 
-  void _toggleLike() {
-    setState(() {
-      widget.comment.isLiked = !widget.comment.isLiked;
-      widget.comment.reactCount += widget.comment.isLiked ? 1 : -1;
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     final profile = widget.comment.profileId;
@@ -148,7 +141,7 @@ class _PISACommentState extends State<PISAComment> {
                               size: 16,
                             ),
                             const SizedBox(width: 4),
-                            if (widget.comment.reactCount > 0)
+                            if (widget.comment.reactCount != 0)
                               Text(
                                 FormatUtils.formatCount(
                                     widget.comment.reactCount),
