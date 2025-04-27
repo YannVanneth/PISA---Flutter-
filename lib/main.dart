@@ -33,7 +33,7 @@ Future main() async {
   Get.put(PISAappController(), permanent: true);
   Get.put(NotificationController(), permanent: true);
   Get.put(FavoriteController(), permanent: true);
-  Get.lazyPut(()=> FilterController());
+  Get.lazyPut(() => FilterController());
   Get.lazyPut(
     () => ThemeController(),
   );
