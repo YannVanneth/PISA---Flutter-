@@ -55,12 +55,15 @@ class PusherService {
           .any((element) => element.userCommentId == comment.userCommentId);
 
       if (!isCommentExist) {
-        detailController.allComments.add(comment);
-        detailController.allComments.removeWhere(
-          (element) => element.userCommentId == comment.userCommentId,
-        );
+        if (comment.profileId.userProfileId !=
+            detailController.account.userProfileId) {
+          detailController.allComments.add(comment);
 
-        await detailController.refreshComments();
+          detailController.allComments.removeWhere(
+            (element) => element.userCommentId == comment.userCommentId,
+          );
+          await detailController.refreshComments();
+        }
       }
     }
 
@@ -69,6 +72,9 @@ class PusherService {
       final notification = NotificationModel.fromJson(jsonDecode(event.data));
       final controller = Get.find<NotificationController>();
       controller.notifications.add(notification);
+      controller.notifications.removeWhere(
+        (element) => element.id == notification.id,
+      );
 
       PisaNotification().showNotification(
         title: notification.title,
