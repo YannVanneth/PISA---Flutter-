@@ -59,10 +59,7 @@ class SettingScreenController extends GetxController {
     storage.delete(key: 'USER_ACCOUNT');
     storage.delete(key: 'LOGIN_WITH');
 
-    Future.delayed(const Duration(seconds: 7), () {
-      Get.offAllNamed(RoutesName.login);
-    });
-    // Get.offAllNamed(RoutesName.login);
+    Get.offAllNamed(RoutesName.login);
   }
 
   void changeTheme() {

@@ -5,12 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:pisa/core/constants/pisa_styles.dart';
+import 'package:pisa/core/widgets/pisa_widgets.dart';
 import 'package:pisa/features/filter_screen/controller/filter_controller.dart';
-import 'package:pisa/features/home_screen/controller/home_controller.dart';
 import 'package:pisa/features/home_screen/model/user_model.dart';
-import 'package:pisa/routes/app_routes.dart';
-import 'package:pisa/translations/pisa_localizations.dart';
-import 'package:pisa/widgets/pisa_food_item_card.dart';
 import 'package:waterfall_flow/waterfall_flow.dart';
 
 import '../favorite_screen/controller/favorite_controller.dart';
@@ -25,34 +22,38 @@ class FilterScreen extends GetView<FilterController> {
     return Scaffold(
       appBar: AppBar(
         title: Obx(() {
-          if (filterController.isLoading.value && filterController.recipes.isEmpty) {
+          if (filterController.isLoading.value &&
+              filterController.recipes.isEmpty) {
             return Text("${'filter_loading'.tr}...");
           }
-          var categoryName = controller.getLocalizedCategory(filterController.recipes.first);
-          return Text(
-              filterController.selectedCategoryId.value == 0
-                  ? 'filter_allrecipes'.tr
-                  : filterController.recipes.isNotEmpty
+          var categoryName =
+              controller.getLocalizedCategory(filterController.recipes.first);
+          return Text(filterController.selectedCategoryId.value == 0
+              ? 'filter_allrecipes'.tr
+              : filterController.recipes.isNotEmpty
                   ? categoryName
-                  : 'Category ${filterController.selectedCategoryId.value}'
-          );
+                  : 'Category ${filterController.selectedCategoryId.value}');
         }),
       ),
       body: SafeArea(
+        bottom: false,
         child: Padding(
           padding: const EdgeInsets.only(left: 16, right: 16, bottom: 24),
           child: Obx(() {
             // Show loading indicator when first loading
-            if (filterController.isLoading.value && filterController.recipes.isEmpty) {
+            if (filterController.isLoading.value &&
+                filterController.recipes.isEmpty) {
               return Center(child: CircularProgressIndicator());
             }
 
-            if (filterController.hasError?.value == true && filterController.recipes.isEmpty) {
+            if (filterController.hasError?.value == true &&
+                filterController.recipes.isEmpty) {
               return Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(filterController.errorMessage?.value ?? 'Failed to load recipes'),
+                    Text(filterController.errorMessage?.value ??
+                        'Failed to load recipes'),
                     SizedBox(height: 16),
                     ElevatedButton(
                       onPressed: () => filterController.fetchRecipes(page: 1),
@@ -76,18 +77,19 @@ class FilterScreen extends GetView<FilterController> {
                 SliverToBoxAdapter(
                   child: Container(
                     padding: EdgeInsets.only(top: 10),
-                    height: MediaQuery.of(context).size.height * 0.8,
+                    height: Get.height,
                     child: WaterfallFlow.builder(
                       controller: filterController.scrollController,
-                      padding: const EdgeInsets.all(5.0),
-                      gridDelegate: SliverWaterfallFlowDelegateWithFixedCrossAxisCount(
+                      // padding: const EdgeInsets.all(5.0),
+                      gridDelegate:
+                          SliverWaterfallFlowDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 2,
-                        crossAxisSpacing: 10.0,
-                        mainAxisSpacing: 10.0,
+                        crossAxisSpacing: 15.0,
+                        mainAxisSpacing: 15.0,
                         lastChildLayoutTypeBuilder: (index) =>
-                        index == filterController.recipes.length
-                            ? LastChildLayoutType.foot
-                            : LastChildLayoutType.none,
+                            index == filterController.recipes.length
+                                ? LastChildLayoutType.foot
+                                : LastChildLayoutType.none,
                       ),
                       itemBuilder: (context, index) {
                         if (index == filterController.recipes.length) {
@@ -96,7 +98,9 @@ class FilterScreen extends GetView<FilterController> {
                               : SizedBox.shrink();
                         }
                         final item = filterController.recipes[index];
-                        return content(item, account);
+                        return controller.isLoadingAll.value
+                            ? PisaWidgets.loadingListScreen()
+                            : content(item, account);
                       },
                       itemCount: filterController.recipes.length +
                           (filterController.hasMore.value ? 1 : 0),
@@ -116,36 +120,39 @@ class FilterScreen extends GetView<FilterController> {
     final recipeId = item.recipesId;
     final title = controller.getLocalizedTitle(item);
 
-    final isItemFavorite = favController.getFavoriteNotifier(recipeId).value.obs;
+    final isItemFavorite =
+        favController.getFavoriteNotifier(recipeId).value.obs;
 
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 5,
       children: [
         Stack(
           children: [
             Container(
+              clipBehavior: Clip.hardEdge,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.all(
                   Radius.circular(10),
                 ),
               ),
               child: CachedNetworkImage(
-                  imageUrl: item.recipesImageUrl.first,
-                  fit: BoxFit.cover,
-                  placeholder: (context, url) =>
-                      Center(child: CircularProgressIndicator()),
-                  errorWidget: (context, url, error) => Container(
-                    color: AppColor.texttieraryColor,
-                    height: Get.height * 0.2,
-                    child: Center(
-                      child: Icon(
-                        Icons.error,
-                        color: AppColor.secondaryColor,
-                        size: 24,
-                      ),
+                imageUrl: item.recipesImageUrl.first,
+                fit: BoxFit.cover,
+                placeholder: (context, url) =>
+                    PisaWidgets.loadingImagePlaceholder(),
+                errorWidget: (context, url, error) => Container(
+                  color: AppColor.texttieraryColor,
+                  height: Get.height * 0.2,
+                  child: Center(
+                    child: Icon(
+                      Icons.error,
+                      color: AppColor.secondaryColor,
+                      size: 24,
                     ),
-                  )
+                  ),
+                ),
               ),
             ),
             Positioned(
@@ -167,7 +174,8 @@ class FilterScreen extends GetView<FilterController> {
                           await favController.toggleFavorite(
                               recipeId, account.userProfileId ?? 0);
 
-                          favController.getFavoriteNotifier(recipeId).value = isItemFavorite.value;
+                          favController.getFavoriteNotifier(recipeId).value =
+                              isItemFavorite.value;
                         } catch (e) {
                           isItemFavorite.value = !isItemFavorite.value;
 
@@ -182,16 +190,16 @@ class FilterScreen extends GetView<FilterController> {
                         }
                       },
                       icon: Obx(() => SvgPicture.asset(
-                        isItemFavorite.value
-                            ? 'assets/icons/favourite_fill.svg'
-                            : 'assets/icons/heart.svg',
-                        height: 24,
-                        width: 24,
-                        colorFilter: ColorFilter.mode(
-                          AppColor.secondaryColor,
-                          BlendMode.srcIn,
-                        ),
-                      )),
+                            isItemFavorite.value
+                                ? 'assets/icons/favourite_fill.svg'
+                                : 'assets/icons/heart.svg',
+                            height: 24,
+                            width: 24,
+                            colorFilter: ColorFilter.mode(
+                              AppColor.secondaryColor,
+                              BlendMode.srcIn,
+                            ),
+                          )),
                     ),
                   ),
                 ),

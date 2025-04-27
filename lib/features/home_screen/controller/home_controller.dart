@@ -51,6 +51,11 @@ class HomeController extends GetxController {
 
   var homeServer = PisaServer();
 
+  final isCarouselLoading = true.obs;
+  final isLoadingPopular = true.obs;
+  final isLoadingFried = true.obs;
+  final isLoadingRecipes = true.obs;
+
   @override
   void onInit() {
     super.onInit();
@@ -109,6 +114,8 @@ class HomeController extends GetxController {
       update();
     } catch (e) {
       print("!! Error Popular $e");
+    } finally {
+      isLoadingPopular.value = false;
     }
   }
 
@@ -286,6 +293,12 @@ class HomeController extends GetxController {
     } catch (e) {
       print('Error loading recipes: $e');
       throw Exception('Failed to load recipes');
+    } finally {
+      isLoading.value = false;
+      isLoadingPopular.value = false;
+      isLoadingFried.value = false;
+      isLoadingRecipes.value = false;
+      isCarouselLoading.value = false;
     }
   }
 
