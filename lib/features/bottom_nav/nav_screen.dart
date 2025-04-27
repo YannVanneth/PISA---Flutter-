@@ -27,7 +27,9 @@ class NavigationBarScreen extends GetView<NavController> {
                   HomeView(
                     account: controller.account.value,
                   ),
-                  FavoriteScreen(),
+                  FavoriteScreen(
+                    account: controller.account.value,
+                  ),
                   ChatScreen(),
                   SettingsScreen(
                     account: controller.account.value,

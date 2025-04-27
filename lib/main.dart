@@ -10,6 +10,9 @@ import 'package:pisa/controller/theme_controller.dart';
 import 'package:pisa/core/constants/pisa_server.dart';
 import 'package:pisa/core/constants/pisa_theme.dart';
 import 'package:pisa/core/service/firebase_service.dart';
+import 'package:pisa/features/favorite_screen/controller/favorite_controller.dart';
+import 'package:pisa/features/filter_screen/controller/filter_controller.dart';
+import 'package:pisa/features/notification/controller/notification_controller.dart';
 import 'package:pisa/routes/app_routes.dart';
 import 'package:pisa/routes/screen_routes.dart';
 import 'package:pisa/translations/pisa_localizations.dart';
@@ -28,6 +31,9 @@ Future main() async {
 
   print('AUTH TOKEN : ${PisaServer.token}');
   Get.put(PISAappController(), permanent: true);
+  Get.put(NotificationController(), permanent: true);
+  Get.put(FavoriteController(), permanent: true);
+  Get.lazyPut(()=> FilterController());
   Get.lazyPut(
     () => ThemeController(),
   );
