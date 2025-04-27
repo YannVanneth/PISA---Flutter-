@@ -1,9 +1,15 @@
 import 'package:avatar_stack/animated_avatar_stack.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:pisa/core/widgets/loading/loading_detail_screen.dart';
 import 'package:pisa/main.dart';
+import 'package:shimmer/shimmer.dart';
 
 import '../../widgets/main_button.dart';
+import 'loading/loading_all_recipes_list.dart';
+import 'loading/loading_carousel_card.dart';
+import 'loading/loading_list_card.dart';
+import 'loading/loading_see_more_screen.dart';
 
 class PisaWidgets {
   PisaWidgets._();
@@ -100,23 +106,51 @@ class PisaWidgets {
               Icons.sentiment_dissatisfied,
               color: Colors.blue,
             ),
-          ),
-        // if (isCollapsed)
-        //   Icon(
-        //     Icons.sentiment_neutral,
-        //     color: Colors.red,
-        //   ),
-        // if (isCollapsed)
-        //   Icon(
-        //     Icons.sentiment_satisfied,
-        //     color: Colors.red,
-        //   ),
-        // if (isCollapsed)
-        //   Icon(
-        //     Icons.sentiment_very_satisfied,
-        //     color: Colors.red,
-        //   ),
+          )
       ],
+    );
+  }
+
+  static Widget loadingCarouselCard() {
+    return LoadingCarouselCard();
+  }
+
+  static Widget loadingDetailScreen() {
+    return LoadingDetailScreen();
+  }
+
+  static Widget loadingListScreen() {
+    return LoadingListCard();
+  }
+
+  static Widget loadingFavoriteScreen() {
+    return loadingFavoriteScreen();
+  }
+
+  static Widget loadingAllRecipesList() {
+    return LoadingAllRecipesList();
+  }
+
+  static Widget loadingSeeAllScreen() {
+    return LoadingSeeMoreScreen();
+  }
+
+  static Widget loadingImagePlaceholder() {
+    return Container(
+      height: Get.height * 0.2, // Same as your image
+      width: double.infinity,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10),
+        color: Colors.grey[300], // Base color for shimmer
+      ),
+      child: Shimmer.fromColors(
+        baseColor: Get.isDarkMode ? Colors.grey.shade800 : Colors.grey.shade300,
+        highlightColor:
+            Get.isDarkMode ? Colors.grey.shade700 : Colors.grey.shade100,
+        child: Container(
+          color: Colors.white,
+        ),
+      ),
     );
   }
 }
