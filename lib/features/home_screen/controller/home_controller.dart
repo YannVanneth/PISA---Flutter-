@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
@@ -59,6 +60,7 @@ class HomeController extends GetxController {
     scrollController = ScrollController();
     scrollController.addListener(_scrollListener);
   }
+
   @override
   void onClose() {
     scrollController.dispose();
@@ -73,6 +75,7 @@ class HomeController extends GetxController {
       }
     }
   }
+
   Future<void> loadInitialData() async {
     try {
       isLoading.value = true;
@@ -207,10 +210,10 @@ class HomeController extends GetxController {
   //   }
   // }
   Future<List<RecipeModel>> fetchRecipesForPage(
-      int page, {
-        int? categoryId,
-        String? sortRating,
-      }) async {
+    int page, {
+    int? categoryId,
+    String? sortRating,
+  }) async {
     try {
       final response = await homeServer.dio.get(
         '${homeServer.baseURL}/v1/recipes',
@@ -225,6 +228,7 @@ class HomeController extends GetxController {
           headers: {
             'Content-Type': 'application/json',
             'Accept': 'application/json',
+            HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
           },
           validateStatus: (status) => status! < 500,
         ),
@@ -256,11 +260,12 @@ class HomeController extends GetxController {
         if (decodedData.containsKey('data') && decodedData['data'] is List) {
           final List<dynamic> recipesJson = decodedData['data'];
           final List<RecipeModel> newRecipes =
-          recipesJson.map((json) => RecipeModel.fromJson(json)).toList();
+              recipesJson.map((json) => RecipeModel.fromJson(json)).toList();
 
           final meta = decodedData['meta'];
           if (meta != null) {
-            print('Loaded page ${meta['current_page']} of ${meta['last_page']}, items: ${newRecipes.length}');
+            print(
+                'Loaded page ${meta['current_page']} of ${meta['last_page']}, items: ${newRecipes.length}');
           }
           for (var recipe in newRecipes) {
             print('Recipe id in home : ${recipe.recipesId}');
@@ -283,6 +288,7 @@ class HomeController extends GetxController {
       throw Exception('Failed to load recipes');
     }
   }
+
   Future<void> loadRecipes() async {
     try {
       isLoading.value = true;
@@ -301,6 +307,7 @@ class HomeController extends GetxController {
       isLoading.value = false;
     }
   }
+
   Future<void> loadMore(int page) async {
     if (!hasMore.value || isLoadingMore.value) {
       isMaxReached.value = true;
@@ -370,6 +377,7 @@ class HomeController extends GetxController {
       isLoadingMore.value = false;
     }
   }
+
   Future<void> refreshRecipes() async {
     try {
       isLoading.value = true;
@@ -391,6 +399,7 @@ class HomeController extends GetxController {
       isLoading.value = false;
     }
   }
+
   String getLocalizedTitle(RecipeModel recipe) {
     if (PISATranslations.locale == Language.english.lang) {
       return recipe.recipesTitleEn;
@@ -398,6 +407,7 @@ class HomeController extends GetxController {
       return recipe.recipesTitleKm;
     }
   }
+
   String getLocalizedCategory(RecipeModel recipe) {
     if (PISATranslations.locale == Language.english.lang) {
       return recipe.recipeCategory.recipeCategoriesEn;
@@ -405,6 +415,7 @@ class HomeController extends GetxController {
       return recipe.recipeCategory.recipeCategoriesKm;
     }
   }
+
   void navigateToDetail(RecipeModel recipe, UserModel account) {
     Get.toNamed(RoutesName.details, arguments: {
       'recipe': recipe.toJson(),
