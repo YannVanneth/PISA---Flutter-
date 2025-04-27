@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -38,9 +40,13 @@ class LoginScreenController extends GetxController {
       if (!account.containsKey('error')) {
         // Set up the interceptor for the Dio instance
         await PisaServer().saveToken(account['token']);
+        await PisaServer().interceptor();
 
         final user = await PisaServer().dio.get(
           '${PisaServer().baseURL}/v1/user-profile/show/${account['user_profile_id']}',
+          options: Options(headers: {
+            HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
+          }),
           onReceiveProgress: (count, total) {
             if (count == total) {
               Get.snackbar('Login', 'Logged in with Google');
@@ -71,7 +77,10 @@ class LoginScreenController extends GetxController {
         await PisaServer().saveToken(account['token']);
 
         final user = await PisaServer().dio.get(
-            '${PisaServer().baseURL}/v1/user-profile/show/${account['user_profile_id']}');
+            '${PisaServer().baseURL}/v1/user-profile/show/${account['user_profile_id']}',
+            options: Options(headers: {
+              HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
+            }));
 
         Get.offAllNamed(RoutesName.welcomeSplashScreen, arguments: {
           'account': UserModel.fromJson(user.data),

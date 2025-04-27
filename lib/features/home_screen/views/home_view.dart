@@ -144,7 +144,7 @@ class HomeView extends GetView<HomeController> {
                       color: isDarkMode ? Colors.white : AppColor.primaryColor),
                 ),
                 Bounceable(
-                  onTap: () => Get.toNamed(RoutesName.notification),
+                  onTap: controller.navigateToNotification,
                   child: Stack(
                     children: [
                       Icon(
@@ -779,6 +779,7 @@ class HomeView extends GetView<HomeController> {
           recipestitle = item.recipesTitleKm;
         }
         final favController = Get.find<FavoriteController>();
+
         return ValueListenableBuilder<bool>(
           valueListenable: favController.getFavoriteNotifier(recipeId),
           builder: (context, isFav, _) {

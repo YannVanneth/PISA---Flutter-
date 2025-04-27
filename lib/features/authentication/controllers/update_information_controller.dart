@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:animate_do/animate_do.dart';
 import 'package:dio/dio.dart';
@@ -56,6 +57,9 @@ class UpdateInformationController extends GetxController {
 
     final response = await PisaServer().dio.post(
           '${PisaServer().baseURL}/v1/user-profile/update/${account.value.userProfileId}',
+          options: Options(headers: {
+            HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
+          }),
           data: formdata,
         );
 
