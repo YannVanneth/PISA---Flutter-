@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pisa/translations/pisa_localizations.dart';
-import '../../favorite_screen/model/favorite_model.dart';
+
 import '../../home_screen/controller/home_controller.dart';
 import '../../home_screen/model/recipe_model.dart';
 
@@ -23,6 +23,8 @@ class FilterController extends GetxController {
   RxInt selectedCategoryId = RxInt(0);
   late ScrollController scrollController;
   var _isRequestInProgress = false;
+
+  final isLoadingAll = true.obs;
 
   @override
   void onInit() {
@@ -99,9 +101,13 @@ class FilterController extends GetxController {
     } finally {
       isLoading.value = false;
       _isRequestInProgress = false;
+      isLoadingAll.value = false;
     }
   }
-  Future<void> fetchCategoryRecipes(int categoryId, RxList<RecipeModel> targetList, {int page = 1}) async {
+
+  Future<void> fetchCategoryRecipes(
+      int categoryId, RxList<RecipeModel> targetList,
+      {int page = 1}) async {
     try {
       var fetchedRecipes = await homeController.fetchRecipesForPage(
         page,
@@ -110,12 +116,15 @@ class FilterController extends GetxController {
 
       targetList.clear();
       targetList.addAll(fetchedRecipes);
-      print('Fetched ${fetchedRecipes.length} recipes for category $categoryId');
-
+      print(
+          'Fetched ${fetchedRecipes.length} recipes for category $categoryId');
     } catch (e) {
       print('Failed to fetch recipes for category $categoryId: $e');
+    } finally {
+      isLoadingAll.value = false;
     }
   }
+
   Future<void> fetchAllRecipes({int page = 1}) async {
     try {
       var fetchedRecipes = await homeController.fetchRecipesForPage(page);
@@ -163,8 +172,8 @@ class FilterController extends GetxController {
       return recipe.recipesTitleKm;
     }
   }
-  void updateFavoriteStatusInLists(int recipeId) {
 
+  void updateFavoriteStatusInLists(int recipeId) {
     for (var recipe in recipes) {
       if (recipe.recipesId == recipeId) {
         break;
@@ -189,12 +198,13 @@ class FilterController extends GetxController {
       }
     }
 
-    for(var recipe in grillRecipes){
-      if(recipe.recipesId == recipeId){
+    for (var recipe in grillRecipes) {
+      if (recipe.recipesId == recipeId) {
         break;
       }
     }
   }
+
   String getLocalizedCategory(RecipeModel recipe) {
     if (PISATranslations.locale == Language.english.lang) {
       return recipe.recipeCategory.recipeCategoriesEn;

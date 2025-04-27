@@ -1,13 +1,13 @@
 import 'dart:async';
-import 'dart:collection';
-import 'dart:convert';
 import 'dart:io';
-import 'package:flutter/foundation.dart';
+
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pisa/core/constants/pisa_server.dart';
+
 import '../../../core/models/category_model.dart';
 import '../../home_screen/model/ingredients_model.dart';
 
@@ -156,6 +156,9 @@ class SearchDataController extends GetxController {
           queryParameters: {'ingredients': queryText},
           cancelToken: _currentCancelToken,
           options: Options(
+            headers: {
+              HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
+            },
             responseType: ResponseType.json,
             validateStatus: (status) => true, // Handle all status codes
           ),

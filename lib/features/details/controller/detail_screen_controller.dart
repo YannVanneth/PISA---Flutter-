@@ -25,6 +25,7 @@ class DetailScreenController extends GetxController {
   final parentCommentId = 0.obs;
   final allComments = <CommentModel>[].obs;
   var isEnglish = false.obs;
+  final isLoading = true.obs;
 
   @override
   void onInit() {
@@ -80,6 +81,7 @@ class DetailScreenController extends GetxController {
       print(e);
     }
     update();
+    isLoading.value = false;
   }
 
   Future<void> refreshComments() async {
@@ -219,6 +221,7 @@ class DetailScreenController extends GetxController {
     recipeRating.value = rating;
     update();
   }
+
   void checkLanguage() {
     if (PISATranslations.locale == Language.english.lang) {
       isEnglish.value = true;
