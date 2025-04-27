@@ -5,6 +5,7 @@ import '../../authentication/views/setting_screen.dart';
 import '../../chat/chat_screen.dart';
 import '../../favorite_screen/favorite_screen.dart';
 import '../../home_screen/model/user_model.dart';
+import '../../notification/utils/pusher_service.dart';
 import '../../home_screen/views/home_view.dart';
 
 class NavController extends GetxController {
@@ -21,6 +22,11 @@ class NavController extends GetxController {
     super.onInit();
     pageController = PageController(initialPage: currentIndex.value);
     loadAccountInfo(Get.arguments ?? UserModel());
+    PusherService().initializePusher();
+    PusherService().pusher.subscribe(channelName: 'pisa-users');
+    PusherService()
+        .pusher
+        .subscribe(channelName: 'pisa-users.${account.value.userProfileId}');
     screen = [
       HomeView(
         account: account.value,

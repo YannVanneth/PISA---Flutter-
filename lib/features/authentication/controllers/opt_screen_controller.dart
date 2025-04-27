@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -44,6 +46,9 @@ class OptScreenController extends GetxController {
   void backToRegister() async {
     final response = await PisaServer().dio.post(
       '${PisaServer().baseURL}/auth/cancelRegistration',
+      options: Options(headers: {
+        HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
+      }),
       data: {
         'email': (Get.arguments as Map)['email'],
       },
@@ -58,6 +63,9 @@ class OptScreenController extends GetxController {
     try {
       await PisaServer().dio.get(
             '${PisaServer().baseURL}/auth/RegisterVerifyOTP?email=${Get.arguments['email']}&isResend=true',
+            options: Options(headers: {
+              HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
+            }),
           );
       Get.snackbar('OTP', 'OTP code has been sent to your email');
       isTimeOut(true);
@@ -78,19 +86,23 @@ class OptScreenController extends GetxController {
 
   Future<void> verifyOtpCode() async {
     try {
-      final response = await PisaServer()
-          .dio
-          .get('${PisaServer().baseURL}/auth/verifyOTP', queryParameters: {
-        'email': email,
-        'otp_code': optCode,
-      }, options: Options(
-        validateStatus: (status) {
-          if (status != 200) {
-            return false;
-          }
-          return true;
-        },
-      ));
+      final response =
+          await PisaServer().dio.get('${PisaServer().baseURL}/auth/verifyOTP',
+              queryParameters: {
+                'email': email,
+                'otp_code': optCode,
+              },
+              options: Options(
+                headers: {
+                  HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
+                },
+                validateStatus: (status) {
+                  if (status != 200) {
+                    return false;
+                  }
+                  return true;
+                },
+              ));
 
       if (response.data['is_valid']) {
         Get.snackbar(

@@ -10,6 +10,7 @@ import 'package:pisa/features/notification/controller/notification_controller.da
 import 'package:pisa/translations/pisa_localizations.dart';
 
 import '../../../routes/app_routes.dart';
+import '../../notification/utils/notificationHelper.dart';
 import '../model/recipe_model.dart';
 import '../model/user_model.dart';
 
@@ -409,5 +410,10 @@ class HomeController extends GetxController {
       'recipe': recipe.toJson(),
       'account': account.toJson(),
     });
+  }
+
+  void navigateToNotification() async {
+    await NotificationHelper.loadNotification();
+    Get.toNamed(RoutesName.notification);
   }
 }

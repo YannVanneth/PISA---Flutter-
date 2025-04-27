@@ -28,7 +28,7 @@ class UserModel {
       this.userId,
       this.token});
 
-  UserModel.fromJson(Map<String, dynamic> json) {
+  UserModel.fromJson(dynamic json) {
     userId = json['user_id'];
     userProfileId = json['user_profile_id'];
     firstName = json['first_name'];

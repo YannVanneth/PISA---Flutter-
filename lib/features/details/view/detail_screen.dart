@@ -47,13 +47,6 @@ class DetailScreen extends GetView<DetailScreenController> {
                             .titleLarge
                             ?.backgroundColor),
                   ),
-                  leading: GestureDetector(
-                    onTap: () => Get.back(),
-                    child: Icon(
-                      Icons.arrow_back_ios_new_rounded,
-                      color: Colors.white,
-                    ),
-                  ),
                 ),
                 body: Column(
                   children: [
@@ -139,9 +132,16 @@ class DetailScreen extends GetView<DetailScreenController> {
                                             children: [
                                               PISAComment(
                                                 comment: CommentModel(
+                                                  parentCommentId:
+                                                      comment.parentCommentId,
+                                                  isVerified:
+                                                      comment.isVerified,
+                                                  recipeId: comment.recipeId,
+                                                  userCommentId:
+                                                      comment.userCommentId,
                                                   content: comment.content,
-                                                  profileId: controller.account,
-                                                  timestamp: DateTime.now(),
+                                                  profileId: comment.profileId,
+                                                  timestamp: comment.timestamp,
                                                   replies: comment.replies,
                                                   isLiked: comment.isLiked,
                                                   reactCount:

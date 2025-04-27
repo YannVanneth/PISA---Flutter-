@@ -1,7 +1,11 @@
+import 'dart:io';
+
+import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:pisa/core/constants/pisa_server.dart';
 import 'package:pisa/features/details/widget/comment.dart';
+import 'package:pisa/features/notification/utils/pusher_service.dart';
 import 'package:pisa/translations/pisa_localizations.dart';
 
 import '../../home_screen/model/recipe_model.dart';
@@ -29,7 +33,18 @@ class DetailScreenController extends GetxController {
     account =
         UserModel.fromJson(Get.arguments['account'] as Map<String, dynamic>);
     loadComments();
+    PusherService()
+        .pusher
+        .subscribe(channelName: "recipe-post.${recipe.recipesId}");
     super.onInit();
+  }
+
+  @override
+  void onClose() {
+    PusherService()
+        .pusher
+        .unsubscribe(channelName: "recipe-post.${recipe.recipesId}");
+    super.onClose();
   }
 
   void toggleExpanded() {
@@ -39,11 +54,17 @@ class DetailScreenController extends GetxController {
 
   Future<void> loadComments() async {
     try {
-      final comment = await PisaServer()
-          .dio
-          .get('${PisaServer().baseURL}/v1/comment/index', queryParameters: {
-        'recipes_id': recipe.recipesId,
-      });
+      final comment = await PisaServer().dio.get(
+            '${PisaServer().baseURL}/v1/comment/index',
+            queryParameters: {
+              'recipe_id': recipe.recipesId,
+            },
+            options: Options(
+              headers: {
+                HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
+              },
+            ),
+          );
 
       if (comment.statusCode == 200) {
         final decode = (comment.data['data'] as List)
@@ -58,6 +79,12 @@ class DetailScreenController extends GetxController {
     } catch (e) {
       print(e);
     }
+    update();
+  }
+
+  Future<void> refreshComments() async {
+    commentList.clear();
+    commentList.addAll(_commentList(allComments));
     update();
   }
 
@@ -93,26 +120,33 @@ class DetailScreenController extends GetxController {
 
       if (index == -1) return;
 
-      await PisaServer().dio.post(
-        '${PisaServer().baseURL}/v1/comment/reaction',
-        data: {
-          'comment_id': comment.userCommentId,
-          'is_liked': !comment.isLiked,
-        },
-      );
+      final response = await PisaServer().dio.post(
+            '${PisaServer().baseURL}/v1/comment/reaction',
+            data: {
+              'comment_id': comment.userCommentId,
+              'is_liked': !comment.isLiked,
+            },
+            options: Options(headers: {
+              HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
+            }),
+          );
 
-      if (allComments[index].isLiked) {
-        allComments[index].reactCount -= 1;
+      if (response.statusCode == 200) {
+        if (allComments[index].isLiked) {
+          allComments[index].reactCount -= 1;
+        } else {
+          allComments[index].reactCount += 1;
+        }
+
+        allComments[index].isLiked = !allComments[index].isLiked;
+
+        commentList.clear();
+        commentList.addAll(_commentList(allComments));
+
+        update();
       } else {
-        allComments[index].reactCount += 1;
+        Get.snackbar("Error", "Failed to update reaction");
       }
-
-      allComments[index].isLiked = !allComments[index].isLiked;
-
-      commentList.clear();
-      commentList.addAll(_commentList(allComments));
-
-      update();
     } catch (e) {
       Get.snackbar(e.toString(), e.toString());
     }
@@ -139,9 +173,16 @@ class DetailScreenController extends GetxController {
         commentList.addAll(_commentList(allComments));
 
         await PisaServer().dio.post(
-              '${PisaServer().baseURL}/v1/comment/handleComment',
-              data: comment.toJson(),
-            );
+          '${PisaServer().baseURL}/v1/comment/handleComment',
+          options: Options(headers: {
+            HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
+          }),
+          data: {
+            'recipes_id': recipe.recipesId,
+            'contents': comment.content,
+            'parent_comment_id': parentCommentId.value,
+          },
+        );
 
         isReplying.value = false;
       } else {
@@ -150,9 +191,15 @@ class DetailScreenController extends GetxController {
         commentList.addAll(_commentList(allComments));
 
         await PisaServer().dio.post(
-              '${PisaServer().baseURL}/v1/comment/handleComment',
-              data: comment.toJson(),
-            );
+          '${PisaServer().baseURL}/v1/comment/handleComment',
+          options: Options(headers: {
+            HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
+          }),
+          data: {
+            'recipes_id': recipe.recipesId,
+            'contents': comment.content,
+          },
+        );
       }
 
       commentController.value.text = '';

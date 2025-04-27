@@ -17,7 +17,3 @@ subprojects {
 tasks.register("clean", Delete) {
     delete rootProject.buildDir
 }
-
-//dependencies{
-//    implementation 'com.facebook.android:facebook-android-sdk:latest.release'
-//}
