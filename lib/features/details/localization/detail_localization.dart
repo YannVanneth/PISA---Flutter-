@@ -17,7 +17,7 @@ class DetailLocalization implements PISALocalizations {
   @override
   Map<String, String> langKhmer() {
     return {
-      "detail_title": "មីនុយម្ហូម",
+      "detail_title": "មីនុយម្ហូប",
       "detail_comment": "មតិយោបល់",
       "label_comment": "បញ្ចូលមតិយោបល",
       "detail_seemore": "មើលលម្អិត",

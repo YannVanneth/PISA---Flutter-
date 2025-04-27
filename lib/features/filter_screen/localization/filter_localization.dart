@@ -1,18 +1,23 @@
 import 'package:pisa/translations/pisa_localization.dart';
 
-class FilterLocalizations implements PISALocalizations{
+class FilterLocalizations implements PISALocalizations {
   @override
   Map<String, String> langEnglish() {
-    return{
-
+    return {
+      "filter_duration": "Durations",
+      "filter_minutes": "Minutes",
+      "filter_allrecipes": "All Recipes",
+      "filter_loading": "Loading"
     };
   }
 
   @override
   Map<String, String> langKhmer() {
     return {
-
+      "filter_duration": "រយះពេល",
+      "filter_minutes": "នាទី",
+      "filter_allrecipes": "ម្ហូបទាំងអស់",
+      "filter_loading": "កំពុងដំណើរការ"
     };
   }
-
 }

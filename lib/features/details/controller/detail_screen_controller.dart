@@ -6,13 +6,14 @@ import 'package:get/get.dart';
 import 'package:pisa/core/constants/pisa_server.dart';
 import 'package:pisa/features/details/widget/comment.dart';
 import 'package:pisa/features/notification/utils/pusher_service.dart';
+import 'package:pisa/translations/pisa_localizations.dart';
 
 import '../../home_screen/model/recipe_model.dart';
 import '../../home_screen/model/user_model.dart';
 import '../model/comment_model.dart';
 
 class DetailScreenController extends GetxController {
-  bool isExpanded = false;
+  var isExpanded = false.obs;
   var commentList = <CommentModel>[].obs;
   final commentController = TextEditingController().obs;
   final isReplying = false.obs;
@@ -23,6 +24,7 @@ class DetailScreenController extends GetxController {
   final recipeRating = 0.0.obs;
   final parentCommentId = 0.obs;
   final allComments = <CommentModel>[].obs;
+  var isEnglish = false.obs;
 
   @override
   void onInit() {
@@ -46,7 +48,7 @@ class DetailScreenController extends GetxController {
   }
 
   void toggleExpanded() {
-    isExpanded = !isExpanded;
+    isExpanded.value = !isExpanded.value;
     update();
   }
 
@@ -216,5 +218,26 @@ class DetailScreenController extends GetxController {
   void handleRating(double rating) {
     recipeRating.value = rating;
     update();
+  }
+  void checkLanguage() {
+    if (PISATranslations.locale == Language.english.lang) {
+      isEnglish.value = true;
+    } else {
+      isEnglish.value = false;
+    }
+
+    String getTitle(bool isEnglish) {
+      if (recipe.isNull) return isEnglish ? 'No title' : 'គ្មានចំណងជើង';
+      return isEnglish ? recipe.recipesTitleEn : recipe.recipesTitleKm;
+    }
+
+    String getDescription(bool isEnglish) {
+      if (recipe.isNull) {
+        return isEnglish ? 'No description' : 'គ្មានការពិពណ៌នា';
+      }
+      return isEnglish
+          ? recipe.recipesDescriptionEn
+          : recipe.recipesDescriptionKm;
+    }
   }
 }
