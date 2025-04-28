@@ -169,9 +169,9 @@ class SearchDataController extends GetxController {
           queryParameters: {'ingredients': queryText},
           cancelToken: _currentCancelToken,
           options: Options(
-            headers: {
-              HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
-            },
+              headers: {
+                HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
+              },
             responseType: ResponseType.json,
             validateStatus: (status) => true,
           ),
@@ -196,14 +196,12 @@ class SearchDataController extends GetxController {
     if (response.statusCode == 200) {
       try {
         final data = await compute(_parseResponseData, response.data);
-        print("Parsed Data: $data");
         if (data.isNotEmpty) {
           searchlist.assignAll(data);
         } else {
           searchlist.clear();
         }
       } catch (e) {
-        print('Data parsing error: $e');
         searchlist.clear();
       }
     } else {
@@ -212,7 +210,6 @@ class SearchDataController extends GetxController {
   }
 
   static List<dynamic> _parseResponseData(dynamic data) {
-    print("Raw Data Before Parsing: $data");
     if (data is! List || data.isEmpty) return [];
 
     final uniqueData = <dynamic>[];
@@ -225,7 +222,6 @@ class SearchDataController extends GetxController {
         uniqueIds.add(recipesId);
       }
     }
-    print("Filtered Unique Data: $uniqueData");
     return uniqueData;
   }
 
@@ -249,7 +245,7 @@ class SearchDataController extends GetxController {
     };
 
     if (e.type != DioExceptionType.cancel) {
-      Get.snackbar('Error', errorMsg);
+      print("Error $errorMsg");
     }
   }
 
@@ -319,15 +315,10 @@ class SearchDataController extends GetxController {
               []);
         } else if (response.statusCode == 404) {
           searchlist.clear();
-          Get.snackbar('Info', 'No recipes found for this category');
         }
       } on DioException catch (e) {
         if (e.type != DioExceptionType.cancel) {
-          Get.snackbar(
-            'Error',
-            'Failed to search: ${e.message ?? "Unknown error"}',
-            snackPosition: SnackPosition.BOTTOM,
-          );
+          print('error ${e.message}');
         }
       } finally {
         isloading.value = false;
@@ -411,7 +402,7 @@ class SearchDataController extends GetxController {
       }
     } on DioException catch (e) {
       if (e.type != DioExceptionType.cancel) {
-        Get.snackbar('Error', 'Failed to load ingredients');
+        print('Failed to load ingredients --------------');
       }
     } finally {
       isloading.value = false;
@@ -450,7 +441,7 @@ class SearchDataController extends GetxController {
       }
     } on DioException catch (e) {
       if (e.type != DioExceptionType.cancel) {
-        Get.snackbar('Error', 'Failed to load categories');
+        print('Failed to load categories---------------');
       }
     } finally {
       isloading.value = false;

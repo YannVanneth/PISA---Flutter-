@@ -128,9 +128,6 @@ class DetailScreenController extends GetxController {
         commentList.addAll(_commentList(allComments));
       } else {
         print('Comment load failed with status: ${comment.statusCode}');
-        // Don't block UI - just show error
-        Get.snackbar('Error', 'Failed to load comments (${comment.statusCode})',
-            snackPosition: SnackPosition.BOTTOM);
       }
     } catch (e) {
       print(e);
@@ -202,7 +199,7 @@ class DetailScreenController extends GetxController {
 
         update();
       } else {
-        Get.snackbar("Error", "Failed to update reaction");
+        print('Failed to update reaction');
       }
     } catch (e) {
       print("error $e");
@@ -262,7 +259,7 @@ class DetailScreenController extends GetxController {
       commentController.value.text = '';
       update();
     } catch (e) {
-      Get.snackbar(e.toString() ?? 'no error', e.toString() ?? 'No error');
+      print('Error $e');
     }
   }
 
@@ -281,10 +278,8 @@ class DetailScreenController extends GetxController {
           },
         ),
       );
-      print("Response: ${response.data}");
     } catch (e) {
       if (e is DioException) {
-        print("Error posting rating: ${e.message}");
         print("Response: ${e.response?.data}");
       } else {
         print("Unexpected error: $e");
@@ -368,10 +363,9 @@ class DetailScreenController extends GetxController {
 
   void handleRating(double rating, RecipeModel recipes, UserModel users) async {
     recipeRating.value = rating;
-    print("Rating value ${recipeRating.value}");
     await userRating(
         users.userProfileId!, recipes.recipesId, recipeRating.value);
-    var response = update();
+    update();
   }
 
   void checkLanguage() {

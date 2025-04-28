@@ -96,7 +96,6 @@ class HomeController extends GetxController {
     } catch (e) {
       errorMessage.value = "Error: ${e.toString()}";
       hasError.value = true;
-      print('Error in loadInitialData: $e');
     } finally {
       isLoading.value = false;
     }
@@ -141,13 +140,6 @@ class HomeController extends GetxController {
     String? sortRating,
   }) async {
     try {
-      final String? authToken = PisaServer.token;
-
-      print("Token api :::::: $authToken");
-
-      if (authToken == null || authToken.isEmpty) {
-        throw Exception('Authentication required');
-      }
       final response = await homeServer.dio.get(
         '${homeServer.baseURL}/v1/recipes',
         queryParameters: {
@@ -166,7 +158,6 @@ class HomeController extends GetxController {
           validateStatus: (status) => status! < 500,
         ),
       );
-      print("Status code : ${response.statusCode}");
       if (response.statusCode == 200) {
         final String responseStr = response.data.toString();
         final cleanedStr = responseStr
@@ -180,12 +171,10 @@ class HomeController extends GetxController {
         try {
           decodedData = json.decode(cleanedStr);
         } catch (e) {
-          print('JSON decode failed after cleaning: $e');
           final asciiOnly = responseStr.replaceAll(RegExp(r'[^\x00-\x7F]'), '');
           try {
             decodedData = json.decode(asciiOnly);
           } catch (e) {
-            print('ASCII-only JSON decode also failed: $e');
             throw Exception('Unable to parse server response');
           }
         }
@@ -200,24 +189,17 @@ class HomeController extends GetxController {
             print(
                 'Loaded page ${meta['current_page']} of ${meta['last_page']}, items: ${newRecipes.length}');
           }
-          for (var recipe in newRecipes) {
-            print('Recipe id in home : ${recipe.recipesId}');
-          }
 
           return newRecipes;
         } else {
-          print('No data array found in response');
           return [];
         }
       } else {
-        print('Error: HTTP status ${response.statusCode}');
         throw Exception('Server returned ${response.statusCode}');
       }
     } on DioException catch (e) {
-      print('Dio error loading recipes: $e');
       throw Exception('Network error: ${e.message}');
     } catch (e) {
-      print('Error loading recipes: $e');
       throw Exception('Failed to load recipes');
     } finally {
       isLoading.value = false;
@@ -270,19 +252,12 @@ class HomeController extends GetxController {
       }
       status.value = LoadStatus.loaded;
     } catch (e) {
-      print('Error loading more recipes: $e');
       status.value = LoadStatus.error;
       errorMessage.value = 'Failed to load more recipes. Please try again.';
       hasError.value = true;
       if (page > 1) {
         // Don't update currentPage since the operation failed
       }
-      Get.snackbar(
-        'Error',
-        'Failed to load more recipes. Please try again.',
-        snackPosition: SnackPosition.BOTTOM,
-        duration: Duration(seconds: 3),
-      );
     } finally {
       isLoadingMore.value = false;
     }
@@ -294,22 +269,16 @@ class HomeController extends GetxController {
     try {
       isLoadingMore.value = true;
       final nextPage = currentPage.value + 1;
-
-      print("Fetching page $nextPage");
       final newRecipes = await fetchRecipesForPage(nextPage);
 
       if (newRecipes.isEmpty || newRecipes.length < perPage) {
         hasMore.value = false;
-        print("No more recipes available");
       } else {
         recipes.addAll(newRecipes);
         currentPage.value = nextPage;
-        print("Added ${newRecipes.length} recipes. Total: ${recipes.length}");
       }
     } catch (e) {
-      print("Load more error: $e");
       errorMessage.value = "Load failed";
-      // Optionally retry after delay
       await Future.delayed(Duration(seconds: 2));
       if (hasMore.value) await loadMoreRecipes();
     } finally {
@@ -330,7 +299,6 @@ class HomeController extends GetxController {
       }
       status.value = LoadStatus.loaded;
     } catch (e) {
-      print("Refresh error: $e");
       errorMessage.value = "Failed to refresh recipes";
       hasError.value = true;
       status.value = LoadStatus.error;
