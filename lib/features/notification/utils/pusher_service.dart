@@ -47,7 +47,9 @@ class PusherService {
     final notificationController = Get.find<NotificationController>();
     notificationController.fetchNotifications();
 
-    if (event.data == null) {
+    if (event.data == null ||
+        event.data.isEmpty ||
+        event.data['title'] == 'null') {
       return;
     }
 
