@@ -113,7 +113,6 @@ class FilterController extends GetxController {
     } catch (e) {
       hasError.value = true;
       errorMessage.value = 'Failed to load recipes. Please try again.';
-      print('Failed to fetch recipes: $e');
     } finally {
       isLoading.value = false;
       _isRequestInProgress = false;
@@ -197,7 +196,6 @@ class FilterController extends GetxController {
       var fetchedRecipes = await homeController.fetchRecipesForPage(page);
       allRecipes.clear();
       allRecipes.addAll(fetchedRecipes);
-      print('Fetched ${fetchedRecipes.length} recipes for all categories');
     } catch (e) {
       print('Failed to fetch all recipes: $e');
     }
