@@ -41,29 +41,30 @@ class RecipeModel {
 
   factory RecipeModel.fromJson(Map<String, dynamic> json) {
     List<String> parseImageUrls(dynamic imageUrlData) {
-      if (imageUrlData == null) return [];
-      if (imageUrlData is List) {
-        return List<String>.from(imageUrlData);
-      }
       if (imageUrlData is String) {
         try {
-          return List<String>.from(jsonDecode(imageUrlData));
+          final decoded = jsonDecode(imageUrlData);
+          if (decoded is List) {
+            return List<String>.from(decoded);
+          }
+          return [imageUrlData];
         } catch (e) {
-          print('Error parsing image URLs: $e');
           return [imageUrlData];
         }
+      } else if (imageUrlData is List) {
+        return List<String>.from(imageUrlData);
       }
       return [];
     }
     return RecipeModel(
-      recipesId: json['recipes_id'] ?? 0,
+      recipesId: int.tryParse(json['recipes_id'].toString()) ?? 0,
       recipesTitleKm: json['recipes_title_km'] ?? '',
       recipesTitleEn: json['recipes_title_en'] ?? '',
       recipesDescriptionKm: json['recipes_description_km'] ?? '',
       recipesDescriptionEn: json['recipes_description_en'] ?? '',
       recipesImageUrl: parseImageUrls(json['recipes_image_url']),
       recipesVideoUrl: json['recipes_video_url'] ?? '',
-      recipesViewCounts: json['recipes_view_counts'] ?? 0,
+      recipesViewCounts: int.tryParse(json['recipes_view_counts'].toString()) ?? 0,
       recipesDuration: json['recipes_duration'] ?? '',
       // recipeCategoriesId: json['recipe_category'] != null
       //     ? json['recipe_category']['recipe_categories_id'] ?? 0
@@ -109,5 +110,27 @@ class RecipeModel {
       'cooking_steps': List<dynamic>.from(cookingSteps.map((x) => x.toJson())),
       'favorites': List<dynamic>.from(favorites.map((fav)=> fav.toJson())),
     };
+  }
+  factory RecipeModel.empty() {
+    return RecipeModel(
+      recipesId: 0,
+      recipesTitleKm: '',
+      recipesTitleEn: '',
+      recipesDescriptionKm: '',
+      recipesDescriptionEn: '',
+      recipesImageUrl: [],
+      recipesVideoUrl: '',
+      recipesViewCounts: 0,
+      recipesDuration: '',
+      recipeCategory: CategoryModel(
+        recipeCategoriesId: 0,
+        recipeCategoriesKm: '',
+        recipeCategoriesEn: '',
+        imageUrl: null,
+      ),
+      ingredients: [],
+      cookingSteps: [],
+      favorites: [],
+    );
   }
 }
