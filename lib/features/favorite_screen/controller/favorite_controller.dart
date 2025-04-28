@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:pisa/features/favorite_screen/model/favorite_model.dart';
 import 'package:pisa/features/home_screen/model/user_model.dart';
 import 'package:pisa/routes/app_routes.dart';
+import 'package:pisa/translations/pisa_localizations.dart';
 
 import '../../../core/constants/pisa_server.dart';
 import '../../home_screen/model/recipe_model.dart';
@@ -27,6 +28,7 @@ class FavoriteController extends GetxController {
   final RxMap<int, bool> _favorites = <int, bool>{}.obs;
   bool isLoaded = false;
   final Map<int, ValueNotifier<bool>> _favoriteNotifiers = {};
+  var hasMore = false.obs;
 
   @override
   void onInit() {
@@ -46,7 +48,6 @@ class FavoriteController extends GetxController {
 
   Future<void> loadFavorites(int profileId) async {
     try {
-      final String? authToken = PisaServer.token;
       isLoading(true);
       var response = await serverFavorite.dio.get(
         "${serverFavorite.baseURL}/v1/favorite/profile",
@@ -57,7 +58,7 @@ class FavoriteController extends GetxController {
         },
         options: Options(
           headers: {
-            'Authorization': 'Bearer $authToken',
+            HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
           },
         ),
       );
@@ -71,8 +72,6 @@ class FavoriteController extends GetxController {
       isLoading(false);
     }
   }
-
-
   void _processFavoriteResponse(Map<String, dynamic> data) {
     _favoriteSet.clear();
     _favorites.clear();
@@ -150,7 +149,6 @@ class FavoriteController extends GetxController {
   }
 
   Future<bool> addFavorite(int recipeId, int profileId) async {
-    final String? authToken = PisaServer.token;
     final response = await serverFavorite.dio.post(
       '${serverFavorite.baseURL}/v1/favorite/add',
       data: {
@@ -160,7 +158,7 @@ class FavoriteController extends GetxController {
       },
       options: Options(
         headers: {
-          'Authorization': 'Bearer $authToken',
+          HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
         },
       ),
     );
@@ -169,7 +167,7 @@ class FavoriteController extends GetxController {
       favoriteList.add(FavoriteModel(
         profileId: profileId,
         recipesId: recipeId,
-        favoriteStatus: 1, recipemodel: [],
+        favoriteStatus: 1, recipemodel: RecipeModel.empty(),
         // other fields as needed
       ));
 
@@ -187,7 +185,6 @@ class FavoriteController extends GetxController {
           HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
         },
       ),
-
     );
     if(response.statusCode == 200){
       Get.snackbar("Success", "Remove from favorite!");
@@ -204,6 +201,13 @@ class FavoriteController extends GetxController {
       });
     } catch (e) {
       print("navigate error $e");
+    }
+  }
+  String getLocalizedTitle(RecipeModel recipe) {
+    if (PISATranslations.locale == Language.english.lang) {
+      return recipe.recipesTitleEn;
+    } else {
+      return recipe.recipesTitleKm;
     }
   }
 }

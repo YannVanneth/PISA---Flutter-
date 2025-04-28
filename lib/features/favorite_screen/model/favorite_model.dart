@@ -5,7 +5,7 @@ class FavoriteModel {
   final int recipesId;
   final int profileId;
   final int favoriteStatus;
-  final List<RecipeModel> recipemodel;
+  final RecipeModel recipemodel;
 
   FavoriteModel({
     this.recipesFavoriteId,
@@ -33,11 +33,14 @@ class FavoriteModel {
       }
     }
     return FavoriteModel(
-        recipesFavoriteId: json['recipes_favorite_id'] ?? 0,
-        recipesId: json['recipes_id'] ?? 0,
-        profileId: json['profile_id'] ?? 0,
-        favoriteStatus: json['favorite_status'] ?? 0,
-        recipemodel: recipes);
+      recipesFavoriteId: json['recipes_favorite_id'] ?? 0,
+      recipesId: json['recipes_id'] ?? 0,
+      profileId: json['profile_id'] ?? 0,
+      favoriteStatus: json['favorite_status'] ?? 0,
+      recipemodel: RecipeModel.fromJson(
+        json['recipe'] is Map<String, dynamic> ? json['recipe'] : {},
+      ),
+    );
   }
 
   Map<String, dynamic> toJson() {
@@ -46,7 +49,7 @@ class FavoriteModel {
       'recipes_id': recipesId,
       'profile_id': profileId,
       'favorite_status': favoriteStatus,
-      'recipe': recipemodel.map((recipe) => recipe.toJson()).toList(),
+      'recipe': recipemodel.toJson(),
     };
   }
 }
