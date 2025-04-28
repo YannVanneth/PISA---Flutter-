@@ -4,6 +4,7 @@ import 'package:pisa/features/authentication/binding/RegisterScreenBinding.dart'
 import 'package:pisa/features/authentication/views/login_screen.dart';
 import 'package:pisa/features/authentication/views/otp_screen.dart';
 import 'package:pisa/features/authentication/views/register_screen.dart';
+import 'package:pisa/features/authentication/views/update_password.dart';
 import 'package:pisa/features/boarding_screen/boarding1.dart';
 import 'package:pisa/features/bottom_nav/binding/home_binding.dart';
 import 'package:pisa/features/bottom_nav/nav_screen.dart';
@@ -24,6 +25,8 @@ import '../features/authentication/binding/login_screen_binding.dart';
 import '../features/authentication/binding/otp_screen_binding.dart';
 import '../features/authentication/binding/setting_binding.dart';
 import '../features/authentication/binding/update_info_binding.dart';
+import '../features/authentication/binding/update_password_binding.dart';
+import '../features/authentication/binding/verify_screen_binding.dart';
 import '../features/authentication/views/setting_screen.dart';
 import '../features/authentication/views/update_information.dart';
 import '../features/authentication/views/verify_screen.dart';
@@ -66,7 +69,10 @@ var appRoutes = [
     page: () => FavoriteScreen(),
     binding: FavoriteBinding(),
   ),
-  GetPage(name: RoutesName.verify, page: () => VerifyScreen()),
+  GetPage(
+      name: RoutesName.verify,
+      page: () => VerifyScreen(),
+      binding: VerifyScreenBinding()),
   GetPage(
     name: RoutesName.updateinfo,
     page: () => UpdateInformation(),
@@ -112,4 +118,9 @@ var appRoutes = [
     page: () => WelcomeSplashScreen(),
     binding: WelcomeSplashScreenBinding(),
   ),
+  GetPage(
+    name: RoutesName.updatePassword,
+    page: () => UpdatePassword(),
+    binding: UpdatePasswordBinding(),
+  )
 ];
