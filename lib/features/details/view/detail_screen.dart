@@ -103,64 +103,69 @@ class DetailScreen extends GetView<DetailScreenController> {
                               ),
                             ),
                             controller.commentList.isNotEmpty
-                                ? ListView.builder(
-                                    itemBuilder: (context, index) {
-                                      if (index < 10) {
-                                        final comment =
-                                            controller.commentList[index];
+                                ? SizedBox(
+                                    height: Get.height,
+                                    child: ListView.builder(
+                                      itemBuilder: (context, index) {
+                                        if (index < 10) {
+                                          final comment =
+                                              controller.commentList[index];
 
-                                        return Container(
-                                          margin: EdgeInsets.symmetric(
-                                              vertical: 8, horizontal: 16),
-                                          padding: EdgeInsets.all(12),
-                                          decoration: BoxDecoration(
-                                            color: Get
-                                                .theme.scaffoldBackgroundColor,
-                                            borderRadius:
-                                                BorderRadius.circular(12),
-                                            boxShadow: [
-                                              BoxShadow(
-                                                color: Colors.black
-                                                    .withOpacity(0.05),
-                                                blurRadius: 5,
-                                                offset: Offset(0, 2),
-                                              ),
-                                            ],
-                                          ),
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              PISAComment(
-                                                comment: CommentModel(
-                                                  parentCommentId:
-                                                      comment.parentCommentId,
-                                                  isVerified:
-                                                      comment.isVerified,
-                                                  recipeId: comment.recipeId,
-                                                  userCommentId:
-                                                      comment.userCommentId,
-                                                  content: comment.content,
-                                                  profileId: comment.profileId,
-                                                  timestamp: comment.timestamp,
-                                                  replies: comment.replies,
-                                                  isLiked: comment.isLiked,
-                                                  reactCount:
-                                                      comment.reactCount,
+                                          return Container(
+                                            margin: EdgeInsets.symmetric(
+                                                vertical: 8, horizontal: 16),
+                                            padding: EdgeInsets.all(12),
+                                            decoration: BoxDecoration(
+                                              color: Get.theme
+                                                  .scaffoldBackgroundColor,
+                                              borderRadius:
+                                                  BorderRadius.circular(12),
+                                              boxShadow: [
+                                                BoxShadow(
+                                                  color: Colors.black
+                                                      .withOpacity(0.05),
+                                                  blurRadius: 5,
+                                                  offset: Offset(0, 2),
                                                 ),
-                                                onReply: () => controller
-                                                    .handleUserReply(comment),
-                                                onLike: () => controller
-                                                    .handleUserReaction(
-                                                        comment),
-                                              )
-                                            ],
-                                          ),
-                                        );
-                                      }
-                                      return null;
-                                    },
-                                    itemCount: controller.commentList.length,
+                                              ],
+                                            ),
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                PISAComment(
+                                                  comment: CommentModel(
+                                                    parentCommentId:
+                                                        comment.parentCommentId,
+                                                    isVerified:
+                                                        comment.isVerified,
+                                                    recipeId: comment.recipeId,
+                                                    userCommentId:
+                                                        comment.userCommentId,
+                                                    content: comment.content,
+                                                    profileId:
+                                                        comment.profileId,
+                                                    timestamp:
+                                                        comment.timestamp,
+                                                    replies: comment.replies,
+                                                    isLiked: comment.isLiked,
+                                                    reactCount:
+                                                        comment.reactCount,
+                                                  ),
+                                                  onReply: () => controller
+                                                      .handleUserReply(comment),
+                                                  onLike: () => controller
+                                                      .handleUserReaction(
+                                                          comment),
+                                                )
+                                              ],
+                                            ),
+                                          );
+                                        }
+                                        return null;
+                                      },
+                                      itemCount: controller.commentList.length,
+                                    ),
                                   )
                                 : SizedBox(
                                     height: Get.height * 0.16,

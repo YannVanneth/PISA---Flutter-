@@ -47,6 +47,10 @@ class PusherService {
     final notificationController = Get.find<NotificationController>();
     notificationController.fetchNotifications();
 
+    if (event.data == null) {
+      return;
+    }
+
     if (event.eventName == 'comment.post') {
       final comment = CommentModel.fromJson(jsonDecode(event.data));
       final detailController = Get.find<DetailScreenController>();
