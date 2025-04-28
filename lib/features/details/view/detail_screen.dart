@@ -52,124 +52,147 @@ class DetailScreen extends GetView<DetailScreenController> {
                                 ?.backgroundColor),
                       ),
                     ),
-                    body: SizedBox(
-                      height: Get.height,
-                      child: SingleChildScrollView(
-                        child: Column(
-                          children: [
-                            SizedBox(
-                              height: Get.height * 0.30,
-                              child: buildCarousel,
-                            ),
-                            const SizedBox(height: 20),
-                            _detailContents(
-                              title: Get.locale?.languageCode == 'en'
-                                  ? controller.recipe.recipesTitleEn
-                                  : controller.recipe.recipesDescriptionKm,
-                              description: Get.locale?.languageCode == 'en'
-                                  ? controller.recipe.recipesDescriptionEn
-                                  : controller.recipe.recipesDescriptionKm,
-                              isExpanded: controller.recipe.recipesDescriptionEn
-                                          .isEmpty ||
-                                      controller
-                                          .recipe.recipesDescriptionKm.isEmpty
-                                  ? true
-                                  : controller.isExpanded.value,
-                              controller: controller,
-                            ),
-                            const SizedBox(height: 5),
-                            Padding(
-                              padding: EdgeInsets.fromLTRB(20, 20, 20, 10),
-                              child: Row(
-                                children: [
-                                  Icon(
-                                    Icons.comment,
-                                    color: Theme.of(context).iconTheme.color,
-                                    size: 24,
-                                  ),
-                                  SizedBox(width: 10),
-                                  Text(
-                                    "detail_comment".tr,
-                                    style: TextStyle(
-                                      fontSize: 20,
-                                      fontWeight: FontWeight.bold,
-                                      color: Theme.of(context)
-                                          .textTheme
-                                          .titleLarge
-                                          ?.color,
-                                    ),
-                                  ),
-                                ],
+                    body: Column(
+                      children: [
+                        Expanded(
+                          child: CustomScrollView(
+                            slivers: [
+                              SliverToBoxAdapter(
+                                child: SizedBox(
+                                  height: Get.height * 0.30,
+                                  child: buildCarousel,
+                                ),
                               ),
-                            ),
-                            controller.commentList.isNotEmpty
-                                ? ListView.builder(
-                                    itemBuilder: (context, index) {
-                                      if (index < 10) {
-                                        final comment =
-                                            controller.commentList[index];
-
-                                        return Container(
-                                          margin: EdgeInsets.symmetric(
-                                              vertical: 8, horizontal: 16),
-                                          padding: EdgeInsets.all(12),
-                                          decoration: BoxDecoration(
-                                            color: Get
-                                                .theme.scaffoldBackgroundColor,
-                                            borderRadius:
-                                                BorderRadius.circular(12),
-                                            boxShadow: [
-                                              BoxShadow(
-                                                color: Colors.black
-                                                    .withOpacity(0.05),
-                                                blurRadius: 5,
-                                                offset: Offset(0, 2),
-                                              ),
-                                            ],
-                                          ),
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              PISAComment(
-                                                comment: CommentModel(
-                                                  parentCommentId:
-                                                      comment.parentCommentId,
-                                                  isVerified:
-                                                      comment.isVerified,
-                                                  recipeId: comment.recipeId,
-                                                  userCommentId:
-                                                      comment.userCommentId,
-                                                  content: comment.content,
-                                                  profileId: comment.profileId,
-                                                  timestamp: comment.timestamp,
-                                                  replies: comment.replies,
-                                                  isLiked: comment.isLiked,
-                                                  reactCount:
-                                                      comment.reactCount,
-                                                ),
-                                                onReply: () => controller
-                                                    .handleUserReply(comment),
-                                                onLike: () => controller
-                                                    .handleUserReaction(
-                                                        comment),
-                                              )
-                                            ],
-                                          ),
-                                        );
-                                      }
-                                      return null;
-                                    },
-                                    itemCount: controller.commentList.length,
-                                  )
-                                : SizedBox(
-                                    height: Get.height * 0.16,
-                                    child: NoComment(),
+                              SliverToBoxAdapter(
+                                child: SizedBox(height: 20),
+                              ),
+                              SliverToBoxAdapter(
+                                child: _detailContents(
+                                  title: Get.locale?.languageCode == 'en'
+                                      ? controller.recipe.recipesTitleEn
+                                      : controller.recipe.recipesDescriptionKm,
+                                  description: Get.locale?.languageCode == 'en'
+                                      ? controller.recipe.recipesDescriptionEn
+                                      : controller.recipe.recipesDescriptionKm,
+                                  isExpanded: controller.recipe
+                                              .recipesDescriptionEn.isEmpty ||
+                                          controller.recipe.recipesDescriptionKm
+                                              .isEmpty
+                                      ? true
+                                      : controller.isExpanded.value,
+                                  controller: controller,
+                                ),
+                              ),
+                              SliverToBoxAdapter(
+                                child: SizedBox(height: 5),
+                              ),
+                              SliverToBoxAdapter(
+                                child: Padding(
+                                  padding: EdgeInsets.fromLTRB(20, 20, 20, 10),
+                                  child: Row(
+                                    children: [
+                                      Icon(
+                                        Icons.comment,
+                                        color:
+                                            Theme.of(context).iconTheme.color,
+                                        size: 24,
+                                      ),
+                                      SizedBox(width: 10),
+                                      Text(
+                                        "detail_comment".tr,
+                                        style: TextStyle(
+                                          fontSize: 20,
+                                          fontWeight: FontWeight.bold,
+                                          color: Theme.of(context)
+                                              .textTheme
+                                              .titleLarge
+                                              ?.color,
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                            const SizedBox(height: 16),
-                          ],
+                                ),
+                              ),
+                              controller.commentList.isNotEmpty
+                                  ? SliverList(
+                                      delegate: SliverChildBuilderDelegate(
+                                        (context, index) {
+                                          if (index < 10) {
+                                            final comment =
+                                                controller.commentList[index];
+
+                                            return Container(
+                                              margin: EdgeInsets.symmetric(
+                                                  vertical: 8, horizontal: 16),
+                                              padding: EdgeInsets.all(12),
+                                              decoration: BoxDecoration(
+                                                color: Get.theme
+                                                    .scaffoldBackgroundColor,
+                                                borderRadius:
+                                                    BorderRadius.circular(12),
+                                                boxShadow: [
+                                                  BoxShadow(
+                                                    color: Colors.black
+                                                        .withOpacity(0.05),
+                                                    blurRadius: 5,
+                                                    offset: Offset(0, 2),
+                                                  ),
+                                                ],
+                                              ),
+                                              child: Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  PISAComment(
+                                                    comment: CommentModel(
+                                                      parentCommentId: comment
+                                                          .parentCommentId,
+                                                      isVerified:
+                                                          comment.isVerified,
+                                                      recipeId:
+                                                          comment.recipeId,
+                                                      userCommentId:
+                                                          comment.userCommentId,
+                                                      content: comment.content,
+                                                      profileId:
+                                                          comment.profileId,
+                                                      timestamp:
+                                                          comment.timestamp,
+                                                      replies: comment.replies,
+                                                      isLiked: comment.isLiked,
+                                                      reactCount:
+                                                          comment.reactCount,
+                                                    ),
+                                                    onReply: () => controller
+                                                        .handleUserReply(
+                                                            comment),
+                                                    onLike: () => controller
+                                                        .handleUserReaction(
+                                                            comment),
+                                                  )
+                                                ],
+                                              ),
+                                            );
+                                          }
+                                          return null;
+                                        },
+                                        childCount:
+                                            controller.commentList.length,
+                                      ),
+                                    )
+                                  : SliverToBoxAdapter(
+                                      child: SizedBox(
+                                        height: Get.height * 0.16,
+                                        child: NoComment(),
+                                      ),
+                                    ),
+                              SliverToBoxAdapter(
+                                child: SizedBox(height: 16),
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
+                      ],
                     ),
                     bottomNavigationBar: Padding(
                       padding: EdgeInsets.only(

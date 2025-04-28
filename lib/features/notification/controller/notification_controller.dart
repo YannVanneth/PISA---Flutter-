@@ -27,6 +27,12 @@ class NotificationController extends GetxController {
 
   void fetchNotifications() {
     if (PusherService.channelName == 'pisa-users') {
+      if (PusherService.data == null ||
+          PusherService.data.isEmpty ||
+          PusherService.data['title'] == 'null') {
+        return;
+      }
+
       final decode = jsonDecode(PusherService.data);
       final notification = NotificationModel(
         title: decode['title'].toString(),
@@ -36,81 +42,11 @@ class NotificationController extends GetxController {
         isRead: decode['un_read'].toString() == "true" ? true : false,
         type: NotificationType.announcement,
       );
+      if (decode['title'] == 'null') {
+        return;
+      }
       notifications.add(notification);
       update();
     }
   }
-
-  // void initPusher() async {
-  //   try {
-  //     PusherService().initializePusher();
-  //     PusherService().pusher.subscribe(channelName: 'pisa-users');
-  // await pusher.init(
-  //   apiKey: PisaServer().pusherAPIKey,
-  //   cluster: PisaServer().cluster,
-  //   useTLS: true,
-  //   onEvent: (event) {
-  //     if (event.channelName == 'pisa-users') {
-  //       final decode = jsonDecode(event.data);
-  //       final notification = NotificationModel(
-  //         title: decode['title'].toString(),
-  //         description: decode['message'].toString(),
-  //         date: decode['date'].toString(),
-  //         time: decode['time'].toString(),
-  //         isUnread: decode['un_read'].toString() == "true" ? true : false,
-  //         type: NotificationType.announcement,
-  //       );
-  //       notifications.add(notification);
-  //
-  //       Get.find<HomeController>()
-  //           .unReadNotification(countUnreadNotifications());
-  //       update();
-  //     }
-
-  // if (event.channelName ==
-  //     'private-user.${Get.find<WelcomeScreenController>().account.userId}') {
-  //   if (event.eventName.toString() == 'user-notification') {
-  //     final decode = jsonDecode(event.data);
-  //     final notification = NotificationModel(
-  //       title: decode['title'].toString(),
-  //       description: decode['message'].toString(),
-  //       date: decode['date'].toString(),
-  //       time: decode['time'].toString(),
-  //       isUnread: decode['un_read'].toString() == "true" ? true : false,
-  //       type: NotificationType.announcement,
-  //     );
-  //     notifications.add(notification);
-  //
-  //     Get.find<HomeController>()
-  //         .unReadNotification(countUnreadNotifications());
-  //     update();
-  //   }
-  // }
-  //
-  // if (event.channelName == 'public') {
-  //   if (event.eventName.toString() == 'user-notification') {
-  //     final decode = jsonDecode(event.data);
-  //     final notification = NotificationModel(
-  //       title: decode['title'].toString(),
-  //       description: decode['message'].toString(),
-  //       date: decode['date'].toString(),
-  //       time: decode['time'].toString(),
-  //       isUnread: decode['un_read'].toString() == "true" ? true : false,
-  //       type: NotificationType.announcement,
-  //     );
-  //     notifications.add(notification);
-  //
-  //     Get.find<HomeController>()
-  //         .unReadNotification(countUnreadNotifications());
-  //   }
-  // }
-  // },
-  // );
-
-  // await pusher.subscribe(channelName: 'pisa-users');
-  // await pusher.connect();
-  //   } catch (e) {
-  //     print('ERROR: Pusher Initialization Failed: $e');
-  //   }
-  // }
 }

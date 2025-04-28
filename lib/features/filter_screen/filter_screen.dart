@@ -19,51 +19,34 @@ class FilterScreen extends GetView<FilterController> {
   @override
   Widget build(BuildContext context) {
     final filterController = Get.find<FilterController>();
-    final account = Get.arguments as UserModel;
+    final account = Get.arguments['account'] as UserModel;
+    final title = Get.arguments['title'] ?? "";
 
     return Scaffold(
       appBar: AppBar(
-        title: Obx(() {
-          if (filterController.isLoading.value &&
-              filterController.recipes.isEmpty) {
-            return Text("${'filter_loading'.tr}...");
-          }
-          var categoryName =
-              controller.getLocalizedCategory(filterController.recipes.first);
-          return Obx(() => Text(
-                filterController.selectedCategoryId.value == 0
-                    ? (filterController.sortRating.value == 'desc'
-                        ? 'filter_popular'.tr
-                        : 'filter_allrecipes'.tr)
-                    : (filterController.recipes.isNotEmpty
-                        ? categoryName
-                        : 'category_label'.trParams(
-                            {
-                              'id': filterController.selectedCategoryId.value
-                                  .toString()
-                            },
-                          )),
-              ));
-        }),
+        title: Text(title),
       ),
       body: SafeArea(
         bottom: false,
         child: Padding(
-          padding: const EdgeInsets.only(left: 16, right: 16, bottom: 24),
+          padding: const EdgeInsets.only(
+            left: 16,
+            right: 16,
+          ),
           child: Obx(() {
             // Show loading indicator when first loading
             if (filterController.isLoading.value &&
                 filterController.recipes.isEmpty) {
-              return Center(child: CircularProgressIndicator());
+              return PisaWidgets.loadingImagePlaceholder();
             }
 
-            if (filterController.hasError?.value == true &&
+            if (filterController.hasError.value == true &&
                 filterController.recipes.isEmpty) {
               return Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(filterController.errorMessage?.value ??
+                    Text(filterController.errorMessage.value ??
                         'Failed to load recipes'),
                     SizedBox(height: 16),
                     ElevatedButton(
@@ -105,7 +88,7 @@ class FilterScreen extends GetView<FilterController> {
                       itemBuilder: (context, index) {
                         if (index == filterController.recipes.length) {
                           return filterController.isLoading.value
-                              ? const Center(child: CircularProgressIndicator())
+                              ? PisaWidgets.loadingImagePlaceholder()
                               : SizedBox.shrink();
                         }
                         final item = filterController.recipes[index];
@@ -155,7 +138,7 @@ class FilterScreen extends GetView<FilterController> {
                     imageUrl: item.recipesImageUrl.first,
                     fit: BoxFit.cover,
                     placeholder: (context, url) =>
-                        Center(child: CircularProgressIndicator()),
+                        PisaWidgets.loadingImagePlaceholder(),
                     errorWidget: (context, url, error) =>
                         PisaWidgets.noImagePlaceholder()),
               ),
@@ -215,7 +198,9 @@ class FilterScreen extends GetView<FilterController> {
         Text(
           title,
           style: TextStyle(
-            color: AppColor.secondaryColor,
+            color: Get.isDarkMode
+                ? AppColor.primaryColor
+                : AppColor.secondaryColor,
             fontSize: 16,
             fontWeight: FontWeight.bold,
           ),

@@ -20,7 +20,12 @@ class NotificationHelper {
 
       if (response.data['error'] == null && response.statusCode == 200) {
         notifications.clear();
+        if (response.data['data'] == null || response.data['data'].isEmpty) {
+          return;
+        }
+
         final data = response.data['data'];
+
         for (var item in data) {
           addNotification(NotificationModel.fromJson(item));
         }
