@@ -28,19 +28,17 @@ class FilterScreen extends GetView<FilterController> {
               filterController.recipes.isEmpty) {
             return Text("${'filter_loading'.tr}...");
           }
-          var categoryName = controller.getLocalizedCategory(filterController.recipes.first);
-          return Obx(() => Text(
-              filterController.selectedCategoryId.value == 0
-                  ? (filterController.sortRating.value == 'desc'
+          var categoryName =
+              controller.getLocalizedCategory(filterController.recipes.first);
+          return Obx(() => Text(filterController.selectedCategoryId.value == 0
+              ? (filterController.sortRating.value == 'desc'
                   ? 'filter_popular'.tr
                   : 'filter_allrecipes'.tr)
-                  : (filterController.recipes.isNotEmpty
+              : (filterController.recipes.isNotEmpty
                   ? categoryName
                   : 'category_label'.trParams({
-                'id': filterController.selectedCategoryId.value.toString()
-              }))
-          ));
-
+                      'id': filterController.selectedCategoryId.value.toString()
+                    }))));
         }),
       ),
       body: SafeArea(
@@ -89,14 +87,15 @@ class FilterScreen extends GetView<FilterController> {
                     child: WaterfallFlow.builder(
                       controller: filterController.scrollController,
                       padding: const EdgeInsets.all(5.0),
-                      gridDelegate: SliverWaterfallFlowDelegateWithFixedCrossAxisCount(
+                      gridDelegate:
+                          SliverWaterfallFlowDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 2,
                         crossAxisSpacing: 10.0,
                         mainAxisSpacing: 10.0,
                         lastChildLayoutTypeBuilder: (index) =>
-                        index == filterController.recipes.length
-                            ? LastChildLayoutType.foot
-                            : LastChildLayoutType.none,
+                            index == filterController.recipes.length
+                                ? LastChildLayoutType.foot
+                                : LastChildLayoutType.none,
                       ),
                       itemBuilder: (context, index) {
                         if (index == filterController.recipes.length) {
@@ -125,22 +124,25 @@ class FilterScreen extends GetView<FilterController> {
     final recipeId = item.recipesId;
     final title = controller.getLocalizedTitle(item);
 
-    final isItemFavorite = favController.getFavoriteNotifier(recipeId).value.obs;
+    final isItemFavorite =
+        favController.getFavoriteNotifier(recipeId).value.obs;
 
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 8,
       children: [
         Stack(
           children: [
             Container(
+              clipBehavior: Clip.hardEdge,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.all(
                   Radius.circular(10),
                 ),
               ),
               child: Bounceable(
-                scaleFactor:0.6,
+                scaleFactor: 0.6,
                 onTap: () {
                   controller.navigateToDetail(item, account);
                 },
@@ -149,18 +151,8 @@ class FilterScreen extends GetView<FilterController> {
                     fit: BoxFit.cover,
                     placeholder: (context, url) =>
                         Center(child: CircularProgressIndicator()),
-                    errorWidget: (context, url, error) => Container(
-                      color: AppColor.texttieraryColor,
-                      height: Get.height * 0.2,
-                      child: Center(
-                        child: Icon(
-                          Icons.error,
-                          color: AppColor.secondaryColor,
-                          size: 24,
-                        ),
-                      ),
-                    )
-                ),
+                    errorWidget: (context, url, error) =>
+                        PisaWidgets.noImagePlaceholder()),
               ),
             ),
             Positioned(
@@ -182,7 +174,8 @@ class FilterScreen extends GetView<FilterController> {
                           await favController.toggleFavorite(
                               recipeId, account.userProfileId ?? 0);
 
-                          favController.getFavoriteNotifier(recipeId).value = isItemFavorite.value;
+                          favController.getFavoriteNotifier(recipeId).value =
+                              isItemFavorite.value;
                         } catch (e) {
                           isItemFavorite.value = !isItemFavorite.value;
 
@@ -197,28 +190,22 @@ class FilterScreen extends GetView<FilterController> {
                         }
                       },
                       icon: Obx(() => SvgPicture.asset(
-                        isItemFavorite.value
-                            ? 'assets${PisaIcon.fillHeart}'
-                            : 'assets${PisaIcon.heartNoFill}',
-                        height: 24,
-                        width: 24,
-                        colorFilter: ColorFilter.mode(
-                          AppColor.secondaryColor,
-                          BlendMode.srcIn,
-                        ),
-                      )),
+                            isItemFavorite.value
+                                ? 'assets${PisaIcon.fillHeart}'
+                                : 'assets${PisaIcon.heartNoFill}',
+                            height: 24,
+                            width: 24,
+                            colorFilter: ColorFilter.mode(
+                              AppColor.secondaryColor,
+                              BlendMode.srcIn,
+                            ),
+                          )),
                     ),
                   ),
                 ),
               ),
             ),
           ],
-        ),
-        Text(
-          '${'filter_duration'.tr} ${item.recipesDuration ?? ''} ${'filter_minutes'.tr}',
-          style: TextStyle(
-            color: AppColor.textSecondaryColor,
-          ),
         ),
         Text(
           title,

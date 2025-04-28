@@ -121,7 +121,7 @@ class PisaServer {
   }
 
   final String _baseURL =
-      dotenv.env['API_URL'] ?? 'https://sheep-big-generally.ngrok-free.app/api';
+      dotenv.env['API_URL'] ?? 'https://pisa-ant-training.works/api';
   // final String _baseURL = "http://10.0.2.2:8000/api";
   final String _googleAndroidClientID = dotenv.env['GOOGLE_CLIENT'] ??
       "131856609178-og931k22pckq207ispv595311ci5k527.apps.googleusercontent.com";

@@ -168,10 +168,8 @@ class RegisterScreen extends GetView<RegisterScreenController> {
                           ),
                           MainButton(
                               text: "Register",
-                              onPressed: () async {
-                                Get.snackbar("Clicked", "Clicked");
-                                await controller.registerHandle();
-                              }),
+                              onPressed: controller.registerHandle,
+                          ),
                           Row(
                             spacing: 10,
                             mainAxisAlignment: MainAxisAlignment.center,
