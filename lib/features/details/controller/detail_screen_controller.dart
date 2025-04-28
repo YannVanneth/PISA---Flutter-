@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:pisa/core/constants/pisa_server.dart';
+import 'package:pisa/features/details/model/rating_model.dart';
 import 'package:pisa/features/details/widget/comment.dart';
 import 'package:pisa/features/notification/utils/pusher_service.dart';
 import 'package:pisa/translations/pisa_localizations.dart';
@@ -26,6 +27,7 @@ class DetailScreenController extends GetxController {
   final parentCommentId = 0.obs;
   final allComments = <CommentModel>[].obs;
   var isEnglish = false.obs;
+  var rating = <RatingModel>[].obs;
   var detailerServer = PisaServer();
 
   @override
@@ -242,6 +244,74 @@ class DetailScreenController extends GetxController {
       } else {
         print("Unexpected error: $e");
       }
+    }
+  }
+
+  Future<List<RatingModel>> showUserRating(int recipeId, int profileId) async {
+    final List<RatingModel> ratings = [];
+
+    try {
+      final response = await detailerServer.dio.get(
+        '${detailerServer.baseURL}/v1/set-rating/show-rating',
+        queryParameters: {
+          'recipes_id': recipeId,
+          'profile_id': profileId,
+        },
+        options: Options(
+          headers: {
+            HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
+          },
+        ),
+      );
+
+      if (response.statusCode == 200) {
+        final data = response.data;
+
+        if (data is List) {
+          for (var item in data) {
+            if (item is Map<String, dynamic>) {
+              ratings.add(RatingModel.fromJson(item));
+            }
+          }
+        } else if (data is Map<String, dynamic>) {
+          ratings.add(RatingModel.fromJson(data));
+        } else {
+          print('Unexpected data format: ${data.runtimeType}');
+        }
+      } else {
+        print('Error: API returned status code ${response.statusCode}');
+      }
+    } catch (e, stackTrace) {
+      print('Error fetching rating data: $e');
+      print('Stack trace: $stackTrace');
+    }
+    return ratings;
+  }
+
+  Future<double> showAverageStar(int recipeId) async {
+    try {
+      final response = await detailerServer.dio.get(
+        '${detailerServer.baseURL}/v1/set-rating/show-by-recipe/',
+        queryParameters: {'recipes_id': recipeId},
+        options: Options(
+          headers: {
+            HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
+          },
+        ),
+      );
+
+      if (response.statusCode == 200) {
+        final data = response.data;
+        if (data is Map<String, dynamic> &&
+            data.containsKey('average_rating')) {
+          return (data['average_rating'] as num).toDouble();
+        }
+      }
+      return 0.0;
+    } catch (e, stackTrace) {
+      debugPrint('Error loading average rating: $e');
+      debugPrint('Stack trace: $stackTrace');
+      return 0.0;
     }
   }
 

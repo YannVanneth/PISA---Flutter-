@@ -111,4 +111,26 @@ class RecipeModel {
       'favorites': List<dynamic>.from(favorites.map((fav)=> fav.toJson())),
     };
   }
+  factory RecipeModel.empty() {
+    return RecipeModel(
+      recipesId: 0,
+      recipesTitleKm: '',
+      recipesTitleEn: '',
+      recipesDescriptionKm: '',
+      recipesDescriptionEn: '',
+      recipesImageUrl: [],
+      recipesVideoUrl: '',
+      recipesViewCounts: 0,
+      recipesDuration: '',
+      recipeCategory: CategoryModel(
+        recipeCategoriesId: 0,
+        recipeCategoriesKm: '',
+        recipeCategoriesEn: '',
+        imageUrl: null,
+      ),
+      ingredients: [],
+      cookingSteps: [],
+      favorites: [],
+    );
+  }
 }

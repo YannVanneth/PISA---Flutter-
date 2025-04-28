@@ -2,8 +2,10 @@ import 'dart:ui';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:pisa/core/constants/pisa_icon.dart';
 import 'package:pisa/core/constants/pisa_styles.dart';
 import 'package:pisa/core/widgets/pisa_widgets.dart';
 import 'package:pisa/features/filter_screen/controller/filter_controller.dart';
@@ -137,22 +139,28 @@ class FilterScreen extends GetView<FilterController> {
                   Radius.circular(10),
                 ),
               ),
-              child: CachedNetworkImage(
-                  imageUrl: item.recipesImageUrl.first,
-                  fit: BoxFit.cover,
-                  placeholder: (context, url) =>
-                      Center(child: CircularProgressIndicator()),
-                  errorWidget: (context, url, error) => Container(
-                    color: AppColor.texttieraryColor,
-                    height: Get.height * 0.2,
-                    child: Center(
-                      child: Icon(
-                        Icons.error,
-                        color: AppColor.secondaryColor,
-                        size: 24,
+              child: Bounceable(
+                scaleFactor:0.6,
+                onTap: () {
+                  controller.navigateToDetail(item, account);
+                },
+                child: CachedNetworkImage(
+                    imageUrl: item.recipesImageUrl.first,
+                    fit: BoxFit.cover,
+                    placeholder: (context, url) =>
+                        Center(child: CircularProgressIndicator()),
+                    errorWidget: (context, url, error) => Container(
+                      color: AppColor.texttieraryColor,
+                      height: Get.height * 0.2,
+                      child: Center(
+                        child: Icon(
+                          Icons.error,
+                          color: AppColor.secondaryColor,
+                          size: 24,
+                        ),
                       ),
-                    ),
-                  )
+                    )
+                ),
               ),
             ),
             Positioned(
@@ -190,8 +198,8 @@ class FilterScreen extends GetView<FilterController> {
                       },
                       icon: Obx(() => SvgPicture.asset(
                         isItemFavorite.value
-                            ? 'assets/icons/favourite_fill.svg'
-                            : 'assets/icons/heart.svg',
+                            ? 'assets${PisaIcon.fillHeart}'
+                            : 'assets${PisaIcon.heartNoFill}',
                         height: 24,
                         width: 24,
                         colorFilter: ColorFilter.mode(

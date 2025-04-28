@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:pisa/features/home_screen/model/user_model.dart';
+import 'package:pisa/routes/app_routes.dart';
 import 'package:pisa/translations/pisa_localizations.dart';
 
 import '../../home_screen/controller/home_controller.dart';
@@ -279,7 +281,16 @@ class FilterController extends GetxController {
       }
     }
   }
-
+  void navigateToDetail(RecipeModel recipe, UserModel account) {
+    try {
+      Get.toNamed(RoutesName.details, arguments: {
+        'recipe': recipe.toJson(),
+        'account': account.toJson(),
+      });
+    } catch (e) {
+      print("navigate error $e");
+    }
+  }
   String getLocalizedCategory(RecipeModel recipe) {
     if (PISATranslations.locale == Language.english.lang) {
       return recipe.recipeCategory.recipeCategoriesEn;
