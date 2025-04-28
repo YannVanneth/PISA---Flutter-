@@ -144,7 +144,6 @@ class FilterController extends GetxController {
     try {
       isLoading.value = true;
 
-      // Use provided sortBy or fallback to current popularSortBy
       final sortValue = sortBy ?? popularSortBy.value;
 
       var fetchedRecipes = await homeController.fetchRecipesForPage(
