@@ -3,6 +3,7 @@ import 'package:enhanced_paginated_view/enhanced_paginated_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:m3_carousel/m3_carousel.dart';
 import 'package:pisa/core/constants/pisa_styles.dart';
 import 'package:pisa/core/widgets/pisa_widgets.dart';
@@ -27,6 +28,7 @@ class HomeView extends GetView<HomeController> {
   Widget build(BuildContext context) {
     Get.find<FavoriteController>().loadFavorites(account.userProfileId ?? 0);
     Get.put(HomeController(account: account));
+    Get.lazyPut(()=> FilterController());
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     controller.greetingTime();
     return GetBuilder(
@@ -197,7 +199,7 @@ class HomeView extends GetView<HomeController> {
     }
 
     return SizedBox(
-      height: Get.height * 0.15,
+      height: Get.height * 0.18,
       child: Column(
         spacing: 20,
         children: [
@@ -455,6 +457,122 @@ class HomeView extends GetView<HomeController> {
       );
     }
 
+    Widget chefCard(RecipeModel item) {
+      final title = controller.getLocalizedTitle(item);
+      return Stack(
+        children: [
+          SoftEdgeBlur(
+            edges: [
+              EdgeBlur(
+                tintColor: Colors.black38,
+                type: EdgeType.bottomEdge,
+                size: 60,
+                sigma: 14,
+                controlPoints: [
+                  ControlPoint(
+                    position: 0.5,
+                    type: ControlPointType.visible,
+                  ),
+                  ControlPoint(
+                    position: 1,
+                    type: ControlPointType.transparent,
+                  )
+                ],
+              )
+            ],
+            child: Container(
+              clipBehavior: Clip.hardEdge,
+              decoration: const BoxDecoration(
+                borderRadius: BorderRadius.all(Radius.circular(12)),
+              ),
+              child: CachedNetworkImage(
+                imageUrl: item.recipesImageUrl.first,
+                height: Get.height * 0.2,
+                width: Get.width * 0.3,
+                fit: BoxFit.cover,
+                placeholder: (context, url) =>
+                    PisaWidgets.loadingImagePlaceholder(),
+                errorWidget: (context, url, error) => const Icon(Icons.error),
+              ),
+            ),
+          ),
+          Positioned(
+            bottom: 0,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+              child: Text(
+                title,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ),
+        ],
+      );
+    }
+
+    Widget listCardSection() {
+      var filterController = Get.find<FilterController>();
+      return Column(
+        spacing: 15,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text("home_popular_recipe".tr,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                    color: isDarkMode
+                        ? AppColor.primaryColor
+                        : AppColor.secondaryColor,
+                  )),
+              Bounceable(
+                onTap: () {
+                  filterController.applyCategory(null,
+                      fromHomeNavigation: true);
+                  Get.toNamed(RoutesName.filterscreen, arguments: account);
+                },
+                child: Text(
+                  "home_see_all".tr,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                    color: isDarkMode
+                        ? AppColor.primaryColor
+                        : AppColor.secondaryColor,
+                  ),
+                ),
+              )
+            ],
+          ),
+          SizedBox(
+            height: 200,
+            child: ListView.separated(
+                itemCount: controller.popularRecipes.length,
+                scrollDirection: Axis.horizontal,
+                separatorBuilder: (context, index) => SizedBox(
+                      width: 15,
+                    ),
+                itemBuilder: (context, index) {
+                  final item = controller.popularRecipes[index];
+                  var nameRecipe = controller.getLocalizedTitle(item);
+                  return Bounceable(
+                    onTap: () => controller.navigateToDetail(item, account),
+                    child: listCard(
+                        recipe: item,
+                        title: nameRecipe,
+                        duration: item.recipesDuration,
+                        imageURL: item.recipesImageUrl.first),
+                  );
+                }),
+          ),
+        ],
+      );
+    }
+
     Widget chefHighlight() {
       final filterController = Get.find<FilterController>();
       final controller = Get.find<HomeController>();
@@ -464,63 +582,6 @@ class HomeView extends GetView<HomeController> {
               3, filterController.friedRecipes);
         }
       });
-
-      Widget chefCard(RecipeModel item) {
-        final title = controller.getLocalizedTitle(item);
-        return Stack(
-          children: [
-            SoftEdgeBlur(
-              edges: [
-                EdgeBlur(
-                  tintColor: Colors.black38,
-                  type: EdgeType.bottomEdge,
-                  size: 60,
-                  sigma: 14,
-                  controlPoints: [
-                    ControlPoint(
-                      position: 0.5,
-                      type: ControlPointType.visible,
-                    ),
-                    ControlPoint(
-                      position: 1,
-                      type: ControlPointType.transparent,
-                    )
-                  ],
-                )
-              ],
-              child: Container(
-                clipBehavior: Clip.hardEdge,
-                decoration: const BoxDecoration(
-                  borderRadius: BorderRadius.all(Radius.circular(12)),
-                ),
-                child: CachedNetworkImage(
-                  imageUrl: item.recipesImageUrl.first,
-                  height: Get.height * 0.2,
-                  width: Get.width * 0.3,
-                  fit: BoxFit.cover,
-                  placeholder: (context, url) =>
-                      PisaWidgets.loadingImagePlaceholder(),
-                  errorWidget: (context, url, error) => const Icon(Icons.error),
-                ),
-              ),
-            ),
-            Positioned(
-              bottom: 0,
-              child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-                child: Text(
-                  title,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        );
-      }
 
       return Column(
         spacing: 15,
@@ -617,36 +678,189 @@ class HomeView extends GetView<HomeController> {
                 ],
               ),
               const SizedBox(height: 15),
-              Obx(() {
-                // Show loading indicator when list is empty and first loading
-                if (filterController.friedRecipes.isEmpty) {
-                  return SizedBox(
-                    height: 180,
-                    child: Center(
-                      child: CircularProgressIndicator(
-                        color: AppColor.secondaryColor,
-                      ),
-                    ),
-                  );
-                }
-
-                return SizedBox(
-                  height: 180,
-                  child: ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: filterController.friedRecipes.length,
-                    separatorBuilder: (_, __) => const SizedBox(width: 10),
-                    itemBuilder: (context, index) {
-                      final recipe = filterController.friedRecipes[index];
-                      return controller.isLoadingPopular.value
-                          ? PisaWidgets.loadingListScreen()
-                          : chefCard(recipe);
-                    },
-                  ),
-                );
-              }),
+              //         Obx(() {
+              // if (filterController.friedRecipes.isEmpty) {
+              // return SizedBox(
+              // height: 180,
+              // child: Center(
+              // child: CircularProgressIndicator(
+              // color: AppColor.secondaryColor,
+              // ),
+              // ),
+              // );
+              // }
+              // });
+              //     Row(
+              //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              //       children: [
+              //         Text(
+              //           "home_fried_category".tr,
+              //           style: TextStyle(
+              //             fontSize: 16,
+              //             fontWeight: FontWeight.w500,
+              //             color: isDarkMode
+              //                 ? AppColor.primaryColor
+              //                 : AppColor.secondaryColor,
+              //           ),
+              //         ),
+              //         Bounceable(
+              //           onTap: () {
+              //             filterController.applyCategory(3);
+              //             Get.toNamed(RoutesName.filterscreen, arguments: account);
+              //           },
+              //           child: Text(
+              //             "home_see_all".tr,
+              //             style: TextStyle(
+              //               fontSize: 16,
+              //               fontWeight: FontWeight.w500,
+              //               color: isDarkMode
+              //                   ? AppColor.primaryColor
+              //                   : AppColor.secondaryColor,
+              //             ),
+              //           ),
+              //         ),
             ],
-          )
+          ),
+          //     const SizedBox(height: 15),
+          Obx(() {
+            // Show loading indicator when list is empty and first loading
+            if (filterController.friedRecipes.isEmpty) {
+              return SizedBox(
+                height: 180,
+                child: Center(
+                  child: CircularProgressIndicator(
+                    color: AppColor.secondaryColor,
+                  ),
+                ),
+              );
+            }
+
+            return SizedBox(
+              height: 180,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: filterController.friedRecipes.length,
+                separatorBuilder: (_, __) => const SizedBox(width: 10),
+                itemBuilder: (context, index) {
+                  final recipe = filterController.friedRecipes[index];
+                  return Bounceable(
+                    onTap: () => controller.navigateToDetail(recipe, account),
+                    child: chefCard(recipe),
+                  );
+                },
+              ),
+            );
+          }),
+        ],
+      );
+    }
+
+    Widget listCard2() {
+      final filterController = Get.find<FilterController>();
+      final controller = Get.find<HomeController>();
+
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) {
+          if (filterController.soupRecipes.isEmpty) {
+            filterController.fetchCategoryRecipes(
+                1, filterController.soupRecipes);
+          }
+        },
+      );
+
+      return Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'home_soup_category'.tr,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                    color: isDarkMode
+                        ? AppColor.primaryColor
+                        : AppColor.secondaryColor,
+                  ),
+                ),
+                Bounceable(
+                  onTap: () {
+                    filterController.applyCategory(1);
+                    Get.toNamed(RoutesName.filterscreen, arguments: account);
+                  },
+                  child: Text(
+                    "home_see_all".tr,
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w500,
+                      color: isDarkMode
+                          ? AppColor.primaryColor
+                          : AppColor.secondaryColor,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 5),
+          Container(
+            height: Get.height * 0.35,
+            width: Get.width,
+            padding: const EdgeInsets.symmetric(vertical: 10),
+            color: isDarkMode ? Colors.black : AppColor.secondaryColor,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Text(
+                    "home_khmer_food".tr,
+                    style: GoogleFonts.kantumruyPro(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w500,
+                      color: isDarkMode
+                          ? AppColor.primaryColor
+                          : AppColor.primaryColor,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Obx(() {
+                    if (filterController.soupRecipes.isEmpty) {
+                      return Expanded(
+                        child: SizedBox(
+                          height: Get.height * 0.25,
+                          child: Center(
+                            child: CircularProgressIndicator(
+                              color: isDarkMode
+                                  ? Colors.white
+                                  : AppColor.primaryColor,
+                            ),
+                          ),
+                        ),
+                      );
+                    }
+
+                    return SizedBox(
+                      height: 180,
+                      child: ListView.separated(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: filterController.friedRecipes.length,
+                        separatorBuilder: (_, __) => const SizedBox(width: 10),
+                        itemBuilder: (context, index) {
+                          final recipe = filterController.friedRecipes[index];
+                          return controller.isLoadingPopular.value
+                              ? PisaWidgets.loadingListScreen()
+                              : chefCard(recipe);
+                        },
+                      ),
+                    );
+                  }),
+                ],
+              ),
+            ),
+          ),
         ],
       );
     }

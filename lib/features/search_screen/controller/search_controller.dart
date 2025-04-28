@@ -40,11 +40,11 @@ class SearchDataController extends GetxController {
 
   //ingredient time
   Timer? _searchDebounceTimer;
-  final _searchDebounceDuration = const Duration(seconds: 2);
+  final _searchDebounceDuration = const Duration(milliseconds: 200);
 
   //category time
   Timer? _categorySearchTimer;
-  final _searchDelay = const Duration(seconds: 2);
+  final _searchDelay = const Duration(milliseconds: 200);
   Timer? _searchTimer;
 
   int _retryCount = 0;
@@ -132,26 +132,23 @@ class SearchDataController extends GetxController {
   }
 
   Future<void> performSearchByAll() async {
-    // Cancel any pending search
     _searchTimer?.cancel();
     _currentCancelToken?.cancel();
     _currentCancelToken = CancelToken();
 
     final queryText = searchText.text.trim();
 
-    // Minimum search length check
     if (queryText.isEmpty || queryText.length < 2) {
       searchlist.clear();
       return;
     }
 
-    // Set up delayed search
     _searchTimer = Timer(_searchDelay, () async {
       if (isloading.value) return;
       isloading.value = true;
 
       try {
-        final response = await serverSearch.dio.get<List<dynamic>>(
+        final response = await serverSearch.dio.get(
           "${serverSearch.baseURL}/v1/search",
           queryParameters: {'ingredients': queryText},
           cancelToken: _currentCancelToken,
@@ -160,7 +157,7 @@ class SearchDataController extends GetxController {
               HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
             },
             responseType: ResponseType.json,
-            validateStatus: (status) => true, // Handle all status codes
+            validateStatus: (status) => true,
           ),
         );
 
@@ -240,21 +237,6 @@ class SearchDataController extends GetxController {
     }
   }
 
-  void _handleTimeout(String queryText) {
-    searchlist.clear();
-    if (_retryCount < 2) {
-      _retryCount++;
-      Future.delayed(const Duration(seconds: 1), () => performSearchByAll());
-    } else {
-      Get.snackbar('Error', 'Request timed out');
-    }
-  }
-
-  void _handleGenericError(dynamic e, String queryText) {
-    searchlist.clear();
-    Get.snackbar('Error', 'An unexpected error occurred');
-  }
-
   Future<void> performSearchByRecipes() async {
     // Cancel any pending search
     _categorySearchTimer?.cancel();
@@ -277,6 +259,11 @@ class SearchDataController extends GetxController {
           "${serverSearch.baseURL}/v1/search/recipes",
           queryParameters: {'recipeName': queryText},
           cancelToken: _currentCancelToken,
+          options: Options(
+            headers: {
+              HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
+            },
+          ),
         );
 
         await _handleResponse(response, queryText);
@@ -289,7 +276,6 @@ class SearchDataController extends GetxController {
   }
 
   Future<void> performSearchByCategory() async {
-    // Cancel any pending search timer and request
     _categorySearchTimer?.cancel();
     _currentCancelToken?.cancel();
     _currentCancelToken = CancelToken();
@@ -304,6 +290,11 @@ class SearchDataController extends GetxController {
           "${serverSearch.baseURL}/v1/search/categoryies",
           queryParameters: {'category': selectedValue.value},
           cancelToken: _currentCancelToken,
+          options: Options(
+            headers: {
+              HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
+            },
+          ),
         );
         if (response.statusCode == 200) {
           searchlist.assignAll((response.data as List?)
@@ -355,41 +346,62 @@ class SearchDataController extends GetxController {
           "${serverSearch.baseURL}/v1/search/ingredients",
           queryParameters: {'ingredients': ingredientsList},
           cancelToken: _currentCancelToken,
+          options: Options(
+            headers: {
+              HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
+            },
+          ),
         );
 
         if (response.statusCode == 200) {
           searchlist.assignAll((response.data as List? ?? []));
         }
       } on DioException catch (e) {
-        if (e.type != DioExceptionType.cancel) {
-          Get.snackbar('Error', 'Failed to search by ingredients');
-        }
+        print('Faild to search ingredient $e');
       } finally {
         isloading.value = false;
       }
     });
   }
 
+
   Future<void> fetchIngredients() async {
+    isloading.value = true; // Start loading
     try {
       final response = await _dio.get(
         "${serverSearch.baseURL}/v1/ingredients",
         cancelToken: _currentCancelToken,
+        options: Options(
+          headers: {
+            HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
+          },
+        ),
       );
 
-      if (response.statusCode == 200) {
-        ingredientList.assignAll(
-          (response.data as List)
-              .map((json) => IngredientsModel.fromJson(json))
-              .toList(),
-        );
+      if (response.statusCode == 200 && response.data is List) {
+        final data = response.data as List;
+        final tempList = <IngredientsModel>[];
+        final uniqueNames = <String>{};
+
+        for (var json in data.cast<Map<String, dynamic>>()) {
+          final ingredient = IngredientsModel.fromJson(json);
+          final uniqueKey = '${ingredient.ingredientsNameEn}|${ingredient.ingredientsNameKm}';
+          if (uniqueNames.add(uniqueKey)) {
+            tempList.add(ingredient);
+          }
+        }
+
+        ingredientList.assignAll(tempList);
       }
     } on DioException catch (e) {
       if (e.type != DioExceptionType.cancel) {
-        Get.snackbar("Error", "Failed to load ingredients");
+        Get.snackbar('Error', 'Failed to load ingredients');
       }
+    } finally {
+      isloading.value = false;
     }
   }
+
 
   Future<void> getAllCategory() async {
     isloading.value = true;
@@ -397,6 +409,11 @@ class SearchDataController extends GetxController {
       final response = await _dio.get(
         "${serverSearch.baseURL}/v1/recipeCategories",
         cancelToken: _currentCancelToken,
+        options: Options(
+          headers: {
+            HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
+          },
+        ),
       );
 
       if (response.statusCode == 200 && response.data is List) {

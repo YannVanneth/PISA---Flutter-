@@ -14,6 +14,7 @@ import '../model/comment_model.dart';
 
 class DetailScreenController extends GetxController {
   var isExpanded = false.obs;
+  var isLoading = false.obs;
   var commentList = <CommentModel>[].obs;
   final commentController = TextEditingController().obs;
   final isReplying = false.obs;
@@ -25,7 +26,7 @@ class DetailScreenController extends GetxController {
   final parentCommentId = 0.obs;
   final allComments = <CommentModel>[].obs;
   var isEnglish = false.obs;
-  final isLoading = true.obs;
+  var detailerServer = PisaServer();
 
   @override
   void onInit() {
@@ -54,6 +55,8 @@ class DetailScreenController extends GetxController {
   }
 
   Future<void> loadComments() async {
+    if (isLoading.value) return;
+    isLoading(true);
     try {
       final comment = await PisaServer().dio.get(
             '${PisaServer().baseURL}/v1/comment/index',
@@ -76,6 +79,11 @@ class DetailScreenController extends GetxController {
         allComments.addAll(decode.toSet().toList());
         commentList.clear();
         commentList.addAll(_commentList(allComments));
+      } else {
+        print('Comment load failed with status: ${comment.statusCode}');
+        // Don't block UI - just show error
+        Get.snackbar('Error', 'Failed to load comments (${comment.statusCode})',
+            snackPosition: SnackPosition.BOTTOM);
       }
     } catch (e) {
       print(e);
@@ -150,7 +158,7 @@ class DetailScreenController extends GetxController {
         Get.snackbar("Error", "Failed to update reaction");
       }
     } catch (e) {
-      Get.snackbar(e.toString(), e.toString());
+      print("error $e");
     }
   }
 
@@ -207,7 +215,33 @@ class DetailScreenController extends GetxController {
       commentController.value.text = '';
       update();
     } catch (e) {
-      Get.snackbar(e.toString(), e.toString());
+      Get.snackbar(e.toString() ?? 'no error', e.toString() ?? 'No error');
+    }
+  }
+
+  Future<void> userRating(int? userId, int recipeID, double rating) async {
+    try {
+      var response = await detailerServer.dio.post(
+        '${detailerServer.baseURL}/v1/set-rating/ratings',
+        queryParameters: {
+          'recipes_id': recipeID,
+          'profile_id': userId,
+          'rating_value': rating.toInt(),
+        },
+        options: Options(
+          headers: {
+            HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
+          },
+        ),
+      );
+      print("Response: ${response.data}");
+    } catch (e) {
+      if (e is DioException) {
+        print("Error posting rating: ${e.message}");
+        print("Response: ${e.response?.data}");
+      } else {
+        print("Unexpected error: $e");
+      }
     }
   }
 
@@ -217,30 +251,25 @@ class DetailScreenController extends GetxController {
     update();
   }
 
-  void handleRating(double rating) {
+  void handleRating(double rating, RecipeModel recipes, UserModel users) async {
     recipeRating.value = rating;
-    update();
+    print("Rating value ${recipeRating.value}");
+    await userRating(
+        users.userProfileId!, recipes.recipesId, recipeRating.value);
+    var response = update();
   }
 
   void checkLanguage() {
-    if (PISATranslations.locale == Language.english.lang) {
-      isEnglish.value = true;
-    } else {
-      isEnglish.value = false;
-    }
+    isEnglish.value = PISATranslations.locale == Language.english.lang;
+  }
 
-    String getTitle(bool isEnglish) {
-      if (recipe.isNull) return isEnglish ? 'No title' : 'គ្មានចំណងជើង';
-      return isEnglish ? recipe.recipesTitleEn : recipe.recipesTitleKm;
-    }
+  String getTitle() {
+    return isEnglish.value ? recipe.recipesTitleEn : recipe.recipesTitleKm;
+  }
 
-    String getDescription(bool isEnglish) {
-      if (recipe.isNull) {
-        return isEnglish ? 'No description' : 'គ្មានការពិពណ៌នា';
-      }
-      return isEnglish
-          ? recipe.recipesDescriptionEn
-          : recipe.recipesDescriptionKm;
-    }
+  String getDescription() {
+    return isEnglish.value
+        ? recipe.recipesDescriptionEn
+        : recipe.recipesDescriptionKm;
   }
 }

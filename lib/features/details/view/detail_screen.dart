@@ -111,91 +111,79 @@ class DetailScreen extends GetView<DetailScreenController> {
                                             final comment =
                                                 controller.commentList[index];
 
-                                            return Container(
-                                              margin: EdgeInsets.symmetric(
-                                                  vertical: 8, horizontal: 16),
-                                              padding: EdgeInsets.all(12),
-                                              decoration: BoxDecoration(
-                                                color: Get.theme
-                                                    .scaffoldBackgroundColor,
-                                                borderRadius:
-                                                    BorderRadius.circular(12),
-                                                boxShadow: [
-                                                  BoxShadow(
-                                                    color: Colors.black
-                                                        .withOpacity(0.05),
-                                                    blurRadius: 5,
-                                                    offset: Offset(0, 2),
-                                                  ),
-                                                ],
+                                        return Container(
+                                          margin: EdgeInsets.symmetric(
+                                              vertical: 8, horizontal: 16),
+                                          padding: EdgeInsets.all(12),
+                                          decoration: BoxDecoration(
+                                            color: Get
+                                                .theme.scaffoldBackgroundColor,
+                                            borderRadius:
+                                                BorderRadius.circular(12),
+                                            boxShadow: [
+                                              BoxShadow(
+                                                color: Colors.black
+                                                    .withOpacity(0.05),
+                                                blurRadius: 5,
+                                                offset: Offset(0, 2),
                                               ),
-                                              child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  PISAComment(
-                                                    comment: CommentModel(
-                                                      parentCommentId: comment
-                                                          .parentCommentId,
-                                                      isVerified:
-                                                          comment.isVerified,
-                                                      recipeId:
-                                                          comment.recipeId,
-                                                      userCommentId:
-                                                          comment.userCommentId,
-                                                      content: comment.content,
-                                                      profileId:
-                                                          comment.profileId,
-                                                      timestamp:
-                                                          comment.timestamp,
-                                                      replies: comment.replies,
-                                                      isLiked: comment.isLiked,
-                                                      reactCount:
-                                                          comment.reactCount,
-                                                    ),
-                                                    onReply: () => controller
-                                                        .handleUserReply(
-                                                            comment),
-                                                    onLike: () => controller
-                                                        .handleUserReaction(
-                                                            comment),
-                                                  )
-                                                ],
-                                              ),
-                                            );
-                                          }
-                                          return null;
-                                        },
-                                        childCount:
-                                            controller.commentList.length,
-                                      ),
-                                    )
-                                  : SliverToBoxAdapter(
-                                      child: SizedBox(
-                                        height: Get.height * 0.16,
-                                        child: NoComment(),
-                                      ),
-                                    ),
-                              SliverToBoxAdapter(
-                                child: SizedBox(height: 16),
-                              ),
-                            ],
+                                            ],
+                                          ),
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              PISAComment(
+                                                comment: CommentModel(
+                                                  content: comment.content,
+                                                  profileId: controller.account,
+                                                  timestamp: DateTime.now(),
+                                                  replies: comment.replies,
+                                                  isLiked: comment.isLiked,
+                                                  reactCount:
+                                                      comment.reactCount,
+                                                ),
+                                                onReply: () => controller
+                                                    .handleUserReply(comment),
+                                                onLike: () => controller
+                                                    .handleUserReaction(
+                                                        comment),
+                                              )
+                                            ],
+                                          ),
+                                        );
+                                      }
+                                      return null;
+                                    },
+                                    childCount: controller.commentList.length,
+                                  ),
+                                )
+                              : SliverToBoxAdapter(
+                                  child: SizedBox(
+                                    height: Get.height * 0.16,
+                                    child: NoComment(),
+                                  ),
+                                ),
+                          SliverToBoxAdapter(
+                            child: SizedBox(height: 16),
                           ),
-                        ),
-                      ],
-                    ),
-                    bottomNavigationBar: Padding(
-                      padding: EdgeInsets.only(
-                        bottom: MediaQuery.of(context).viewInsets.bottom,
-                      ),
-                      child: commentWidget(
-                        index: controller.index.value,
-                        controller: controller.commentController.value,
-                        isReplying: controller.isReplying.value,
-                        detailController: controller,
+                        ],
                       ),
                     ),
-                  )
+                  ],
+                ),
+                bottomNavigationBar: Padding(
+                  padding: EdgeInsets.only(
+                    bottom: MediaQuery.of(context).viewInsets.bottom,
+                  ),
+                  child: commentWidget(
+                    index: controller.index.value,
+                    controller: controller.commentController.value,
+                    isReplying: controller.isReplying.value,
+                    detailController: controller,
+                  ),
+                ),
+              )
             : const PageLostConnection();
       },
     );
@@ -552,6 +540,7 @@ Widget _detailContents({
   }
 
   Widget rating() {
+    var controller = Get.find<DetailScreenController>();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: 10,
@@ -564,7 +553,7 @@ Widget _detailContents({
           ),
         ),
         RatingBar.builder(
-          initialRating: 3,
+          initialRating: 0,
           itemCount: 5,
           itemBuilder: (context, index) {
             switch (index) {
@@ -597,7 +586,13 @@ Widget _detailContents({
 
             return Icon(Icons.sentiment_neutral);
           },
-          onRatingUpdate: (rating) => controller.handleRating(rating),
+          onRatingUpdate: (rating) {
+            controller.handleRating(
+              rating,
+              controller.recipe,
+              controller.account,
+            );
+          },
         )
       ],
     );

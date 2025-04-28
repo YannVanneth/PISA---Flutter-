@@ -487,7 +487,7 @@ class _SearchScreenState extends State<SearchScreen> {
               onPressed: Get.back,
             ),
             child: Obx(() {
-              List<CategoryModel> choices = controller.categoryList.value;
+              List<CategoryModel> choices = controller.categoryList;
               return Padding(
                 padding: const EdgeInsets.only(left: 16, right: 16, bottom: 70),
                 child: Wrap(
