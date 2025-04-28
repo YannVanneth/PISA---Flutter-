@@ -14,12 +14,14 @@ class OptScreenController extends GetxController {
   var email = '';
   Map<dynamic, dynamic> data = {};
   var optController = TextEditingController();
+  var isFromVerify = false.obs;
 
   @override
   void onInit() {
     super.onInit();
     data = Get.arguments as Map;
     email = data['email'];
+    isFromVerify.value = data['isFromVerify'] ?? false;
   }
 
   void updateOptCode(String value) {
@@ -28,8 +30,20 @@ class OptScreenController extends GetxController {
 
   Future<bool> validateOptCode() async {
     final response = await PisaServer().dio.post(
-        '${PisaServer().baseURL}/auth/verifyOTP',
-        data: {'email': email, 'otp_code': optCode});
+          '${PisaServer().baseURL}/auth/verifyOTP',
+          data: {'email': email, 'otp_code': optCode},
+          options: Options(
+            headers: {
+              HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
+            },
+            validateStatus: (status) {
+              if (status != 200) {
+                return false;
+              }
+              return true;
+            },
+          ),
+        );
 
     if (optCode.isEmpty) {
       Get.snackbar('Error', 'Please enter the OTP code');
@@ -44,29 +58,41 @@ class OptScreenController extends GetxController {
   }
 
   void backToRegister() async {
-    final response = await PisaServer().dio.post(
-      '${PisaServer().baseURL}/auth/cancelRegistration',
-      options: Options(headers: {
-        HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
-      }),
-      data: {
-        'email': (Get.arguments as Map)['email'],
-      },
-    );
+    try {
+      final response = await PisaServer().dio.post(
+        '${PisaServer().baseURL}/auth/cancelRegistration',
+        data: {
+          'email': (Get.arguments as Map)['email'],
+        },
+      );
 
-    if (response.data['isCanceled']) {
-      Get.offNamed(RoutesName.register);
+      if (response.data['isCanceled'] && !isFromVerify.value) {
+        Get.offNamed(RoutesName.register);
+      } else {
+        Get.offNamed(RoutesName.verify);
+      }
+    } catch (e) {
+      print(e);
     }
   }
 
   void resendOtpCode() async {
     try {
-      await PisaServer().dio.get(
-            '${PisaServer().baseURL}/auth/RegisterVerifyOTP?email=${Get.arguments['email']}&isResend=true',
-            options: Options(headers: {
-              HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
-            }),
-          );
+      if (isFromVerify.value) {
+        await PisaServer().dio.get(
+              '${PisaServer().baseURL}/auth/forgotPassword?email=${Get.arguments['email']}&isResend=true',
+              options: Options(headers: {
+                HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
+              }),
+            );
+      } else {
+        await PisaServer().dio.get(
+              '${PisaServer().baseURL}/auth/RegisterVerifyOTP?email=${Get.arguments['email']}&isResend=true',
+              options: Options(headers: {
+                HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
+              }),
+            );
+      }
       Get.snackbar('OTP', 'OTP code has been sent to your email');
       isTimeOut(true);
     } catch (e) {
@@ -117,12 +143,18 @@ class OptScreenController extends GetxController {
           ),
         );
 
-        Get.offAllNamed(RoutesName.welcomeSplashScreen, arguments: {
-          'account': UserModel.fromJson(response.data['user']),
-          'fromRegistration': true,
-          'firstName': (Get.arguments as Map)['firstName'],
-          'loginWith': 'email',
-        });
+        if (!isFromVerify.value) {
+          Get.offAllNamed(RoutesName.welcomeSplashScreen, arguments: {
+            'account': UserModel.fromJson(response.data['user']),
+            'fromRegistration': true,
+            'firstName': (Get.arguments as Map)['firstName'],
+            'loginWith': 'email',
+          });
+        } else {
+          Get.offAllNamed(RoutesName.updatePassword, arguments: {
+            'account': UserModel.fromJson(response.data['user']),
+          });
+        }
       } else {
         Get.snackbar(
           'OTP',

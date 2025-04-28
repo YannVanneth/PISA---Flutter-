@@ -18,4 +18,5 @@ class RoutesName {
   static const boardingone = '/boardingone';
   static const chat = '/chat';
   static const lostConnection = '/lostConnection';
+  static const updatePassword = '/updatePassword';
 }
