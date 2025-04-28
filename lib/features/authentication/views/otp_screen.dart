@@ -20,7 +20,7 @@ class OtpScreen extends GetView<OptScreenController> {
         ? Scaffold(
             appBar: AppBar(
               leading: Bounceable(
-                onTap: controller.backToRegister,
+                onTap: () => controller.backToRegister(),
                 child: Icon(Icons.arrow_back),
               ),
               title: Text('OTP Verification'),
@@ -95,7 +95,7 @@ class OtpScreen extends GetView<OptScreenController> {
                                     days: 0,
                                     hours: 0,
                                     minutes: 1,
-                                    seconds: 30,
+                                    seconds: 0,
                                   ),
                                 ),
                                 onEnd: () {
