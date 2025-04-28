@@ -151,9 +151,14 @@ class OptScreenController extends GetxController {
             'loginWith': 'email',
           });
         } else {
+
+          PisaServer().saveToken(Get.arguments['token']);
+
           Get.offAllNamed(RoutesName.updatePassword, arguments: {
             'account': UserModel.fromJson(response.data['user']),
           });
+
+
         }
       } else {
         Get.snackbar(

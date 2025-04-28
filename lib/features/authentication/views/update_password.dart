@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pisa/features/authentication/controllers/update_password_controller.dart';
 
+import '../../../core/constants/pisa_styles.dart';
 import '../../../widgets/main_button.dart';
 import '../../../widgets/pisa_text_field.dart';
 
@@ -22,6 +23,13 @@ class UpdatePassword extends GetView<UpdatePasswordController> {
           child: Column(
             spacing: 30,
             children: [
+              Column(
+                spacing: 5,
+                children:[
+                    Text("Create new password", style: TextStyle(color: AppColor.secondaryColor, fontSize: 18)),
+                    Text("This password should be difference from the previous password."),
+                ]
+              ),
               Column(
                 spacing: 5,
                 children: [

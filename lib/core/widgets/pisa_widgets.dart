@@ -153,6 +153,33 @@ class PisaWidgets {
       ),
     );
   }
+
+  static Widget noImagePlaceholder() {
+    return Container(
+      height: Get.height * 0.2, // Same as your image
+      width: double.infinity,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10),
+        color: Colors.grey[300], // Base color for shimmer
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Icon(
+            Icons.warning_amber,
+          ),
+          Text(
+            "No Image",
+            style: TextStyle(
+              fontSize: 18,
+              color: Colors.grey,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class PageLostConnection extends StatelessWidget {

@@ -116,6 +116,8 @@ class RegisterScreenController extends GetxController {
     lastNameError.value = '';
     userNameError.value = '';
 
+    print("LOGGED");
+
     bool isEmailValid = validateEmail();
     bool isPasswordValid = validatePassword();
     bool isFirstNameValid = validateFirstName();
@@ -172,13 +174,14 @@ class RegisterScreenController extends GetxController {
               '${PisaServer().baseURL}/auth/RegisterVerifyOTP?email=${emailController.text}',
             );
 
-        Future.delayed(Duration(seconds: 2)).then(
+        Future.delayed(Duration(seconds: 1)).then(
           (_) {
             Get.toNamed(
               RoutesName.otp,
               arguments: {
                 'email': emailController.text,
                 'firstName': firstNameController.text,
+                'token': login.data['token'],
               },
             );
           },

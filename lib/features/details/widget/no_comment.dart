@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class NoComment extends StatelessWidget {
   const NoComment({super.key});
@@ -8,8 +9,8 @@ class NoComment extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Text('No comment yet'),
-        Text('Please be the first to comment.'),
+        Text('detail_no_comment'.tr),
+        Text('detail_no_comment_desc'.tr),
       ],
     );
   }

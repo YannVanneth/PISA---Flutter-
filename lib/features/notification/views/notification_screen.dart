@@ -42,12 +42,23 @@ class NotificationScreen extends GetView<NotificationController> {
                 },
               )
             : Center(
-                child: Text(
-                  "No Notifications",
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: theme.textTheme.bodyLarge?.color?.withOpacity(0.7),
-                  ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  spacing: 5,
+                  children: [
+                    Icon(Icons.notifications,
+                        size: 32,
+                        color: Get.isDarkMode ? Colors.white : Colors.black38),
+                    Text(
+                      "noti_no_notification".tr,
+                      style: TextStyle(
+                        fontSize: 16,
+                        color:
+                            theme.textTheme.bodyLarge?.color?.withOpacity(0.7),
+                      ),
+                    )
+                  ],
                 ),
               ),
       ),

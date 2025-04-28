@@ -126,7 +126,7 @@ class FilterScreen extends GetView<FilterController> {
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 5,
+      spacing: 8,
       children: [
         Stack(
           children: [
@@ -142,17 +142,8 @@ class FilterScreen extends GetView<FilterController> {
                 fit: BoxFit.cover,
                 placeholder: (context, url) =>
                     PisaWidgets.loadingImagePlaceholder(),
-                errorWidget: (context, url, error) => Container(
-                  color: AppColor.texttieraryColor,
-                  height: Get.height * 0.2,
-                  child: Center(
-                    child: Icon(
-                      Icons.error,
-                      color: AppColor.secondaryColor,
-                      size: 24,
-                    ),
-                  ),
-                ),
+                errorWidget: (context, url, error) =>
+                    PisaWidgets.noImagePlaceholder(),
               ),
             ),
             Positioned(
@@ -207,12 +198,12 @@ class FilterScreen extends GetView<FilterController> {
             ),
           ],
         ),
-        Text(
-          '${'filter_duration'.tr} ${item.recipesDuration ?? ''} ${'filter_minutes'.tr}',
-          style: TextStyle(
-            color: AppColor.textSecondaryColor,
-          ),
-        ),
+        // Text(
+        //   '${'filter_duration'.tr} ${item.recipesDuration ?? ''} ${'filter_minutes'.tr}',
+        //   style: TextStyle(
+        //     color: AppColor.textSecondaryColor,
+        //   ),
+        // ),
         Text(
           title,
           style: TextStyle(
