@@ -26,8 +26,7 @@ class FavoriteScreen extends GetView<FavoriteController> {
     return GetX(
       init: FavoriteController(),
       initState: (_) {
-        Get.find<FavoriteController>()
-            .loadFavorites(account.userProfileId!);
+        Get.find<FavoriteController>().loadFavorites(account.userProfileId!);
       },
       builder: (controller) => Scaffold(
         appBar: AppBar(
@@ -99,48 +98,70 @@ class FavoriteScreen extends GetView<FavoriteController> {
     );
   }
 
-  Widget bodyRecipesCard(){
-
-    return CustomScrollView(
-      slivers: [
-        SliverToBoxAdapter(
-          child: Container(
-            padding: EdgeInsets.only(top: 10),
-            height: Get.height * 0.8,
-            child: WaterfallFlow.builder(
-              padding: const EdgeInsets.all(5.0),
-              gridDelegate: SliverWaterfallFlowDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                crossAxisSpacing: 10.0,
-                mainAxisSpacing: 10.0,
-                lastChildLayoutTypeBuilder: (index) =>
-                index == controller.favoriteList.length
-                    ? LastChildLayoutType.foot
-                    : LastChildLayoutType.none,
-              ),
-              itemBuilder: (context, index) {
-                if (index == controller.favoriteList.length) {
-                  return controller.isLoading.value
-                      ? const Center(child: CircularProgressIndicator())
-                      : SizedBox.shrink();
-                }
-                final item = controller.favoriteList[index];
-                return content(item.recipemodel, account);
-              },
-              itemCount: controller.favoriteList.length +
-                  (controller.hasMore.value ? 1 : 0),
+  Widget bodyRecipesCard() {
+    return controller.favoriteList.isEmpty
+        ? Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.heart_broken,
+                  size: 48,
+                ),
+                SizedBox(height: 10),
+                Text(
+                  'fav_no_favorite'.tr,
+                  style: TextStyle(
+                    color: AppColor.textSecondaryColor,
+                    fontSize: 16,
+                  ),
+                ),
+              ],
             ),
-          ),
-        ),
-      ],
-    );
+          )
+        : CustomScrollView(
+            slivers: [
+              SliverToBoxAdapter(
+                child: Container(
+                  padding: EdgeInsets.only(top: 10),
+                  height: Get.height * 0.8,
+                  child: WaterfallFlow.builder(
+                    padding: const EdgeInsets.all(5.0),
+                    gridDelegate:
+                        SliverWaterfallFlowDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 2,
+                      crossAxisSpacing: 10.0,
+                      mainAxisSpacing: 10.0,
+                      lastChildLayoutTypeBuilder: (index) =>
+                          index == controller.favoriteList.length
+                              ? LastChildLayoutType.foot
+                              : LastChildLayoutType.none,
+                    ),
+                    itemBuilder: (context, index) {
+                      if (index == controller.favoriteList.length) {
+                        return controller.isLoading.value
+                            ? const Center(child: CircularProgressIndicator())
+                            : SizedBox.shrink();
+                      }
+                      final item = controller.favoriteList[index];
+                      return content(item.recipemodel, account);
+                    },
+                    itemCount: controller.favoriteList.length +
+                        (controller.hasMore.value ? 1 : 0),
+                  ),
+                ),
+              ),
+            ],
+          );
   }
+
   Widget content(RecipeModel item, UserModel account) {
     final favController = Get.find<FavoriteController>();
     final recipeId = item.recipesId;
     final title = controller.getLocalizedTitle(item);
 
-    final isItemFavorite = favController.getFavoriteNotifier(recipeId).value.obs;
+    final isItemFavorite =
+        favController.getFavoriteNotifier(recipeId).value.obs;
 
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
@@ -155,7 +176,7 @@ class FavoriteScreen extends GetView<FavoriteController> {
                 ),
               ),
               child: Bounceable(
-                scaleFactor:0.6,
+                scaleFactor: 0.6,
                 onTap: () {
                   controller.navigateToDetail(item, account);
                 },
@@ -165,17 +186,16 @@ class FavoriteScreen extends GetView<FavoriteController> {
                     placeholder: (context, url) =>
                         Center(child: CircularProgressIndicator()),
                     errorWidget: (context, url, error) => Container(
-                      color: AppColor.texttieraryColor,
-                      height: Get.height * 0.2,
-                      child: Center(
-                        child: Icon(
-                          Icons.error,
-                          color: AppColor.secondaryColor,
-                          size: 24,
-                        ),
-                      ),
-                    )
-                ),
+                          color: AppColor.texttieraryColor,
+                          height: Get.height * 0.2,
+                          child: Center(
+                            child: Icon(
+                              Icons.error,
+                              color: AppColor.secondaryColor,
+                              size: 24,
+                            ),
+                          ),
+                        )),
               ),
             ),
             Positioned(
@@ -197,7 +217,8 @@ class FavoriteScreen extends GetView<FavoriteController> {
                           await favController.toggleFavorite(
                               recipeId, account.userProfileId ?? 0);
 
-                          favController.getFavoriteNotifier(recipeId).value = isItemFavorite.value;
+                          favController.getFavoriteNotifier(recipeId).value =
+                              isItemFavorite.value;
                         } catch (e) {
                           isItemFavorite.value = !isItemFavorite.value;
 
@@ -212,16 +233,16 @@ class FavoriteScreen extends GetView<FavoriteController> {
                         }
                       },
                       icon: Obx(() => SvgPicture.asset(
-                        isItemFavorite.value
-                            ? 'assets${PisaIcon.fillHeart}'
-                            : 'assets${PisaIcon.heartNoFill}',
-                        height: 24,
-                        width: 24,
-                        colorFilter: ColorFilter.mode(
-                          AppColor.secondaryColor,
-                          BlendMode.srcIn,
-                        ),
-                      )),
+                            isItemFavorite.value
+                                ? 'assets${PisaIcon.fillHeart}'
+                                : 'assets${PisaIcon.heartNoFill}',
+                            height: 24,
+                            width: 24,
+                            colorFilter: ColorFilter.mode(
+                              AppColor.secondaryColor,
+                              BlendMode.srcIn,
+                            ),
+                          )),
                     ),
                   ),
                 ),

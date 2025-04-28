@@ -14,6 +14,7 @@ class DetailLocalization implements PISALocalizations {
       "detail_rating": "Rating",
       "detail_no_comment": "No comment yet",
       "detail_no_comment_desc": "Be the first to comment",
+      "fav_no_favorite": "No favorite data",
     };
   }
 
@@ -30,6 +31,7 @@ class DetailLocalization implements PISALocalizations {
       "detail_rating": "ការវាយតម្លៃ",
       "detail_no_comment": "មិនមានមតិយោបល់ទេ",
       "detail_no_comment_desc": "ជាអ្នកបញ្ចេញមតិយោបល់ដំបូង",
+      "fav_no_favorite": "មិនមានទិន្នន័យ",
     };
   }
 }
