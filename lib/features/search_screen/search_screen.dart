@@ -87,7 +87,7 @@ class _SearchScreenState extends State<SearchScreen> {
                         rating: 4.5,
                         imageUrl: recipeItem.recipesImageUrl.first,
                         onTap: () {
-                          Get.toNamed(RoutesName.details);
+                          controller.navigateToDetail(recipeItem, controller.account);
                         },
                         heroTag: 'heroTag_$index',
                       );
