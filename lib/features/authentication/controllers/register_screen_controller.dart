@@ -169,7 +169,8 @@ class RegisterScreenController extends GetxController {
 
         // send OTP MAIL
         PisaServer().dio.get(
-            '${PisaServer().baseURL}/auth/RegisterVerifyOTP?email=${emailController.text}');
+              '${PisaServer().baseURL}/auth/RegisterVerifyOTP?email=${emailController.text}',
+            );
 
         Future.delayed(Duration(seconds: 2)).then(
           (_) {
