@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:pisa/core/constants/pisa_styles.dart';
 import 'package:pisa/widgets/main_button.dart';
 import 'package:pisa/widgets/pisa_text_field.dart';
-import './otp_screen.dart';
 
-class VerifyScreen extends StatelessWidget {
+import '../controllers/verify_screen_controller.dart';
+
+class VerifyScreen extends GetView<VerifyScreenController> {
   const VerifyScreen({super.key});
 
   @override
@@ -15,13 +15,7 @@ class VerifyScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: SvgPicture.asset(
-          'assets/images/svg/PISA - Logo.svg',
-          height: 50,
-          colorFilter: isDarkMode
-              ? const ColorFilter.mode(Colors.white, BlendMode.srcIn)
-              : null,
-        ),
+        title: Text("Forgot password"),
         centerTitle: true,
       ),
       body: SafeArea(
@@ -95,22 +89,20 @@ class VerifyScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 32),
-                PisaTextField(
-                  labelText: "email_phone_label".tr,
-                  icon: Icons.email,
-                  keyboardType: TextInputType.emailAddress,
+                Obx(
+                  () => PisaTextField(
+                    controller: controller.emailText.value,
+                    errorText: controller.errorMessage.value,
+                    onChanged: (val) => controller.validateGmail(),
+                    labelText: "email_phone_label".tr,
+                    icon: Icons.email,
+                    keyboardType: TextInputType.emailAddress,
+                  ),
                 ),
                 const SizedBox(height: 24),
                 MainButton(
                   text: "send_code".tr,
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const OtpScreen(),
-                      ),
-                    );
-                  },
+                  onPressed: controller.navigateToOptScreen,
                 ),
                 const SizedBox(height: 24),
                 Center(
