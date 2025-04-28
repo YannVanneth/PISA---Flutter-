@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pisa/core/constants/pisa_server.dart';
+import 'package:pisa/features/home_screen/controller/home_controller.dart';
 import 'package:pisa/features/home_screen/model/recipe_model.dart';
 import 'package:pisa/features/home_screen/model/user_model.dart';
 import 'package:pisa/routes/app_routes.dart';
@@ -54,6 +55,8 @@ class SearchDataController extends GetxController {
 
   late final UserModel account;
 
+  bool isInitialized = true;
+
   // Dio Client with optimized configuration
   final Dio _dio = Dio(BaseOptions(
     connectTimeout: const Duration(seconds: 15),
@@ -67,7 +70,7 @@ class SearchDataController extends GetxController {
     account = Get.arguments as UserModel;
     searchText.addListener(_onSearchTextChanged);
     _initializeData();
-    searchText.text = 'Ch';
+    _onSearchEmpty();
   }
 
   @override
@@ -99,11 +102,27 @@ class SearchDataController extends GetxController {
     }
   }
 
+  void _onSearchEmpty() async {
+    if (isInitialized) {
+      searchlist.value =
+          (await Get.find<HomeController>().fetchRecipesForPage(1))
+              .toList()
+              .map(
+                (e) => e.toJson(),
+              )
+              .toList();
+      isInitialized = false;
+    }
+  }
+
   void _onSearchTextChanged() {
     _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 500), () {
       if (searchText.text.isEmpty) {
         searchlist.clear();
+        isInitialized = true;
+        _onSearchEmpty();
+
         return;
       }
       _cancelPendingRequests();
