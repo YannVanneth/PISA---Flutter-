@@ -439,9 +439,7 @@ class HomeView extends GetView<HomeController> {
               return SizedBox(
                 height: 200,
                 child: Center(
-                  child: CircularProgressIndicator(
-                    color: AppColor.secondaryColor,
-                  ),
+                  child: PisaWidgets.loadingCarouselCard()
                 ),
               );
             }
