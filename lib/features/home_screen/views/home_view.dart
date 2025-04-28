@@ -435,15 +435,6 @@ class HomeView extends GetView<HomeController> {
           ),
           const SizedBox(height: 15),
           Obx(() {
-            if (filterController.grillRecipes.isEmpty) {
-              return SizedBox(
-                height: 200,
-                child: Center(
-                  child: PisaWidgets.loadingCarouselCard()
-                ),
-              );
-            }
-
             return M3Carousel(
               scrollAnimationDuration: 1,
               freeScroll: true,
