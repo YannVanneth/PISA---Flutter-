@@ -55,7 +55,7 @@ class HomeController extends GetxController {
   final isLoadingPopular = true.obs;
   final isLoadingFried = true.obs;
   final isLoadingRecipes = true.obs;
-
+  final scrollAllController = ScrollController();
   @override
   void onInit() {
     super.onInit();

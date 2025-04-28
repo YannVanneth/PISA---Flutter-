@@ -4,13 +4,12 @@ import 'package:flutter_layout_grid/flutter_layout_grid.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:infinite_carousel/infinite_carousel.dart';
-import 'package:pisa/core/constants/pisa_styles.dart' as pisa_styles;
 import 'package:pisa/core/constants/pisa_styles.dart';
 import 'package:pisa/core/widgets/pisa_widgets.dart';
 import 'package:pisa/features/details/controller/detail_screen_controller.dart';
 import 'package:pisa/main.dart';
-import 'package:pisa/translations/pisa_localizations.dart';
 import 'package:rich_readmore/rich_readmore.dart';
 import 'package:timeline_list/timeline_list.dart';
 
@@ -50,139 +49,124 @@ class DetailScreen extends GetView<DetailScreenController> {
                                 ?.backgroundColor),
                       ),
                     ),
-                    body: Column(
-                      children: [
-                        Expanded(
-                          child: CustomScrollView(
-                            slivers: [
-                              SliverToBoxAdapter(
-                                child: SizedBox(
-                                  height: Get.height * 0.30,
-                                  child: buildCarousel,
-                                ),
-                              ),
-                              SliverToBoxAdapter(
-                                child: SizedBox(height: 20),
-                              ),
-                              SliverToBoxAdapter(
-                                child: _detailContents(
-                                  title: controller.recipe.recipesTitleEn,
-                                  description:
-                                      controller.recipe.recipesDescriptionEn,
-                                  isExpanded: controller.isExpanded.value,
-                                  controller: controller,
-                                ),
-                              ),
-                              SliverToBoxAdapter(
-                                child: SizedBox(height: 5),
-                              ),
-                              SliverToBoxAdapter(
-                                child: Padding(
-                                  padding: EdgeInsets.fromLTRB(20, 20, 20, 10),
-                                  child: Row(
-                                    children: [
-                                      Icon(
-                                        Icons.comment,
-                                        color:
-                                            Theme.of(context).iconTheme.color,
-                                        size: 24,
-                                      ),
-                                      SizedBox(width: 10),
-                                      Text(
-                                        "detail_comment".tr,
-                                        style: TextStyle(
-                                          fontSize: 20,
-                                          fontWeight: FontWeight.bold,
-                                          color: Theme.of(context)
-                                              .textTheme
-                                              .titleLarge
-                                              ?.color,
-                                        ),
-                                      ),
-                                    ],
+                    body: SizedBox(
+                      height: Get.height,
+                      child: SingleChildScrollView(
+                        child: Column(
+                          children: [
+                            SizedBox(
+                              height: Get.height * 0.30,
+                              child: buildCarousel,
+                            ),
+                            const SizedBox(height: 20),
+                            _detailContents(
+                              title: Get.locale?.languageCode == 'en'
+                                  ? controller.recipe.recipesTitleEn
+                                  : controller.recipe.recipesDescriptionKm,
+                              description: Get.locale?.languageCode == 'en'
+                                  ? controller.recipe.recipesDescriptionEn
+                                  : controller.recipe.recipesDescriptionKm,
+                              isExpanded: controller.recipe.recipesDescriptionEn
+                                          .isEmpty ||
+                                      controller
+                                          .recipe.recipesDescriptionKm.isEmpty
+                                  ? true
+                                  : controller.isExpanded.value,
+                              controller: controller,
+                            ),
+                            const SizedBox(height: 5),
+                            Padding(
+                              padding: EdgeInsets.fromLTRB(20, 20, 20, 10),
+                              child: Row(
+                                children: [
+                                  Icon(
+                                    Icons.comment,
+                                    color: Theme.of(context).iconTheme.color,
+                                    size: 24,
                                   ),
-                                ),
-                              ),
-                              controller.commentList.isNotEmpty
-                                  ? SliverList(
-                                      delegate: SliverChildBuilderDelegate(
-                                        (context, index) {
-                                          if (index < 10) {
-                                            final comment =
-                                                controller.commentList[index];
-
-                                            return Container(
-                                              margin: EdgeInsets.symmetric(
-                                                  vertical: 8, horizontal: 16),
-                                              padding: EdgeInsets.all(12),
-                                              decoration: BoxDecoration(
-                                                color: Get.theme
-                                                    .scaffoldBackgroundColor,
-                                                borderRadius:
-                                                    BorderRadius.circular(12),
-                                                boxShadow: [
-                                                  BoxShadow(
-                                                    color: Colors.black
-                                                        .withOpacity(0.05),
-                                                    blurRadius: 5,
-                                                    offset: Offset(0, 2),
-                                                  ),
-                                                ],
-                                              ),
-                                              child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  PISAComment(
-                                                    comment: CommentModel(
-                                                      parentCommentId: comment
-                                                          .parentCommentId,
-                                                      isVerified:
-                                                          comment.isVerified,
-                                                      recipeId:
-                                                          comment.recipeId,
-                                                      userCommentId:
-                                                          comment.userCommentId,
-                                                      content: comment.content,
-                                                      profileId:
-                                                          comment.profileId,
-                                                      timestamp:
-                                                          comment.timestamp,
-                                                      replies: comment.replies,
-                                                      isLiked: comment.isLiked,
-                                                      reactCount:
-                                                          comment.reactCount,
-                                                    ),
-                                                    onReply: () => controller
-                                                        .handleUserReply(
-                                                            comment),
-                                                    onLike: () => controller
-                                                        .handleUserReaction(
-                                                            comment),
-                                                  )
-                                                ],
-                                              ),
-                                            );
-                                          }
-                                          return null;
-                                        },
-                                        childCount:
-                                            controller.commentList.length,
-                                      ),
-                                    )
-                                  : SliverToBoxAdapter(
-                                      child: SizedBox(
-                                        height: Get.height * 0.16,
-                                        child: NoComment(),
-                                      ),
+                                  SizedBox(width: 10),
+                                  Text(
+                                    "detail_comment".tr,
+                                    style: TextStyle(
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.bold,
+                                      color: Theme.of(context)
+                                          .textTheme
+                                          .titleLarge
+                                          ?.color,
                                     ),
-                              SliverToBoxAdapter(
-                                child: SizedBox(height: 16),
+                                  ),
+                                ],
                               ),
-                            ],
-                          ),
+                            ),
+                            controller.commentList.isNotEmpty
+                                ? ListView.builder(
+                                    itemBuilder: (context, index) {
+                                      if (index < 10) {
+                                        final comment =
+                                            controller.commentList[index];
+
+                                        return Container(
+                                          margin: EdgeInsets.symmetric(
+                                              vertical: 8, horizontal: 16),
+                                          padding: EdgeInsets.all(12),
+                                          decoration: BoxDecoration(
+                                            color: Get
+                                                .theme.scaffoldBackgroundColor,
+                                            borderRadius:
+                                                BorderRadius.circular(12),
+                                            boxShadow: [
+                                              BoxShadow(
+                                                color: Colors.black
+                                                    .withOpacity(0.05),
+                                                blurRadius: 5,
+                                                offset: Offset(0, 2),
+                                              ),
+                                            ],
+                                          ),
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              PISAComment(
+                                                comment: CommentModel(
+                                                  parentCommentId:
+                                                      comment.parentCommentId,
+                                                  isVerified:
+                                                      comment.isVerified,
+                                                  recipeId: comment.recipeId,
+                                                  userCommentId:
+                                                      comment.userCommentId,
+                                                  content: comment.content,
+                                                  profileId: comment.profileId,
+                                                  timestamp: comment.timestamp,
+                                                  replies: comment.replies,
+                                                  isLiked: comment.isLiked,
+                                                  reactCount:
+                                                      comment.reactCount,
+                                                ),
+                                                onReply: () => controller
+                                                    .handleUserReply(comment),
+                                                onLike: () => controller
+                                                    .handleUserReaction(
+                                                        comment),
+                                              )
+                                            ],
+                                          ),
+                                        );
+                                      }
+                                      return null;
+                                    },
+                                    itemCount: controller.commentList.length,
+                                  )
+                                : SizedBox(
+                                    height: Get.height * 0.16,
+                                    child: NoComment(),
+                                  ),
+                            const SizedBox(height: 16),
+                          ],
                         ),
-                      ],
+                      ),
                     ),
                     bottomNavigationBar: Padding(
                       padding: EdgeInsets.only(
@@ -205,13 +189,14 @@ class DetailScreen extends GetView<DetailScreenController> {
 Widget _buildCarousel({required DetailScreenController controller}) {
   return Column(
     children: [
+      const SizedBox(height: 15),
       Expanded(
         child: InfiniteCarousel.builder(
           itemCount: controller.recipe.recipesImageUrl.length,
-          itemExtent: Get.width * 0.95,
+          itemExtent: Get.width * 0.88,
           center: true,
           anchor: 0.9,
-          velocityFactor: 0.6,
+          velocityFactor: 0.2,
           onIndexChanged: (index) {},
           axisDirection: Axis.horizontal,
           loop: false,
@@ -232,9 +217,13 @@ Widget _buildCarousel({required DetailScreenController controller}) {
 Widget _carouselCartItem({required Widget? child, required String imageURL}) {
   return Container(
     width: Get.width,
-    margin: EdgeInsets.symmetric(horizontal: 16),
+    margin: EdgeInsets.symmetric(horizontal: 6),
     decoration: BoxDecoration(
-      image: DecorationImage(image: NetworkImage(imageURL), fit: BoxFit.cover),
+      image: DecorationImage(
+          image: NetworkImage(
+            imageURL,
+          ),
+          fit: BoxFit.cover),
       borderRadius: BorderRadius.all(Radius.circular(8)),
     ),
     child: Center(
@@ -293,14 +282,20 @@ Widget _detailContents({
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         SizedBox(
-          width: Get.width / 2,
+          width: Get.width * 0.6,
           child: Text(
             title,
-            style: TextStyle(
-              fontSize: 28,
-              fontWeight: FontWeight.bold,
-              color: Get.theme.textTheme.titleLarge?.color,
-            ),
+            style: Get.locale?.languageCode == "en"
+                ? GoogleFonts.poppins(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: Get.theme.textTheme.titleLarge?.color,
+                  )
+                : GoogleFonts.siemreap(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                    color: Get.theme.textTheme.titleLarge?.color,
+                  ),
           ),
         ),
         rightSection(),
@@ -311,25 +306,55 @@ Widget _detailContents({
   Widget bodySection() {
     Widget contentSection() {
       Widget descriptions() {
-        return Container(
+        return SizedBox(
           width: Get.width,
-          padding: EdgeInsets.symmetric(horizontal: 16),
           child: RichReadMoreText(
-            TextSpan(text: description),
+            TextSpan(
+              text: description,
+              style: Get.locale?.languageCode == "en"
+                  ? GoogleFonts.poppins(
+                      fontSize: 15,
+                      fontWeight: FontWeight.bold,
+                      color: Get.theme.textTheme.bodySmall?.color,
+                    )
+                  : GoogleFonts.siemreap(
+                      fontSize: 15,
+                      fontWeight: FontWeight.bold,
+                      color: Get.theme.textTheme.bodySmall?.color,
+                    ),
+            ),
             settings: LengthModeSettings(
                 trimExpandedText: "detail_seeless".tr,
                 trimCollapsedText: "detail_seemore".tr,
                 onPressReadLess: () => controller.toggleExpanded(),
                 onPressReadMore: () => controller.toggleExpanded(),
-                lessStyle: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
-                    color: pisa_styles.AppColor.secondaryColor),
-                moreStyle: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
-                    color: pisa_styles.AppColor.secondaryColor),
-                trimLength: Get.locale == Language.english.lang ? 90 : 160),
+                lessStyle: Get.locale?.languageCode == "en"
+                    ? GoogleFonts.poppins(
+                        fontSize: 15,
+                        fontWeight: FontWeight.bold,
+                        color: AppColor.secondaryColor,
+                      )
+                    : GoogleFonts.siemreap(
+                        fontSize: 15,
+                        fontWeight: FontWeight.bold,
+                        color: AppColor.secondaryColor,
+                      ),
+                moreStyle: Get.locale?.languageCode == "en"
+                    ? GoogleFonts.poppins(
+                        fontSize: 15,
+                        fontWeight: FontWeight.bold,
+                        color: AppColor.secondaryColor,
+                      )
+                    : GoogleFonts.siemreap(
+                        fontSize: 15,
+                        fontWeight: FontWeight.bold,
+                        color: AppColor.secondaryColor,
+                      ),
+                trimLength: description.isEmpty
+                    ? 0
+                    : Get.locale?.languageCode == "en"
+                        ? 70
+                        : 60),
           ),
         );
       }
@@ -342,15 +367,16 @@ Widget _detailContents({
       }) {
         return Row(
           mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Stack(
-              clipBehavior: Clip.none,
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              spacing: 5,
               children: [
                 Container(
-                  padding: EdgeInsets.all(4),
                   width: 80,
                   height: 50,
+                  clipBehavior: Clip.hardEdge,
                   decoration: BoxDecoration(
                     shape: BoxShape.rectangle,
                     borderRadius: BorderRadius.circular(8),
@@ -359,43 +385,43 @@ Widget _detailContents({
                         : Colors.blueGrey[50],
                   ),
                   child: CachedNetworkImage(
-                    imageUrl: imageURL ??
-                        "https://lh3.googleusercontent.com/u/0/d/1um9bhVi20LVOS_czaVeMtW1BeGOmYurk=w1180-h951-iv1",
+                    imageUrl: imageURL ?? '',
+                    fit: BoxFit.cover,
+                    placeholder: (context, url) =>
+                        PisaWidgets.loadingImagePlaceholder(),
+                    errorWidget: (context, url, error) =>
+                        PisaWidgets.noImagePlaceholder(),
                   ),
                 ),
-                Positioned(
-                  bottom: -20,
-                  left: 0,
-                  child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 3, vertical: 1),
-                    decoration: BoxDecoration(
-                      color: Get.theme.cardColor,
-                      borderRadius: BorderRadius.circular(4),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.1),
-                          blurRadius: 2,
-                          offset: Offset(0, 1),
-                        ),
-                      ],
-                    ),
+                SizedBox(
+                  width: Get.width * 0.25,
+                  child: Center(
                     child: Text(
                       name,
                       softWrap: true,
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        color: Get.theme.textTheme.bodyLarge?.color,
-                      ),
+                      style: Get.locale?.languageCode == "en"
+                          ? GoogleFonts.poppins(
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                              color: Get.theme.textTheme.bodyLarge?.color,
+                            )
+                          : GoogleFonts.siemreap(
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                              color: Get.theme.textTheme.bodyLarge?.color,
+                            ),
                     ),
                   ),
                 ),
               ],
             ),
-            SizedBox(width: 10),
-            Text(
-              "$quantity $unit",
-              style: TextStyle(
-                color: Get.theme.textTheme.bodyLarge?.color,
+            SizedBox(
+              width: Get.width * 0.20,
+              child: Text(
+                "$quantity $unit",
+                style: TextStyle(
+                  color: Get.theme.textTheme.bodyLarge?.color,
+                ),
               ),
             ),
           ],
@@ -450,17 +476,26 @@ Widget _detailContents({
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "Step ${item.stepNumber}",
-                              style: TextStyle(
-                                  color: Theme.of(context)
-                                      .textTheme
-                                      .bodyLarge
-                                      ?.color),
+                              "${Get.locale?.languageCode == 'en' ? "Step" : "ដំណាក់កាលទី"} ${Get.locale?.languageCode == 'en' ? item.stepNumber : controller.getKhmerNumber(item.stepNumber)}",
+                              style: Get.locale?.languageCode == 'en'
+                                  ? GoogleFonts.poppins(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.bold,
+                                      color:
+                                          Get.theme.textTheme.bodyLarge?.color,
+                                    )
+                                  : GoogleFonts.siemreap(
+                                      fontSize: 16,
+                                      color:
+                                          Get.theme.textTheme.bodyLarge?.color,
+                                    ),
                             ),
                             SizedBox(
-                              width: Get.width * 0.68,
+                              width: Get.width * 0.70,
                               child: Text(
-                                item.cookingInstructionsEn,
+                                Get.locale?.languageCode == 'en'
+                                    ? item.cookingInstructionsEn
+                                    : item.cookingInstructionsKm,
                                 style: TextStyle(
                                     color: Theme.of(context)
                                         .textTheme
@@ -535,9 +570,13 @@ Widget _detailContents({
                 ...controller.recipe.ingredients.map(
                   (data) => ingredientsItem(
                     imageURL: data.ingredientsImageUrl,
-                    name: data.ingredientsNameEn,
+                    name: Get.locale?.languageCode == "en"
+                        ? data.ingredientsNameEn
+                        : data.ingredientsNameKm,
                     quantity: data.ingredientsQuantity.toString(),
-                    unit: data.ingredientsUnitEN,
+                    unit: Get.locale?.languageCode == "en"
+                        ? data.ingredientsUnitEN
+                        : data.ingredientsNameKm,
                   ),
                 )
               ],
@@ -557,7 +596,7 @@ Widget _detailContents({
       spacing: 10,
       children: [
         Text(
-          "Rating",
+          "detail_rating".tr,
           style: TextStyle(
             fontSize: 22,
             color: Get.theme.textTheme.titleLarge?.color,
@@ -619,121 +658,6 @@ Widget _detailContents({
     ),
   );
 }
-
-// Widget userCommentWidget({
-//   required String imageUrl,
-//   required String username,
-//   required String date,
-//   required String content,
-//   bool isVerified = false,
-//   bool isReacted = false,
-//   required DetailScreenController controller,
-//   required int index,
-// }) {
-//   return Row(
-//     crossAxisAlignment: CrossAxisAlignment.start,
-//     children: [
-//       Container(
-//         width: 36,
-//         height: 36,
-//         decoration: BoxDecoration(
-//           shape: BoxShape.circle,
-//           image: DecorationImage(
-//             image: NetworkImage(imageUrl),
-//             fit: BoxFit.cover,
-//           ),
-//         ),
-//       ),
-//       SizedBox(width: 12),
-//       Expanded(
-//         child: Column(
-//           crossAxisAlignment: CrossAxisAlignment.start,
-//           children: [
-//             Row(
-//               children: [
-//                 Text(
-//                   username,
-//                   style: TextStyle(
-//                     fontWeight: FontWeight.bold,
-//                     color: Get.theme.textTheme.titleLarge?.color,
-//                   ),
-//                 ),
-//                 if (isVerified) ...[
-//                   SizedBox(width: 4),
-//                   Icon(
-//                     Icons.verified,
-//                     size: 16,
-//                     color: AppColor.secondaryColor,
-//                   ),
-//                 ],
-//               ],
-//             ),
-//             Text(
-//               date,
-//               style: TextStyle(
-//                 fontSize: 12,
-//                 color: Colors.grey,
-//               ),
-//             ),
-//             SizedBox(height: 8),
-//             Text(
-//               content,
-//               style: TextStyle(
-//                 color: Get.theme.textTheme.bodyLarge?.color,
-//               ),
-//             ),
-//             SizedBox(height: 12),
-//             Row(
-//               children: [
-//                 InkWell(
-//                   onTap: () => controller.handleUserReaction(index),
-//                   child: Row(
-//                     children: [
-//                       Icon(
-//                         isReacted ? Icons.favorite : Icons.favorite_border,
-//                         size: 20,
-//                         color: isReacted ? Colors.red : Colors.grey[600],
-//                       ),
-//                       SizedBox(width: 4),
-//                       Text(
-//                         isReacted ? "Loved" : "Love",
-//                         style: TextStyle(
-//                           color: Colors.grey[600],
-//                           fontSize: 14,
-//                         ),
-//                       ),
-//                     ],
-//                   ),
-//                 ),
-//                 SizedBox(width: 16),
-//                 InkWell(
-//                   onTap: () => controller.handleUserReply(index),
-//                   child: Row(
-//                     children: [
-//                       Icon(
-//                         Icons.reply,
-//                         size: 20,
-//                         color: Colors.grey[600],
-//                       ),
-//                       SizedBox(width: 4),
-//                       Text(
-//                         'Reply',
-//                         style: TextStyle(
-//                           color: Colors.grey[600],
-//                           fontSize: 14,
-//                         ),
-//                       ),
-//                     ],
-//                   ),
-//                 ),
-//               ],
-//             ),
-//           ],
-//         ),
-//       ),
-//     ],
-//   );
-// }
 
 Widget commentWidget(
     {required TextEditingController controller,
