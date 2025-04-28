@@ -7,6 +7,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pisa/core/constants/pisa_server.dart';
+import 'package:pisa/features/home_screen/model/recipe_model.dart';
+import 'package:pisa/features/home_screen/model/user_model.dart';
+import 'package:pisa/routes/app_routes.dart';
 
 import '../../../core/models/category_model.dart';
 import '../../home_screen/model/ingredients_model.dart';
@@ -49,6 +52,8 @@ class SearchDataController extends GetxController {
 
   int _retryCount = 0;
 
+  late final UserModel account;
+
   // Dio Client with optimized configuration
   final Dio _dio = Dio(BaseOptions(
     connectTimeout: const Duration(seconds: 15),
@@ -59,6 +64,7 @@ class SearchDataController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    account = Get.arguments as UserModel;
     searchText.addListener(_onSearchTextChanged);
     _initializeData();
   }
@@ -79,6 +85,16 @@ class SearchDataController extends GetxController {
       fetchIngredients(),
       getAllCategory(),
     ]);
+  }
+  void navigateToDetail(RecipeModel recipe, UserModel account) {
+    try {
+      Get.toNamed(RoutesName.details, arguments: {
+        'recipe': recipe.toJson(),
+        'account': account.toJson(),
+      });
+    } catch (e) {
+      print("navigate error $e");
+    }
   }
 
   void _onSearchTextChanged() {
