@@ -23,7 +23,7 @@ class SettingsLocalization implements PISALocalizations {
       'verify_email': 'Verify Your Email',
       'verify_description':
           'We will send an OTP code verification to your email',
-      'email_phone_label': 'Enter your email or phone number',
+      'email_phone_label': 'Enter your email',
       'send_code': 'Send Verification Code',
       'back_to_login': 'Back to Login',
       'duration': 'Duration',
@@ -53,7 +53,7 @@ class SettingsLocalization implements PISALocalizations {
       'settings': 'ការកំណត់',
       'verify_email': 'ផ្ទៀងផ្ទាត់អ៊ីមែលរបស់អ្នក',
       'verify_description': 'យើងនឹងផ្ញើលេខកូដ OTP ទៅកាន់អ៊ីមែលរបស់អ្នក',
-      'email_phone_label': 'បញ្ចូលអ៊ីមែល ឬលេខទូរស័ព្ទរបស់អ្នក',
+      'email_phone_label': 'បញ្ចូលអ៊ីមែលរបស់អ្នក',
       'send_code': 'ផ្ញើលេខកូដផ្ទៀងផ្ទាត់',
       'back_to_login': 'ត្រឡប់ទៅការចូល',
       'duration': 'រយៈពេល',
