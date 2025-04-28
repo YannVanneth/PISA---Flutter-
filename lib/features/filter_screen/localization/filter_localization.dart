@@ -7,7 +7,8 @@ class FilterLocalizations implements PISALocalizations {
       "filter_duration": "Durations",
       "filter_minutes": "Minutes",
       "filter_allrecipes": "All Recipes",
-      "filter_loading": "Loading"
+      "filter_loading": "Loading",
+      "filter_popular": "Popular"
     };
   }
 
@@ -17,7 +18,8 @@ class FilterLocalizations implements PISALocalizations {
       "filter_duration": "រយះពេល",
       "filter_minutes": "នាទី",
       "filter_allrecipes": "ម្ហូបទាំងអស់",
-      "filter_loading": "កំពុងដំណើរការ"
+      "filter_loading": "កំពុងដំណើរការ",
+      "filter_popular": "ពេញនិយម"
     };
   }
 }
