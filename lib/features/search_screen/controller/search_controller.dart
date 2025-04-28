@@ -67,6 +67,7 @@ class SearchDataController extends GetxController {
     account = Get.arguments as UserModel;
     searchText.addListener(_onSearchTextChanged);
     _initializeData();
+    searchText.text = 'Ch';
   }
 
   @override
@@ -86,6 +87,7 @@ class SearchDataController extends GetxController {
       getAllCategory(),
     ]);
   }
+
   void navigateToDetail(RecipeModel recipe, UserModel account) {
     try {
       Get.toNamed(RoutesName.details, arguments: {
@@ -169,9 +171,9 @@ class SearchDataController extends GetxController {
           queryParameters: {'ingredients': queryText},
           cancelToken: _currentCancelToken,
           options: Options(
-              headers: {
-                HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
-              },
+            headers: {
+              HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
+            },
             responseType: ResponseType.json,
             validateStatus: (status) => true,
           ),
@@ -371,7 +373,6 @@ class SearchDataController extends GetxController {
     });
   }
 
-
   Future<void> fetchIngredients() async {
     isloading.value = true; // Start loading
     try {
@@ -392,7 +393,8 @@ class SearchDataController extends GetxController {
 
         for (var json in data.cast<Map<String, dynamic>>()) {
           final ingredient = IngredientsModel.fromJson(json);
-          final uniqueKey = '${ingredient.ingredientsNameEn}|${ingredient.ingredientsNameKm}';
+          final uniqueKey =
+              '${ingredient.ingredientsNameEn}|${ingredient.ingredientsNameKm}';
           if (uniqueNames.add(uniqueKey)) {
             tempList.add(ingredient);
           }
@@ -408,7 +410,6 @@ class SearchDataController extends GetxController {
       isloading.value = false;
     }
   }
-
 
   Future<void> getAllCategory() async {
     isloading.value = true;
