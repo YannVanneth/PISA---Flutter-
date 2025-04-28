@@ -575,11 +575,11 @@ class HomeView extends GetView<HomeController> {
                     () => SizedBox(
                   height: 200,
                   child: ListView.separated(
-                      itemCount: filterController.friedRecipes.length,
+                      itemCount: filterController.popularRecipes.length,
                       scrollDirection: Axis.horizontal,
                       separatorBuilder: (context, index) => SizedBox(width: 15),
                       itemBuilder: (context, index) {
-                        final item = filterController.friedRecipes[index];
+                        final item = filterController.popularRecipes[index];
                         var nameRecipe = controller.getLocalizedTitle(item);
                         return controller.isLoadingFried.value
                             ? PisaWidgets.loadingListScreen()
@@ -632,18 +632,6 @@ class HomeView extends GetView<HomeController> {
               ),
               const SizedBox(height: 15),
               Obx(() {
-                // Show loading indicator when list is empty and first loading
-                if (filterController.friedRecipes.isEmpty) {
-                  return SizedBox(
-                    height: 180,
-                    child: Center(
-                      child: CircularProgressIndicator(
-                        color: AppColor.secondaryColor,
-                      ),
-                    ),
-                  );
-                }
-
                 return SizedBox(
                   height: 180,
                   child: ListView.separated(
@@ -719,6 +707,7 @@ class HomeView extends GetView<HomeController> {
             Bounceable(
               onTap: () {
                 filterController.selectedCategoryId.value = 0;
+                filterController.sortRating.value = '';
                 filterController.recipes.value = homeController.recipes;
                 Get.toNamed(RoutesName.filterscreen, arguments: account);
                 Future.delayed(Duration(milliseconds: 100), () {
