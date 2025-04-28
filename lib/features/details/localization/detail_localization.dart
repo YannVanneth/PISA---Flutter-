@@ -10,7 +10,10 @@ class DetailLocalization implements PISALocalizations {
       "detail_seemore": "See More",
       "detail_seeless": "See Less",
       "detail_ingredient": "Ingredient",
-      "detail_cooking_instructions": "Cooking Instructions"
+      "detail_cooking_instructions": "Cooking Instructions",
+      "detail_rating": "Rating",
+      "detail_no_comment": "No comment yet",
+      "detail_no_comment_desc": "Be the first to comment",
     };
   }
 
@@ -23,7 +26,10 @@ class DetailLocalization implements PISALocalizations {
       "detail_seemore": "មើលលម្អិត",
       "detail_seeless": "មើលតិច",
       "detail_ingredient": "គ្រឿងផ្សំ",
-      "detail_cooking_instructions": "វិធីធ្វើ"
+      "detail_cooking_instructions": "វិធីធ្វើ",
+      "detail_rating": "ការវាយតម្លៃ",
+      "detail_no_comment": "មិនមានមតិយោបល់ទេ",
+      "detail_no_comment_desc": "ជាអ្នកបញ្ចេញមតិយោបល់ដំបូង",
     };
   }
 }

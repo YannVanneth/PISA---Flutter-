@@ -56,6 +56,51 @@ class DetailScreenController extends GetxController {
     update();
   }
 
+  String _convertToKhmerNumber(int number) {
+    switch (number) {
+      case 0:
+        return '០';
+      case 1:
+        return '១';
+      case 2:
+        return '២';
+      case 3:
+        return '៣';
+      case 4:
+        return '៤';
+      case 5:
+        return '៥';
+      case 6:
+        return '៦';
+      case 7:
+        return '៧';
+      case 8:
+        return '៨';
+      case 9:
+        return '៩';
+    }
+    return number.toString();
+  }
+
+  String getKhmerNumber(int number) {
+    List<int> numbers = [];
+
+    if (number > 10) {
+      numbers = number.toString().split('').map((e) => int.parse(e)).toList();
+    }
+
+    if (numbers.isNotEmpty) {
+      StringBuffer khmerNumber = StringBuffer();
+      for (var number in numbers) {
+        khmerNumber.write(_convertToKhmerNumber(number));
+      }
+      return khmerNumber.toString();
+    } else if (number < 10) {
+      return _convertToKhmerNumber(number);
+    }
+    return number.toString();
+  }
+
   Future<void> loadComments() async {
     if (isLoading.value) return;
     isLoading(true);
