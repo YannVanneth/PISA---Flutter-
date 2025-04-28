@@ -215,7 +215,9 @@ class FilterScreen extends GetView<FilterController> {
         Text(
           title,
           style: TextStyle(
-            color: AppColor.secondaryColor,
+            color: Get.isDarkMode
+                ? AppColor.primaryColor
+                : AppColor.secondaryColor,
             fontSize: 16,
             fontWeight: FontWeight.bold,
           ),
