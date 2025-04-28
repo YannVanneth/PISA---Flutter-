@@ -185,7 +185,7 @@ class HomeView extends GetView<HomeController> {
             style: TextStyle(
               color: isDarkMode ? Colors.white : AppColor.secondaryColor,
             ),
-            onTap: () => Get.toNamed(RoutesName.search),
+            onTap: () => Get.toNamed(RoutesName.search,arguments: account),
             decoration: InputDecoration(
               hintText: 'home_search'.tr,
               hintStyle: TextStyle(
