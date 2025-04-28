@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
@@ -44,6 +46,7 @@ class FavoriteController extends GetxController {
 
   Future<void> loadFavorites(int profileId) async {
     try {
+      final String? authToken = PisaServer.token;
       isLoading(true);
       var response = await serverFavorite.dio.get(
         "${serverFavorite.baseURL}/v1/favorite/profile",
@@ -52,6 +55,11 @@ class FavoriteController extends GetxController {
           'page': 1,
           'profile_id': profileId,
         },
+        options: Options(
+          headers: {
+            'Authorization': 'Bearer $authToken',
+          },
+        ),
       );
       if (response.statusCode == 200) {
         _favoriteNotifiers.keys.forEach(_loadFavoriteStatus);
@@ -142,6 +150,7 @@ class FavoriteController extends GetxController {
   }
 
   Future<bool> addFavorite(int recipeId, int profileId) async {
+    final String? authToken = PisaServer.token;
     final response = await serverFavorite.dio.post(
       '${serverFavorite.baseURL}/v1/favorite/add',
       data: {
@@ -149,6 +158,11 @@ class FavoriteController extends GetxController {
         "profile_id": profileId,
         "favorite_status": 1,
       },
+      options: Options(
+        headers: {
+          'Authorization': 'Bearer $authToken',
+        },
+      ),
     );
     if(response.statusCode == 200 || response.statusCode == 201){
       Get.snackbar("Success", "Add to favorite!");
@@ -168,6 +182,12 @@ class FavoriteController extends GetxController {
     final response = await serverFavorite.dio.delete(
       '${serverFavorite.baseURL}/v1/favorite/remove',
       data: {"recipes_id": recipeId, "profile_id": profileId},
+      options: Options(
+        headers: {
+          HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
+        },
+      ),
+
     );
     if(response.statusCode == 200){
       Get.snackbar("Success", "Remove from favorite!");
@@ -175,5 +195,15 @@ class FavoriteController extends GetxController {
       await loadFavorites(profileId);
     }
     return response.statusCode == 200;
+  }
+  void navigateToDetail(RecipeModel recipe, UserModel account) {
+    try {
+      Get.toNamed(RoutesName.details, arguments: {
+        'recipe': recipe.toJson(),
+        'account': account.toJson(),
+      });
+    } catch (e) {
+      print("navigate error $e");
+    }
   }
 }

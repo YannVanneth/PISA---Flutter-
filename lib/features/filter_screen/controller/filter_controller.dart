@@ -14,6 +14,7 @@ class FilterController extends GetxController {
   var soupRecipes = <RecipeModel>[].obs;
   var allRecipes = <RecipeModel>[].obs;
   var grillRecipes = <RecipeModel>[].obs;
+  var popularRecipes = <RecipeModel>[].obs;
 
   var isLoading = false.obs;
   var hasMore = true.obs;
@@ -24,12 +25,18 @@ class FilterController extends GetxController {
   late ScrollController scrollController;
   var _isRequestInProgress = false;
 
+  var isPopularFilterActive = false.obs;
+  var popularSortBy = 'desc'.obs;
+  RxBool isInitialLoad = true.obs;
+  final sortRating = 'desc'.obs;
+
   @override
   void onInit() {
     super.onInit();
     scrollController = ScrollController();
     scrollController.addListener(_scrollListener);
     Future.delayed(Duration(milliseconds: 100), () => fetchRecipes());
+    fetchPopularRecipes();
   }
 
   @override
@@ -53,8 +60,10 @@ class FilterController extends GetxController {
     recipes.clear();
   }
 
-  Future<void> fetchRecipes({int page = 1}) async {
-    // Guard against concurrent requests
+  Future<void> fetchRecipes({
+    int page = 1,
+    bool useControllerSort = true,
+  }) async {
     if (_isRequestInProgress) {
       print('Request already in progress, skipping');
       return;
@@ -67,9 +76,14 @@ class FilterController extends GetxController {
       final categoryIdParam =
           selectedCategoryId.value > 0 ? selectedCategoryId.value : null;
 
+      final effectiveSortRating = useControllerSort
+          ? sortRating.value
+          : 'desc';
+
       var fetchedRecipes = await homeController.fetchRecipesForPage(
         page,
         categoryId: categoryIdParam,
+        sortRating: effectiveSortRating,
       );
 
       if (page == 1) {
@@ -101,7 +115,10 @@ class FilterController extends GetxController {
       _isRequestInProgress = false;
     }
   }
-  Future<void> fetchCategoryRecipes(int categoryId, RxList<RecipeModel> targetList, {int page = 1}) async {
+
+  Future<void> fetchCategoryRecipes(
+      int categoryId, RxList<RecipeModel> targetList,
+      {int page = 1}) async {
     try {
       var fetchedRecipes = await homeController.fetchRecipesForPage(
         page,
@@ -110,12 +127,64 @@ class FilterController extends GetxController {
 
       targetList.clear();
       targetList.addAll(fetchedRecipes);
-      print('Fetched ${fetchedRecipes.length} recipes for category $categoryId');
-
+      print(
+          'Fetched ${fetchedRecipes.length} recipes for category $categoryId');
     } catch (e) {
       print('Failed to fetch recipes for category $categoryId: $e');
     }
   }
+
+  Future<void> fetchPopularRecipes({int page = 1, String? sortBy}) async {
+    try {
+      isLoading.value = true;
+
+      // Use provided sortBy or fallback to current popularSortBy
+      final sortValue = sortBy ?? popularSortBy.value;
+
+      var fetchedRecipes = await homeController.fetchRecipesForPage(
+        page,
+        sortRating: sortValue,
+      );
+
+      if (page == 1) {
+        popularRecipes.clear();
+        popularRecipes.addAll(fetchedRecipes);
+      } else {
+        final existingIds = popularRecipes.map((e) => e.recipesId).toSet();
+        final newRecipes = fetchedRecipes
+            .where((r) => !existingIds.contains(r.recipesId))
+            .toList();
+        popularRecipes.addAll(newRecipes);
+      }
+
+      print(
+          'Fetched ${fetchedRecipes.length} popular recipes sorted by $sortValue');
+    } catch (e) {
+      hasError.value = true;
+      errorMessage.value = 'Failed to load popular recipes. Please try again.';
+      print('Failed to fetch popular recipes: $e');
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  void togglePopularFilter({bool? active, String? sortBy}) {
+    final newActiveState = active ?? !isPopularFilterActive.value;
+    isPopularFilterActive.value = newActiveState;
+
+    if (sortBy != null) {
+      popularSortBy.value = sortBy;
+    }
+
+    resetPagination();
+
+    if (newActiveState) {
+      fetchPopularRecipes(page: 1);
+    } else {
+      fetchRecipes(page: 1);
+    }
+  }
+
   Future<void> fetchAllRecipes({int page = 1}) async {
     try {
       var fetchedRecipes = await homeController.fetchRecipesForPage(page);
@@ -135,20 +204,25 @@ class FilterController extends GetxController {
     }
   }
 
-  void applyCategory(int? categoryId) {
+  void applyCategory(int? categoryId, {bool fromHomeNavigation = false}) {
     if (selectedCategoryId.value == (categoryId ?? 0)) {
       print('Same category selected, skipping reload');
       return;
     }
+
     resetPagination();
-
     selectedCategoryId.value = categoryId ?? 0;
+    if (fromHomeNavigation) {
+      sortRating.value = 'desc';
+      print('Force-set global sort to descending');
+    }
+    fetchRecipes(
+      page: 1,
+      useControllerSort: true,
+    );
 
-    fetchRecipes(page: 1);
-
-    print('Applied category filter: ${selectedCategoryId.value}');
+    print('Applied ${fromHomeNavigation ? 'sorted ' : ''}category filter: ${selectedCategoryId.value}');
   }
-
   void loadMore() {
     if (hasMore.value && !isLoading.value && !_isRequestInProgress) {
       final nextPage = currentPage + 1;
@@ -163,8 +237,8 @@ class FilterController extends GetxController {
       return recipe.recipesTitleKm;
     }
   }
-  void updateFavoriteStatusInLists(int recipeId) {
 
+  void updateFavoriteStatusInLists(int recipeId) {
     for (var recipe in recipes) {
       if (recipe.recipesId == recipeId) {
         break;
@@ -189,12 +263,18 @@ class FilterController extends GetxController {
       }
     }
 
-    for(var recipe in grillRecipes){
-      if(recipe.recipesId == recipeId){
+    for (var recipe in grillRecipes) {
+      if (recipe.recipesId == recipeId) {
+        break;
+      }
+    }
+    for (var recipe in popularRecipes) {
+      if (recipe.recipesId == recipeId) {
         break;
       }
     }
   }
+
   String getLocalizedCategory(RecipeModel recipe) {
     if (PISATranslations.locale == Language.english.lang) {
       return recipe.recipeCategory.recipeCategoriesEn;

@@ -18,6 +18,5 @@ class HomeBinding extends Bindings {
     Get.lazyPut(
       () => NavController(),
     );
-    // Add more controllers here
   }
 }

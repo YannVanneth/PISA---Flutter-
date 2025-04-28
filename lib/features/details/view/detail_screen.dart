@@ -47,12 +47,16 @@ class DetailScreen extends GetView<DetailScreenController> {
                             .titleLarge
                             ?.backgroundColor),
                   ),
-                  leading: GestureDetector(
-                    onTap: () => Get.back(),
-                    child: Icon(
-                      Icons.arrow_back_ios_new_rounded,
-                      color: Colors.white,
-                    ),
+                  leading: IconButton(
+                    icon: Icon(Icons.arrow_back),
+                    onPressed: () {
+                      if (Get.isSnackbarOpen) {
+                        Get.closeCurrentSnackbar();
+                      }
+                      Future.delayed(Duration(milliseconds: 100), () {
+                        Get.back();
+                      });
+                    },
                   ),
                 ),
                 body: Column(
@@ -544,6 +548,7 @@ Widget _detailContents({
   }
 
   Widget rating() {
+    var controller = Get.find<DetailScreenController>();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: 10,
@@ -556,7 +561,7 @@ Widget _detailContents({
           ),
         ),
         RatingBar.builder(
-          initialRating: 3,
+          initialRating: 0,
           itemCount: 5,
           itemBuilder: (context, index) {
             switch (index) {
@@ -589,7 +594,13 @@ Widget _detailContents({
 
             return Icon(Icons.sentiment_neutral);
           },
-          onRatingUpdate: (rating) => controller.handleRating(rating),
+          onRatingUpdate: (rating) {
+            controller.handleRating(
+              rating,
+              controller.recipe,
+              controller.account,
+            );
+          },
         )
       ],
     );
@@ -611,122 +622,6 @@ Widget _detailContents({
     ),
   );
 }
-
-// Widget userCommentWidget({
-//   required String imageUrl,
-//   required String username,
-//   required String date,
-//   required String content,
-//   bool isVerified = false,
-//   bool isReacted = false,
-//   required DetailScreenController controller,
-//   required int index,
-// }) {
-//   return Row(
-//     crossAxisAlignment: CrossAxisAlignment.start,
-//     children: [
-//       Container(
-//         width: 36,
-//         height: 36,
-//         decoration: BoxDecoration(
-//           shape: BoxShape.circle,
-//           image: DecorationImage(
-//             image: NetworkImage(imageUrl),
-//             fit: BoxFit.cover,
-//           ),
-//         ),
-//       ),
-//       SizedBox(width: 12),
-//       Expanded(
-//         child: Column(
-//           crossAxisAlignment: CrossAxisAlignment.start,
-//           children: [
-//             Row(
-//               children: [
-//                 Text(
-//                   username,
-//                   style: TextStyle(
-//                     fontWeight: FontWeight.bold,
-//                     color: Get.theme.textTheme.titleLarge?.color,
-//                   ),
-//                 ),
-//                 if (isVerified) ...[
-//                   SizedBox(width: 4),
-//                   Icon(
-//                     Icons.verified,
-//                     size: 16,
-//                     color: AppColor.secondaryColor,
-//                   ),
-//                 ],
-//               ],
-//             ),
-//             Text(
-//               date,
-//               style: TextStyle(
-//                 fontSize: 12,
-//                 color: Colors.grey,
-//               ),
-//             ),
-//             SizedBox(height: 8),
-//             Text(
-//               content,
-//               style: TextStyle(
-//                 color: Get.theme.textTheme.bodyLarge?.color,
-//               ),
-//             ),
-//             SizedBox(height: 12),
-//             Row(
-//               children: [
-//                 InkWell(
-//                   onTap: () => controller.handleUserReaction(index),
-//                   child: Row(
-//                     children: [
-//                       Icon(
-//                         isReacted ? Icons.favorite : Icons.favorite_border,
-//                         size: 20,
-//                         color: isReacted ? Colors.red : Colors.grey[600],
-//                       ),
-//                       SizedBox(width: 4),
-//                       Text(
-//                         isReacted ? "Loved" : "Love",
-//                         style: TextStyle(
-//                           color: Colors.grey[600],
-//                           fontSize: 14,
-//                         ),
-//                       ),
-//                     ],
-//                   ),
-//                 ),
-//                 SizedBox(width: 16),
-//                 InkWell(
-//                   onTap: () => controller.handleUserReply(index),
-//                   child: Row(
-//                     children: [
-//                       Icon(
-//                         Icons.reply,
-//                         size: 20,
-//                         color: Colors.grey[600],
-//                       ),
-//                       SizedBox(width: 4),
-//                       Text(
-//                         'Reply',
-//                         style: TextStyle(
-//                           color: Colors.grey[600],
-//                           fontSize: 14,
-//                         ),
-//                       ),
-//                     ],
-//                   ),
-//                 ),
-//               ],
-//             ),
-//           ],
-//         ),
-//       ),
-//     ],
-//   );
-// }
-
 Widget commentWidget(
     {required TextEditingController controller,
     required DetailScreenController detailController,

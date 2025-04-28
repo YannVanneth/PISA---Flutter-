@@ -29,13 +29,18 @@ class FilterScreen extends GetView<FilterController> {
             return Text("${'filter_loading'.tr}...");
           }
           var categoryName = controller.getLocalizedCategory(filterController.recipes.first);
-          return Text(
+          return Obx(() => Text(
               filterController.selectedCategoryId.value == 0
-                  ? 'filter_allrecipes'.tr
-                  : filterController.recipes.isNotEmpty
+                  ? (filterController.sortRating.value == 'desc'
+                  ? 'filter_popular'.tr
+                  : 'filter_allrecipes'.tr)
+                  : (filterController.recipes.isNotEmpty
                   ? categoryName
-                  : 'Category ${filterController.selectedCategoryId.value}'
-          );
+                  : 'category_label'.trParams({
+                'id': filterController.selectedCategoryId.value.toString()
+              }))
+          ));
+
         }),
       ),
       body: SafeArea(

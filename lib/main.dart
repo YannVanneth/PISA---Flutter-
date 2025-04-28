@@ -8,6 +8,7 @@ import 'package:get/get.dart';
 import 'package:pisa/controller/theme_controller.dart';
 import 'package:pisa/core/constants/pisa_server.dart';
 import 'package:pisa/core/constants/pisa_theme.dart';
+import 'package:pisa/features/details/controller/detail_screen_controller.dart';
 import 'package:pisa/features/favorite_screen/controller/favorite_controller.dart';
 import 'package:pisa/features/filter_screen/controller/filter_controller.dart';
 import 'package:pisa/features/notification/controller/notification_controller.dart';
@@ -27,6 +28,7 @@ Future main() async {
   Get.put(PISAappController(), permanent: true);
   Get.put(NotificationController(), permanent: true);
   Get.put(FavoriteController(), permanent: true);
+  // Get.put(DetailScreenController(),permanent: true);
   Get.lazyPut(()=> FilterController());
   Get.lazyPut(
     () => ThemeController(),

@@ -465,6 +465,7 @@ class HomeView extends GetView<HomeController> {
     }
 
     Widget listCardSection() {
+      var filterController = Get.find<FilterController>();
       return Column(
         spacing: 15,
         children: [
@@ -481,6 +482,7 @@ class HomeView extends GetView<HomeController> {
                   )),
               Bounceable(
                 onTap: () {
+                  filterController.applyCategory(null, fromHomeNavigation: true);
                   Get.toNamed(RoutesName.filterscreen, arguments: account);
                 },
                 child: Text(
@@ -643,7 +645,10 @@ class HomeView extends GetView<HomeController> {
                 separatorBuilder: (_, __) => const SizedBox(width: 10),
                 itemBuilder: (context, index) {
                   final recipe = filterController.friedRecipes[index];
-                  return chefCard(recipe);
+                  return Bounceable(
+                    onTap: () => controller.navigateToDetail(recipe, account),
+                    child: chefCard(recipe),
+                  );
                 },
               ),
             );
