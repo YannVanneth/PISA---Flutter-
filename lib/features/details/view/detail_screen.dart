@@ -292,7 +292,7 @@ Widget _detailContents({
                     color: Get.theme.textTheme.titleLarge?.color,
                   )
                 : GoogleFonts.siemreap(
-                    fontSize: 20,
+                    fontSize: 18,
                     fontWeight: FontWeight.bold,
                     color: Get.theme.textTheme.titleLarge?.color,
                   ),
