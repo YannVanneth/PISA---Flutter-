@@ -1,9 +1,12 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:pisa/features/favorite_screen/model/favorite_model.dart';
 import 'package:pisa/features/home_screen/model/user_model.dart';
 import 'package:pisa/routes/app_routes.dart';
+import 'package:pisa/translations/pisa_localizations.dart';
 
 import '../../../core/constants/pisa_server.dart';
 import '../../home_screen/model/recipe_model.dart';
@@ -25,6 +28,7 @@ class FavoriteController extends GetxController {
   final RxMap<int, bool> _favorites = <int, bool>{}.obs;
   bool isLoaded = false;
   final Map<int, ValueNotifier<bool>> _favoriteNotifiers = {};
+  var hasMore = false.obs;
 
   @override
   void onInit() {
@@ -52,6 +56,11 @@ class FavoriteController extends GetxController {
           'page': 1,
           'profile_id': profileId,
         },
+        options: Options(
+          headers: {
+            HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
+          },
+        ),
       );
       if (response.statusCode == 200) {
         _favoriteNotifiers.keys.forEach(_loadFavoriteStatus);
@@ -63,8 +72,6 @@ class FavoriteController extends GetxController {
       isLoading(false);
     }
   }
-
-
   void _processFavoriteResponse(Map<String, dynamic> data) {
     _favoriteSet.clear();
     _favorites.clear();
@@ -149,13 +156,18 @@ class FavoriteController extends GetxController {
         "profile_id": profileId,
         "favorite_status": 1,
       },
+      options: Options(
+        headers: {
+          HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
+        },
+      ),
     );
     if(response.statusCode == 200 || response.statusCode == 201){
       Get.snackbar("Success", "Add to favorite!");
       favoriteList.add(FavoriteModel(
         profileId: profileId,
         recipesId: recipeId,
-        favoriteStatus: 1, recipemodel: [],
+        favoriteStatus: 1, recipemodel: RecipeModel.empty(),
         // other fields as needed
       ));
 
@@ -168,6 +180,11 @@ class FavoriteController extends GetxController {
     final response = await serverFavorite.dio.delete(
       '${serverFavorite.baseURL}/v1/favorite/remove',
       data: {"recipes_id": recipeId, "profile_id": profileId},
+      options: Options(
+        headers: {
+          HttpHeaders.authorizationHeader: 'Bearer ${PisaServer.token}',
+        },
+      ),
     );
     if(response.statusCode == 200){
       Get.snackbar("Success", "Remove from favorite!");
@@ -175,5 +192,22 @@ class FavoriteController extends GetxController {
       await loadFavorites(profileId);
     }
     return response.statusCode == 200;
+  }
+  void navigateToDetail(RecipeModel recipe, UserModel account) {
+    try {
+      Get.toNamed(RoutesName.details, arguments: {
+        'recipe': recipe.toJson(),
+        'account': account.toJson(),
+      });
+    } catch (e) {
+      print("navigate error $e");
+    }
+  }
+  String getLocalizedTitle(RecipeModel recipe) {
+    if (PISATranslations.locale == Language.english.lang) {
+      return recipe.recipesTitleEn;
+    } else {
+      return recipe.recipesTitleKm;
+    }
   }
 }

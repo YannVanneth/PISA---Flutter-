@@ -2,8 +2,10 @@ import 'dart:ui';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:pisa/core/constants/pisa_icon.dart';
 import 'package:pisa/core/constants/pisa_styles.dart';
 import 'package:pisa/core/widgets/pisa_widgets.dart';
 import 'package:pisa/features/filter_screen/controller/filter_controller.dart';
@@ -28,11 +30,15 @@ class FilterScreen extends GetView<FilterController> {
           }
           var categoryName =
               controller.getLocalizedCategory(filterController.recipes.first);
-          return Text(filterController.selectedCategoryId.value == 0
-              ? 'filter_allrecipes'.tr
-              : filterController.recipes.isNotEmpty
+          return Obx(() => Text(filterController.selectedCategoryId.value == 0
+              ? (filterController.sortRating.value == 'desc'
+                  ? 'filter_popular'.tr
+                  : 'filter_allrecipes'.tr)
+              : (filterController.recipes.isNotEmpty
                   ? categoryName
-                  : 'Category ${filterController.selectedCategoryId.value}');
+                  : 'category_label'.trParams({
+                      'id': filterController.selectedCategoryId.value.toString()
+                    }))));
         }),
       ),
       body: SafeArea(
@@ -77,15 +83,15 @@ class FilterScreen extends GetView<FilterController> {
                 SliverToBoxAdapter(
                   child: Container(
                     padding: EdgeInsets.only(top: 10),
-                    height: Get.height,
+                    height: MediaQuery.of(context).size.height * 0.8,
                     child: WaterfallFlow.builder(
                       controller: filterController.scrollController,
-                      // padding: const EdgeInsets.all(5.0),
+                      padding: const EdgeInsets.all(5.0),
                       gridDelegate:
                           SliverWaterfallFlowDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 2,
-                        crossAxisSpacing: 15.0,
-                        mainAxisSpacing: 15.0,
+                        crossAxisSpacing: 10.0,
+                        mainAxisSpacing: 10.0,
                         lastChildLayoutTypeBuilder: (index) =>
                             index == filterController.recipes.length
                                 ? LastChildLayoutType.foot
@@ -98,9 +104,7 @@ class FilterScreen extends GetView<FilterController> {
                               : SizedBox.shrink();
                         }
                         final item = filterController.recipes[index];
-                        return controller.isLoadingAll.value
-                            ? PisaWidgets.loadingListScreen()
-                            : content(item, account);
+                        return content(item, account);
                       },
                       itemCount: filterController.recipes.length +
                           (filterController.hasMore.value ? 1 : 0),
@@ -137,13 +141,18 @@ class FilterScreen extends GetView<FilterController> {
                   Radius.circular(10),
                 ),
               ),
-              child: CachedNetworkImage(
-                imageUrl: item.recipesImageUrl.first,
-                fit: BoxFit.cover,
-                placeholder: (context, url) =>
-                    PisaWidgets.loadingImagePlaceholder(),
-                errorWidget: (context, url, error) =>
-                    PisaWidgets.noImagePlaceholder(),
+              child: Bounceable(
+                scaleFactor: 0.6,
+                onTap: () {
+                  controller.navigateToDetail(item, account);
+                },
+                child: CachedNetworkImage(
+                    imageUrl: item.recipesImageUrl.first,
+                    fit: BoxFit.cover,
+                    placeholder: (context, url) =>
+                        Center(child: CircularProgressIndicator()),
+                    errorWidget: (context, url, error) =>
+                        PisaWidgets.noImagePlaceholder()),
               ),
             ),
             Positioned(
@@ -182,8 +191,8 @@ class FilterScreen extends GetView<FilterController> {
                       },
                       icon: Obx(() => SvgPicture.asset(
                             isItemFavorite.value
-                                ? 'assets/icons/favourite_fill.svg'
-                                : 'assets/icons/heart.svg',
+                                ? 'assets${PisaIcon.fillHeart}'
+                                : 'assets${PisaIcon.heartNoFill}',
                             height: 24,
                             width: 24,
                             colorFilter: ColorFilter.mode(
@@ -198,12 +207,6 @@ class FilterScreen extends GetView<FilterController> {
             ),
           ],
         ),
-        // Text(
-        //   '${'filter_duration'.tr} ${item.recipesDuration ?? ''} ${'filter_minutes'.tr}',
-        //   style: TextStyle(
-        //     color: AppColor.textSecondaryColor,
-        //   ),
-        // ),
         Text(
           title,
           style: TextStyle(

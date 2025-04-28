@@ -26,7 +26,7 @@ class HomeView extends GetView<HomeController> {
   Widget build(BuildContext context) {
     Get.find<FavoriteController>().loadFavorites(account.userProfileId ?? 0);
     Get.lazyPut(
-      () => FilterController(),
+          () => FilterController(),
     );
     Get.put(HomeController(account: account));
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
@@ -79,31 +79,31 @@ class HomeView extends GetView<HomeController> {
                                         right: 0,
                                         top: 0,
                                         child: Obx(
-                                          () => Get.find<NotificationController>()
-                                                      .countUnreadNotifications() >
-                                                  0
+                                              () => Get.find<NotificationController>()
+                                              .countUnreadNotifications() >
+                                              0
                                               ? Container(
-                                                  padding: EdgeInsets.all(
-                                                      Get.find<NotificationController>()
-                                                                  .countUnreadNotifications() >=
-                                                              10
-                                                          ? 3
-                                                          : 5),
-                                                  decoration: BoxDecoration(
-                                                    color: Colors.red,
-                                                    shape: BoxShape.circle,
-                                                  ),
-                                                  child: Text(
-                                                    Get.find<
-                                                            NotificationController>()
-                                                        .countUnreadNotifications()
-                                                        .toString(),
-                                                    style: TextStyle(
-                                                      color: Colors.white,
-                                                      fontSize: 10,
-                                                    ),
-                                                  ),
-                                                )
+                                            padding: EdgeInsets.all(
+                                                Get.find<NotificationController>()
+                                                    .countUnreadNotifications() >=
+                                                    10
+                                                    ? 3
+                                                    : 5),
+                                            decoration: BoxDecoration(
+                                              color: Colors.red,
+                                              shape: BoxShape.circle,
+                                            ),
+                                            child: Text(
+                                              Get.find<
+                                                  NotificationController>()
+                                                  .countUnreadNotifications()
+                                                  .toString(),
+                                              style: TextStyle(
+                                                color: Colors.white,
+                                                fontSize: 10,
+                                              ),
+                                            ),
+                                          )
                                               : SizedBox(),
                                         ),
                                       ),
@@ -190,7 +190,7 @@ class HomeView extends GetView<HomeController> {
               hintText: 'home_search'.tr,
               hintStyle: TextStyle(
                 color:
-                    isDarkMode ? Colors.grey[400] : AppColor.textSecondaryColor,
+                isDarkMode ? Colors.grey[400] : AppColor.textSecondaryColor,
               ),
               prefixIcon: Icon(
                 Icons.search,
@@ -269,7 +269,7 @@ class HomeView extends GetView<HomeController> {
                 width: Get.width * 0.7,
                 child: Padding(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+                  const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
                   child: Text(
                     title,
                     overflow: TextOverflow.ellipsis,
@@ -290,9 +290,9 @@ class HomeView extends GetView<HomeController> {
 
     Widget listCard(
         {required String imageURL,
-        required String title,
-        required String duration,
-        required RecipeModel recipe}) {
+          required String title,
+          required String duration,
+          required RecipeModel recipe}) {
       return Bounceable(
         onTap: () => controller.navigateToDetail(recipe, account),
         child: Container(
@@ -459,15 +459,15 @@ class HomeView extends GetView<HomeController> {
               },
               children: List<Widget>.generate(
                 filterController.grillRecipes.length,
-                (index) {
+                    (index) {
                   final recipe = filterController.grillRecipes[index];
                   final title = controller.getLocalizedTitle(recipe);
                   return controller.isCarouselLoading.value
                       ? PisaWidgets.loadingCarouselCard()
                       : carouselFoodCard(
-                          imageURL: recipe.recipesImageUrl.first,
-                          title: title,
-                        );
+                    imageURL: recipe.recipesImageUrl.first,
+                    title: title,
+                  );
                 },
               ),
             );
@@ -583,7 +583,7 @@ class HomeView extends GetView<HomeController> {
               ),
               const SizedBox(height: 15),
               Obx(
-                () => SizedBox(
+                    () => SizedBox(
                   height: 200,
                   child: ListView.separated(
                       itemCount: filterController.friedRecipes.length,
@@ -595,14 +595,14 @@ class HomeView extends GetView<HomeController> {
                         return controller.isLoadingFried.value
                             ? PisaWidgets.loadingListScreen()
                             : Bounceable(
-                                onTap: () =>
-                                    controller.navigateToDetail(item, account),
-                                child: listCard(
-                                    recipe: item,
-                                    title: nameRecipe,
-                                    duration: item.recipesDuration,
-                                    imageURL: item.recipesImageUrl.first),
-                              );
+                          onTap: () =>
+                              controller.navigateToDetail(item, account),
+                          child: listCard(
+                              recipe: item,
+                              title: nameRecipe,
+                              duration: item.recipesDuration,
+                              imageURL: item.recipesImageUrl.first),
+                        );
                       }),
                 ),
               ),
@@ -765,8 +765,8 @@ class HomeView extends GetView<HomeController> {
               status: controller.isLoading.value
                   ? EnhancedStatus.loading
                   : controller.isLoadingMore.value
-                      ? EnhancedStatus.loading
-                      : EnhancedStatus.loaded,
+                  ? EnhancedStatus.loading
+                  : EnhancedStatus.loaded,
             ),
             builder: (items, physics, reverse, shrinkWrap) {
               return NotificationListener<ScrollNotification>(
@@ -788,7 +788,7 @@ class HomeView extends GetView<HomeController> {
                   height: Get.height,
                   child: ListView.builder(
                     itemCount:
-                        items.length + (controller.hasMore.value ? 1 : 0),
+                    items.length + (controller.hasMore.value ? 1 : 0),
                     physics: AlwaysScrollableScrollPhysics(),
                     addAutomaticKeepAlives: false,
                     addRepaintBoundaries: false,
@@ -807,9 +807,9 @@ class HomeView extends GetView<HomeController> {
                       return controller.isLoadingRecipes.value
                           ? PisaWidgets.loadingAllRecipesList()
                           : Padding(
-                              padding: EdgeInsets.symmetric(vertical: 8),
-                              child: listCardItem(items[index]),
-                            );
+                        padding: EdgeInsets.symmetric(vertical: 8),
+                        child: listCardItem(items[index]),
+                      );
                     },
                   ),
                 ),
@@ -839,7 +839,7 @@ class HomeView extends GetView<HomeController> {
           onTap: () => controller.navigateToDetail(item, account),
           heroTag: "heroTag_$recipeId",
           imageUrl:
-              item.recipesImageUrl.isNotEmpty ? item.recipesImageUrl.first : '',
+          item.recipesImageUrl.isNotEmpty ? item.recipesImageUrl.first : '',
           name: recipestitle,
           duration: 11,
           rating: 4.5,
