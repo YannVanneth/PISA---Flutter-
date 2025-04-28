@@ -27,7 +27,11 @@ class NotificationController extends GetxController {
 
   void fetchNotifications() {
     if (PusherService.channelName == 'pisa-users') {
-      if (PusherService.data == null) return;
+      if (PusherService.data == null ||
+          PusherService.data.isEmpty ||
+          PusherService.data['title'] == 'null') {
+        return;
+      }
 
       final decode = jsonDecode(PusherService.data);
       final notification = NotificationModel(
@@ -38,6 +42,9 @@ class NotificationController extends GetxController {
         isRead: decode['un_read'].toString() == "true" ? true : false,
         type: NotificationType.announcement,
       );
+      if (decode['title'] == 'null') {
+        return;
+      }
       notifications.add(notification);
       update();
     }
