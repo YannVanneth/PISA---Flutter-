@@ -30,15 +30,20 @@ class FilterScreen extends GetView<FilterController> {
           }
           var categoryName =
               controller.getLocalizedCategory(filterController.recipes.first);
-          return Obx(() => Text(filterController.selectedCategoryId.value == 0
-              ? (filterController.sortRating.value == 'desc'
-                  ? 'filter_popular'.tr
-                  : 'filter_allrecipes'.tr)
-              : (filterController.recipes.isNotEmpty
-                  ? categoryName
-                  : 'category_label'.trParams({
-                      'id': filterController.selectedCategoryId.value.toString()
-                    }))));
+          return Obx(() => Text(
+                filterController.selectedCategoryId.value == 0
+                    ? (filterController.sortRating.value == 'desc'
+                        ? 'filter_popular'.tr
+                        : 'filter_allrecipes'.tr)
+                    : (filterController.recipes.isNotEmpty
+                        ? categoryName
+                        : 'category_label'.trParams(
+                            {
+                              'id': filterController.selectedCategoryId.value
+                                  .toString()
+                            },
+                          )),
+              ));
         }),
       ),
       body: SafeArea(
