@@ -219,16 +219,18 @@ class FilterController extends GetxController {
 
     resetPagination();
     selectedCategoryId.value = categoryId ?? 0;
-    if (fromHomeNavigation) {
+    if (fromHomeNavigation == true) {
       sortRating.value = 'desc';
       print('Force-set global sort to descending');
+    }else{
+      sortRating.value = '';
     }
     fetchRecipes(
       page: 1,
       useControllerSort: true,
     );
 
-    print('Applied ${fromHomeNavigation ? 'sorted ' : ''}category filter: ${selectedCategoryId.value}');
+    print('Applied++++++++++++++++ ${fromHomeNavigation ? 'sorted ' : ''}category filter: ${selectedCategoryId.value}');
   }
   void loadMore() {
     if (hasMore.value && !isLoading.value && !_isRequestInProgress) {
