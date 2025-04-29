@@ -35,10 +35,10 @@ class FilterScreen extends GetView<FilterController> {
           ),
           child: Obx(() {
             // Show loading indicator when first loading
-            if (filterController.isLoading.value &&
-                filterController.recipes.isEmpty) {
-              return PisaWidgets.loadingImagePlaceholder();
-            }
+            // if (filterController.isLoading.value &&
+            //     filterController.recipes.isEmpty) {
+            //   return PisaWidgets.loadingImagePlaceholder();
+            // }
 
             if (filterController.hasError.value == true &&
                 filterController.recipes.isEmpty) {
@@ -46,8 +46,10 @@ class FilterScreen extends GetView<FilterController> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(filterController.errorMessage.value ??
-                        'Failed to load recipes'),
+                    Text(
+                      filterController.errorMessage.value ??
+                          'Failed to load recipes',
+                    ),
                     SizedBox(height: 16),
                     ElevatedButton(
                       onPressed: () => filterController.fetchRecipes(page: 1),

@@ -2,7 +2,6 @@
 pubspec.lock
 ./lib/main.dart
 .\lib\main.dart
-.vscode/
 .idea/
 *.env
 
@@ -51,3 +50,5 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+config.bat
+node_modules
