@@ -507,15 +507,18 @@ class HomeView extends GetView<HomeController> {
                 decoration: const BoxDecoration(
                   borderRadius: BorderRadius.all(Radius.circular(12)),
                 ),
-                child: CachedNetworkImage(
-                  imageUrl: item.recipesImageUrl.first,
-                  height: Get.height * 0.2,
-                  width: Get.width * 0.3,
-                  fit: BoxFit.cover,
-                  placeholder: (context, url) =>
-                      PisaWidgets.loadingImagePlaceholder(),
-                  errorWidget: (context, url, error) =>
-                      PisaWidgets.noImagePlaceholder(),
+                child: Bounceable(
+                  onTap: ()=> controller.navigateToDetail(item, account),
+                  child: CachedNetworkImage(
+                    imageUrl: item.recipesImageUrl.first,
+                    height: Get.height * 0.2,
+                    width: Get.width * 0.3,
+                    fit: BoxFit.cover,
+                    placeholder: (context, url) =>
+                        PisaWidgets.loadingImagePlaceholder(),
+                    errorWidget: (context, url, error) =>
+                        PisaWidgets.noImagePlaceholder(),
+                  ),
                 ),
               ),
             ),
@@ -559,7 +562,7 @@ class HomeView extends GetView<HomeController> {
                       )),
                   Bounceable(
                     onTap: () {
-                      filterController.sortRating.value = 'desc';
+                      filterController.applyCategory(0,fromHomeNavigation: false);
                       Get.toNamed(RoutesName.filterscreen, arguments: {
                         'account': account,
                         'title': "home_popular_recipe".tr,
