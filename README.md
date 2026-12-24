@@ -5,28 +5,25 @@
 <h1 align="center">PISA — Recipe &amp; Cooking App</h1>
 
 <p align="center">
-  A cross-platform Flutter recipe discovery and cooking companion app with Khmer &amp; English localization, smart filtering, community engagement, real-time notifications, and a Gemini-powered AI chat assistant.
+  A cross-platform Flutter recipe discovery and cooking companion app built with Clean Architecture, Material 3 light &amp; dark themes, Khmer &amp; English localization, smart search &amp; filtering, community comments, real-time notifications, and a Gemini-powered AI Chef.
 </p>
 
 ---
 
 ## Features
 
-- **Recipe Discovery**: Browse popular recipes, Khmer cuisine, and categorized dishes (Soup, Fried, Dessert, and more) with shimmer loading states.
-- **Recipe Details & Cooking Steps**: View full ingredient lists, preparation duration, step-by-step cooking instructions, and user ratings.
-- **Smart Search & Filters**: Search recipes and filter results by categories and ingredients.
-- **Favorites**: Bookmark and manage your favorite recipes.
-- **Community Interaction**: Rate recipes, post comments, reply in nested threads, and like comments.
-- **AI Cooking Assistant**: Built-in chat powered by Google Gemini (`google_generative_ai`) for cooking tips and recipe help.
+- **Recipe Discovery**: Browse popular recipes, Khmer cuisine, and categorized dishes (Soup, Stir-Fry, Grill, Bakery, and more) with pull-to-refresh, pagination, and shimmer loading states.
+- **Recipe Details & Cooking Steps**: Collapsible hero header, full ingredient checklist, step-by-step cooking instructions (with Khmer numeral support), star ratings, and nested comments with likes & replies.
+- **Smart Search & Filters**: Debounced search across recipes, categories, and multi-select ingredients.
+- **Favorites**: Optimistic bookmarking and dedicated saved recipes tab with pull-to-refresh.
+- **PISA AI Chef**: Built-in cooking assistant powered by Google Gemini (`google_generative_ai`) with quick prompt chips and full dark-mode support.
 - **Authentication & Profile**:
-  - Email/password sign-up and sign-in with OTP verification
-  - Google Sign-In and Facebook Login
-  - Profile information and password management
-  - Secure token storage via `flutter_secure_storage`
-- **Real-Time & Push Notifications**: Live updates for comments, replies, and likes powered by Pusher Channels, Firebase Cloud Messaging (FCM), and local notifications.
-- **Bilingual Support**: Seamless switching between **English (`en`)** and **Khmer (`km`)**.
-- **Light & Dark Mode**: Dynamic theme switching managed via GetX.
-- **Connectivity & Deep Linking**: Automatic offline detection with a fallback screen and deep-link routing via `app_links`.
+  - Email/password sign-up and sign-in with OTP verification & password reset
+  - Google Sign-In (`google_sign_in` v7) and Facebook Login
+  - Profile & avatar editing with secure token storage (`flutter_secure_storage`)
+- **Real-Time & Push Notifications**: Live comment, reply, and like notifications via Pusher Channels, Firebase Cloud Messaging (FCM), and local notifications.
+- **Bilingual Support & Theming**: Instant switching between **English (`en`)** and **Khmer (`km`)** (with automatic Poppins / Kantumruy Pro typography) and persisted **Light / Dark** Material 3 themes.
+- **Connectivity & Deep Linking**: Offline detection with retry UI and deep-link routing via `app_links`.
 
 ---
 
@@ -34,55 +31,52 @@
 
 | Layer | Technology |
 | --- | --- |
-| **Framework** | Flutter (Dart SDK `^3.6.0`) |
+| **Framework** | Flutter `>=3.47.0` (Dart SDK `^3.13.0`) |
+| **Architecture** | Feature-First Clean Architecture (`data` / `domain` / `presentation`) |
 | **State Management & Routing** | [GetX](https://pub.dev/packages/get) |
-| **Networking** | [Dio](https://pub.dev/packages/dio) + `flutter_secure_storage` |
+| **Networking & Storage** | [Dio](https://pub.dev/packages/dio) + `flutter_secure_storage` |
 | **AI Assistant** | [Google Generative AI (Gemini)](https://pub.dev/packages/google_generative_ai) |
-| **Real-Time Events** | [Pusher Channels](https://pub.dev/packages/pusher_channels_flutter) |
-| **Push & Local Notifications** | Firebase Core, Firebase Messaging, `flutter_local_notifications` |
-| **Social Auth** | `google_sign_in`, `flutter_facebook_auth` |
-| **Serialization** | `json_annotation`, `json_serializable`, `build_runner` |
+| **Real-Time & Notifications** | Pusher Channels, Firebase Messaging, `flutter_local_notifications` |
+| **Assets & Codegen** | `lazy_asset_generator` (`^1.9.0`), `flutter_launcher_icons`, `json_serializable` |
 
 ---
 
-## Project Structure
+## Project Structure (Clean Architecture)
 
 ```text
 lib/
-├── main.dart                     # App entry point, initialization, connectivity & deep links
-├── controller/                   # Global controllers (AI chat, theme)
+├── main.dart                         # App entry point, DI bootstrap, and Material 3 theme wiring
 ├── core/
-│   ├── constants/                # API client (PisaServer), icons, styles, light/dark themes
-│   ├── models/                   # Shared models (category, step)
-│   ├── service/                  # Firebase Messaging service
-│   ├── utils/                    # Asset paths, formatting helpers, local notifications
-│   └── widgets/                  # Shared UI widgets and shimmer loaders
-├── data/                         # Static category and search data
-├── features/
-│   ├── Splash Screen/            # Splash screen
-│   ├── boarding_screen/          # Onboarding flow
-│   ├── welcome_user/             # Welcome splash screen
-│   ├── authentication/           # Login, register, OTP, verify, settings, profile & password
-│   ├── bottom_nav/               # Main bottom navigation shell
-│   ├── home_screen/              # Home feed, popular & categorized recipes
-│   ├── search_screen/            # Recipe search
-│   ├── filter_screen/            # Multi-criteria recipe filtering
-│   ├── details/                  # Recipe details, ratings, and nested comments
-│   ├── favorite_screen/          # Saved favorite recipes
-│   ├── chat/                     # Gemini AI chat screen
-│   └── notification/             # Notification feed and Pusher integration
-├── routes/                       # Route names and GetPage definitions
-├── translations/                 # English & Khmer translation loader (PISATranslations)
-└── widgets/                      # Reusable app components
+│   ├── config/                       # AppEnv (.env loader)
+│   ├── controllers/                  # AppController (connectivity & deep links)
+│   ├── error/                        # Typed Exceptions & Failures
+│   ├── network/                      # Singleton ApiClient (Dio + auth interceptor)
+│   ├── routes/                       # AppRoutes & AppPages
+│   ├── services/                     # FirebaseMessaging, LocalNotification, Pusher services
+│   ├── storage/                      # SecureStorageService
+│   ├── theme/                        # AppColors, AppTheme (M3 light/dark), ThemeController
+│   ├── translations/                 # AppTranslations (English & Khmer)
+│   ├── utils/                        # AppAssets, FormatUtils, Validators
+│   └── widgets/                      # AppButton, AppTextField, RecipeCard, StateViews
+└── features/
+    ├── auth/                         # data / domain / presentation (login, register, OTP, profile)
+    ├── chat/                         # domain / presentation (Gemini AI Chef)
+    ├── favorites/                    # data / domain / presentation
+    ├── navigation/                   # Material 3 bottom NavigationBar shell
+    ├── notifications/                # data / domain / presentation
+    ├── onboarding/                   # presentation
+    ├── recipes/                      # data / domain / presentation (home, filter, search, detail)
+    ├── settings/                     # presentation (theme, language, profile, logout)
+    └── splash/                       # presentation (splash & welcome screens)
 ```
 
 ---
 
 ## Prerequisites
 
-- [Flutter SDK](https://docs.flutter.dev/get-started/install) (with Dart `^3.6.0`)
-- Android Studio / Xcode for running on Android or iOS
-- A Firebase project configured for Android (`android/app/google-services.json`) and iOS (`GoogleService-Info.plist`)
+- [Flutter SDK](https://docs.flutter.dev/get-started/install) `>=3.47.0` (Dart `^3.13.0`)
+- Android Studio / Xcode for Android or iOS builds
+- Firebase config files for Android (`android/app/google-services.json`) and iOS (`GoogleService-Info.plist`)
 
 ---
 
@@ -97,7 +91,7 @@ cd PISA---Flutter-
 
 ### 2. Configure environment variables
 
-Create a `.env` file in the project root (loaded via `flutter_dotenv` on startup):
+Create a `.env` file in the project root (and list `- .env` under `flutter.assets` in `pubspec.yaml` locally if bundling it — `.env` is ignored by Git):
 
 ```env
 API_URL=https://your-api-base-url/api
@@ -105,26 +99,21 @@ GOOGLE_CLIENT=your_google_android_client_id
 SERVER_CLIENT=your_google_server_client_id
 PUSHER_API_KEY=your_pusher_api_key
 PUSHER_CLUSTER=ap1
+GEMINI_API_KEY=your_gemini_api_key
 ```
 
-> **Note:** Also configure your Gemini API key in `lib/controller/chat_controller.dart` (or load it from `.env`) before using the AI chat feature.
-
-### 3. Install dependencies
+### 3. Install dependencies & run
 
 ```bash
 flutter pub get
-```
-
-### 4. Generate code (if modifying JSON models)
-
-```bash
-dart run build_runner build --delete-conflicting-outputs
-```
-
-### 5. Run the app
-
-```bash
 flutter run
+```
+
+### 4. Verify & test
+
+```bash
+flutter analyze
+flutter test
 ```
 
 ---
@@ -141,14 +130,3 @@ flutter build appbundle --release
 # iOS
 flutter build ios --release
 ```
-
----
-
-## Localization
-
-Translations are organized per feature and aggregated in `lib/translations/pisa_localizations.dart` (`PISATranslations`), supporting:
-
-- **English** (`en`)
-- **Khmer** (`km`)
-
-Users can switch languages at runtime from the app settings.

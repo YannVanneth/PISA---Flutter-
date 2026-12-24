@@ -1,30 +1,42 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pisa/main.dart';
+import 'package:pisa/core/utils/format_utils.dart';
+import 'package:pisa/core/utils/validators.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    // await tester.pumpWidget(PISAapp());
-    await tester.pumpWidget(PISAapp());
+  group('FormatUtils', () {
+    test('converts single and multi-digit numbers including 10 to Khmer', () {
+      expect(FormatUtils.toKhmerDigits(0), '០');
+      expect(FormatUtils.toKhmerDigits(7), '៧');
+      expect(FormatUtils.toKhmerDigits(10), '១០');
+      expect(FormatUtils.toKhmerDigits(25), '២៥');
+    });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    test('formats large counts compactly', () {
+      expect(FormatUtils.formatCount(950), '950');
+      expect(FormatUtils.formatCount(1500), '1.5K');
+      expect(FormatUtils.formatCount(2000000), '2M');
+    });
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  group('Validators', () {
+    test('validates email addresses', () {
+      expect(Validators.email(''), isNotNull);
+      expect(Validators.email('invalid-email'), isNotNull);
+      expect(Validators.email('chef@pisa.app'), isNull);
+    });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    test('validates names properly', () {
+      expect(Validators.name('', fieldName: 'First name'), isNotNull);
+      expect(Validators.name('1234', fieldName: 'First name'), isNotNull);
+      expect(Validators.name('A', fieldName: 'First name'), isNotNull);
+      expect(Validators.name('Sokha', fieldName: 'First name'), isNull);
+    });
+
+    test('validates passwords and confirmation', () {
+      expect(Validators.password('123'), isNotNull);
+      expect(Validators.password('secret123'), isNull);
+      expect(Validators.confirmPassword('other', 'secret123'), isNotNull);
+      expect(Validators.confirmPassword('secret123', 'secret123'), isNull);
+    });
   });
 }
