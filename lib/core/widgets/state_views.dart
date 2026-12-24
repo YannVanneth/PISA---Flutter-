@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -53,6 +55,20 @@ class AppNetworkImage extends StatelessWidget {
             size: 28,
           ),
         ),
+      );
+    } else if (cleanUrl.startsWith('assets/')) {
+      child = Image.asset(
+        cleanUrl,
+        width: width,
+        height: height,
+        fit: fit,
+      );
+    } else if (cleanUrl.startsWith('file://')) {
+      child = Image.file(
+        File(cleanUrl.substring(7)),
+        width: width,
+        height: height,
+        fit: fit,
       );
     } else {
       child = CachedNetworkImage(
