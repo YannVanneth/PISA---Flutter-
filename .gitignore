@@ -4,6 +4,7 @@ pubspec.lock
 .\lib\main.dart
 .idea/
 *.env
+!.env.example
 
 # Miscellaneous
 *.class
