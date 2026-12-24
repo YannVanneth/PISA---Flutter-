@@ -93,8 +93,15 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<UserEntity> verifyOtp({
     required String email,
     required String otpCode,
-  }) =>
-      _remote.verifyOtp(email: email, otpCode: otpCode);
+  }) async {
+    final result = await _remote.verifyOtp(email: email, otpCode: otpCode);
+    await saveSession(
+      user: result.user,
+      token: result.token,
+      provider: 'email',
+    );
+    return result.user;
+  }
 
   @override
   Future<bool> cancelRegistration(String email) =>
@@ -110,7 +117,6 @@ class AuthRepositoryImpl implements AuthRepository {
     String? imageFileName,
   }) async {
     final updated = await _remote.updateProfile(
-      profileId: profileId,
       firstName: firstName,
       lastName: lastName,
       password: password,
@@ -151,6 +157,7 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<void> logout() async {
+    await _remote.logout();
     await _remote.signOutSocialProviders();
     await _api.clearToken();
     await _storage.clearSession();

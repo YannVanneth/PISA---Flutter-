@@ -42,10 +42,15 @@ class NotificationController extends GetxController {
     }
   }
 
-  void markAllAsRead() {
+  Future<void> markAllAsRead() async {
     notifications.assignAll(
       notifications.map((n) => n.copyWith(isRead: true)).toList(),
     );
+    try {
+      await repository.markAllAsRead();
+    } catch (e) {
+      debugPrint('NotificationController markAllAsRead error: $e');
+    }
   }
 
   void _handlePusherEvent(PusherEventPayload event) {

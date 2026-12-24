@@ -5,11 +5,13 @@ import 'package:pisa/core/utils/app_assets.dart';
 import 'package:pisa/core/widgets/app_button.dart';
 
 class _OnboardingSlide {
+  final String badge;
   final String title;
   final String subtitle;
   final String image;
 
   const _OnboardingSlide({
+    required this.badge,
     required this.title,
     required this.subtitle,
     required this.image,
@@ -29,21 +31,24 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
   static const _slides = [
     _OnboardingSlide(
-      title: 'Discover Authentic Recipes',
+      badge: 'CURATED RECIPES',
+      title: 'Discover Authentic\nKhmer & World Cuisine',
       subtitle:
-          'Explore curated Khmer classics and healthy everyday dishes with clear step-by-step instructions.',
+          'Step-by-step recipes with interactive ingredient checklists, cook times, and bilingual Khmer & English support.',
       image: AppAssets.boardingDiscover,
     ),
     _OnboardingSlide(
-      title: 'Cook Together & Share',
+      badge: 'COMMUNITY',
+      title: 'Cook Together &\nShare Your Tips',
       subtitle:
-          'Rate dishes, exchange tips in nested comments, and save your favorite recipes in one place.',
+          'Rate dishes, bookmark favorites, and connect with home chefs through real-time comments and replies.',
       image: AppAssets.boardingConnect,
     ),
     _OnboardingSlide(
-      title: 'Smart Filters & AI Chef',
+      badge: 'AI CHEF',
+      title: 'Smart Filters &\nPersonal AI Chef',
       subtitle:
-          'Search by ingredients or category and chat with our built-in AI Chef whenever you need inspiration.',
+          'Search by ingredients in your kitchen or ask PISA AI Chef for quick meal ideas and substitutions.',
       image: AppAssets.logo,
     ),
   ];
@@ -66,11 +71,38 @@ class _OnboardingPageState extends State<OnboardingPage> {
       body: SafeArea(
         child: Column(
           children: [
-            Align(
-              alignment: Alignment.centerRight,
-              child: TextButton(
-                onPressed: _finish,
-                child: const Text('Skip'),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 8, 12, 0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(10),
+                        child: Image.asset(
+                          AppAssets.logo,
+                          width: 32,
+                          height: 32,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        'PISA',
+                        style: textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 1.5,
+                          color: scheme.primary,
+                        ),
+                      ),
+                    ],
+                  ),
+                  TextButton(
+                    onPressed: _finish,
+                    child: const Text('Skip'),
+                  ),
+                ],
               ),
             ),
             Expanded(
@@ -86,8 +118,13 @@ class _OnboardingPageState extends State<OnboardingPage> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Container(
-                          height: 240,
-                          alignment: Alignment.center,
+                          width: 260,
+                          height: 260,
+                          padding: const EdgeInsets.all(22),
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: scheme.primaryContainer.withValues(alpha: 0.6),
+                          ),
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(28),
                             child: Image.asset(
@@ -96,12 +133,33 @@ class _OnboardingPageState extends State<OnboardingPage> {
                             ),
                           ),
                         ),
-                        const SizedBox(height: 36),
+                        const SizedBox(height: 32),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 5,
+                          ),
+                          decoration: BoxDecoration(
+                            color: scheme.primaryContainer,
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Text(
+                            slide.badge,
+                            style: textTheme.labelSmall?.copyWith(
+                              color: scheme.primary,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 0.8,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 14),
                         Text(
                           slide.title,
                           textAlign: TextAlign.center,
                           style: textTheme.headlineSmall?.copyWith(
-                            fontWeight: FontWeight.w700,
+                            fontWeight: FontWeight.w800,
+                            height: 1.2,
+                            letterSpacing: -0.3,
                           ),
                         ),
                         const SizedBox(height: 12),
@@ -110,7 +168,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                           textAlign: TextAlign.center,
                           style: textTheme.bodyMedium?.copyWith(
                             color: scheme.onSurfaceVariant,
-                            height: 1.5,
+                            height: 1.55,
                           ),
                         ),
                       ],
@@ -126,7 +184,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 return AnimatedContainer(
                   duration: const Duration(milliseconds: 250),
                   margin: const EdgeInsets.symmetric(horizontal: 4),
-                  width: active ? 24 : 8,
+                  width: active ? 28 : 8,
                   height: 8,
                   decoration: BoxDecoration(
                     color: active ? scheme.primary : scheme.outline,
@@ -139,6 +197,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
               padding: const EdgeInsets.fromLTRB(24, 24, 24, 28),
               child: AppButton(
                 label: isLast ? 'Get Started' : 'Continue',
+                icon: isLast ? Icons.arrow_forward_rounded : null,
                 onPressed: () {
                   if (isLast) {
                     _finish();

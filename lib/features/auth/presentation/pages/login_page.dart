@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:pisa/core/routes/app_routes.dart';
+import 'package:pisa/core/theme/app_colors.dart';
 import 'package:pisa/core/utils/app_assets.dart';
 import 'package:pisa/core/widgets/app_button.dart';
 import 'package:pisa/core/widgets/app_text_field.dart';
@@ -22,81 +23,112 @@ class LoginPage extends GetView<AuthController> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const SizedBox(height: 16),
+              const SizedBox(height: 12),
               Center(
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(24),
-                  child: Image.asset(
-                    AppAssets.logo,
-                    width: 96,
-                    height: 96,
-                    fit: BoxFit.cover,
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(22),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.12),
+                        blurRadius: 20,
+                        offset: const Offset(0, 8),
+                      ),
+                    ],
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(22),
+                    child: Image.asset(
+                      AppAssets.logo,
+                      width: 80,
+                      height: 80,
+                      fit: BoxFit.cover,
+                    ),
                   ),
                 ),
               ),
               const SizedBox(height: 24),
               Text(
-                'Welcome Back',
+                'Sign in to PISA',
                 textAlign: TextAlign.center,
                 style: textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -0.4,
                 ),
               ),
               const SizedBox(height: 6),
               Text(
-                'Sign in to explore Khmer & world recipes',
+                'Discover authentic recipes, save favorites, and cook with AI.',
                 textAlign: TextAlign.center,
                 style: textTheme.bodyMedium?.copyWith(
                   color: scheme.onSurfaceVariant,
                 ),
               ),
-              const SizedBox(height: 32),
-              Obx(
-                () => AppTextField(
-                  controller: controller.loginEmailCtrl,
-                  label: 'Email',
-                  hint: 'you@example.com',
-                  prefixIcon: Icons.email_outlined,
-                  keyboardType: TextInputType.emailAddress,
-                  errorText: controller.loginEmailError.value,
-                ),
-              ),
-              const SizedBox(height: 16),
-              Obx(
-                () => AppTextField(
-                  controller: controller.loginPasswordCtrl,
-                  label: 'Password',
-                  hint: 'Enter your password',
-                  prefixIcon: Icons.lock_outline_rounded,
-                  isPassword: true,
-                  textInputAction: TextInputAction.done,
-                  errorText: controller.loginPasswordError.value,
-                  onSubmitted: (_) => controller.loginWithEmail(),
-                ),
-              ),
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton(
-                  onPressed: () => Get.toNamed(AppRoutes.verifyEmail),
-                  child: const Text('Forgot password?'),
-                ),
-              ),
-              const SizedBox(height: 8),
-              Obx(
-                () => AppButton(
-                  label: 'Sign In',
-                  isLoading: controller.isLoading.value,
-                  onPressed: controller.loginWithEmail,
-                ),
-              ),
               const SizedBox(height: 28),
+
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Obx(
+                        () => AppTextField(
+                          controller: controller.loginEmailCtrl,
+                          label: 'Email',
+                          hint: 'chef@pisa.app',
+                          prefixIcon: Icons.email_outlined,
+                          keyboardType: TextInputType.emailAddress,
+                          errorText: controller.loginEmailError.value,
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+                      Obx(
+                        () => AppTextField(
+                          controller: controller.loginPasswordCtrl,
+                          label: 'Password',
+                          hint: 'Enter your password',
+                          prefixIcon: Icons.lock_outline_rounded,
+                          isPassword: true,
+                          textInputAction: TextInputAction.done,
+                          errorText: controller.loginPasswordError.value,
+                          onSubmitted: (_) => controller.loginWithEmail(),
+                        ),
+                      ),
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: TextButton(
+                          onPressed: () => Get.toNamed(AppRoutes.verifyEmail),
+                          child: const Text(
+                            'Forgot password?',
+                            style: TextStyle(
+                              color: AppColors.accentAmber,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Obx(
+                        () => AppButton(
+                          label: 'Sign In',
+                          isLoading: controller.isLoading.value,
+                          onPressed: controller.loginWithEmail,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 22),
               Row(
                 children: [
                   Expanded(child: Divider(color: scheme.outline)),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 12),
                     child: Text(
-                      'Continue with',
+                      'Or continue with',
                       style: textTheme.bodySmall?.copyWith(
                         color: scheme.onSurfaceVariant,
                       ),
@@ -105,7 +137,7 @@ class LoginPage extends GetView<AuthController> {
                   Expanded(child: Divider(color: scheme.outline)),
                 ],
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 16),
               Row(
                 children: [
                   Expanded(
@@ -113,27 +145,27 @@ class LoginPage extends GetView<AuthController> {
                       onPressed: controller.loginWithGoogle,
                       icon: SvgPicture.asset(
                         AppAssets.googleIcon,
-                        width: 22,
-                        height: 22,
+                        width: 20,
+                        height: 20,
                       ),
                       label: const Text('Google'),
                     ),
                   ),
-                  const SizedBox(width: 14),
+                  const SizedBox(width: 12),
                   Expanded(
                     child: OutlinedButton.icon(
                       onPressed: controller.loginWithFacebook,
                       icon: SvgPicture.asset(
                         AppAssets.facebookIcon,
-                        width: 22,
-                        height: 22,
+                        width: 20,
+                        height: 20,
                       ),
                       label: const Text('Facebook'),
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 28),
+              const SizedBox(height: 26),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -145,11 +177,11 @@ class LoginPage extends GetView<AuthController> {
                   ),
                   GestureDetector(
                     onTap: () => Get.toNamed(AppRoutes.register),
-                    child: Text(
+                    child: const Text(
                       'Sign Up',
-                      style: textTheme.bodyMedium?.copyWith(
-                        color: scheme.primary,
-                        fontWeight: FontWeight.w600,
+                      style: TextStyle(
+                        color: AppColors.accentAmber,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                   ),

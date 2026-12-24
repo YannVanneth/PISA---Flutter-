@@ -30,12 +30,28 @@ class AppNetworkImage extends StatelessWidget {
       child = Container(
         width: width,
         height: height,
-        color: scheme.surfaceContainerHighest,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              scheme.primaryContainer.withValues(alpha: 0.75),
+              scheme.surfaceContainerHighest,
+            ],
+          ),
+        ),
         alignment: Alignment.center,
-        child: Icon(
-          Icons.restaurant_menu_rounded,
-          color: scheme.onSurfaceVariant,
-          size: 32,
+        child: Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: scheme.surface.withValues(alpha: 0.7),
+            shape: BoxShape.circle,
+          ),
+          child: Icon(
+            Icons.restaurant_menu_rounded,
+            color: scheme.primary,
+            size: 28,
+          ),
         ),
       );
     } else {
@@ -102,7 +118,7 @@ class EmptyStateView extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: scheme.primaryContainer.withValues(alpha: 0.6),
+                color: scheme.primaryContainer.withValues(alpha: 0.65),
                 shape: BoxShape.circle,
               ),
               child: Icon(icon, size: 42, color: scheme.primary),
@@ -112,7 +128,7 @@ class EmptyStateView extends StatelessWidget {
               title,
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w700,
                   ),
             ),
             if (subtitle != null && subtitle!.isNotEmpty) ...[
@@ -169,12 +185,12 @@ class RecipeShimmerGrid extends StatelessWidget {
     return GridView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
         mainAxisSpacing: 14,
         crossAxisSpacing: 14,
-        childAspectRatio: 0.78,
+        childAspectRatio: 0.74,
       ),
       itemCount: itemCount,
       itemBuilder: (context, _) => Shimmer.fromColors(
@@ -183,7 +199,7 @@ class RecipeShimmerGrid extends StatelessWidget {
         child: Container(
           decoration: BoxDecoration(
             color: scheme.surfaceContainerHighest,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(20),
           ),
         ),
       ),

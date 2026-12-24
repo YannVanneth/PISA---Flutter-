@@ -232,13 +232,6 @@ class AuthController extends GetxController {
     isLoading.value = true;
     try {
       final user = await repository.verifyOtp(email: email, otpCode: code);
-      if (token != null && token.isNotEmpty) {
-        await repository.saveSession(
-          user: user,
-          token: token,
-          provider: 'email',
-        );
-      }
       setCurrentUser(user);
       otpCtrl.clear();
 

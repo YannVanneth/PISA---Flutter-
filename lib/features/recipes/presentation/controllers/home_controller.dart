@@ -19,6 +19,25 @@ class HomeController extends GetxController {
   final RxBool isLoadingMore = false.obs;
   final RxBool hasMore = true.obs;
   final RxString errorMessage = ''.obs;
+  final RxInt activeQuickFilter = 0.obs; // 0=All, 1=Quick<=25m, 2=Soup, 3=Stir-Fry, 4=Grill
+
+  List<RecipeEntity> get filteredRecipes {
+    switch (activeQuickFilter.value) {
+      case 1:
+        return recipes.where((r) {
+          final mins = int.tryParse(r.duration.replaceAll(RegExp(r'[^0-9]'), '')) ?? 99;
+          return mins <= 25;
+        }).toList();
+      case 2:
+        return recipes.where((r) => r.category.id == 1).toList();
+      case 3:
+        return recipes.where((r) => r.category.id == 2).toList();
+      case 4:
+        return recipes.where((r) => r.category.id == 3).toList();
+      default:
+        return recipes;
+    }
+  }
 
   int _currentPage = 1;
   static const int _perPage = 10;

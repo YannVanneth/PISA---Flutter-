@@ -1,42 +1,89 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:pisa/core/theme/app_colors.dart';
 import 'package:pisa/features/chat/presentation/controllers/chat_controller.dart';
+
+class _PromptSuggestion {
+  final IconData icon;
+  final String text;
+
+  const _PromptSuggestion(this.icon, this.text);
+}
 
 class ChatPage extends StatelessWidget {
   const ChatPage({super.key});
 
   static const _quickPrompts = [
-    'How do I make Fish Amok?',
-    'Quick 15-minute Khmer dinner ideas',
-    'Substitute for lemongrass in soup?',
+    _PromptSuggestion(
+      Icons.ramen_dining_rounded,
+      'How do I make authentic Fish Amok?',
+    ),
+    _PromptSuggestion(
+      Icons.bolt_rounded,
+      'Quick 15-minute Khmer dinner ideas',
+    ),
+    _PromptSuggestion(
+      Icons.eco_rounded,
+      'Best substitute for lemongrass in soup?',
+    ),
   ];
 
   @override
   Widget build(BuildContext context) {
-    final ctrl = Get.put(ChatController());
+    final ctrl = Get.isRegistered<ChatController>()
+        ? Get.find<ChatController>()
+        : Get.put(ChatController());
     final scheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
       appBar: AppBar(
         title: Row(
           children: [
             Container(
-              padding: const EdgeInsets.all(6),
+              padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
                 color: scheme.primaryContainer,
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(
+              child: const Icon(
                 Icons.auto_awesome_rounded,
                 size: 18,
-                color: scheme.primary,
+                color: AppColors.accentAmber,
               ),
             ),
             const SizedBox(width: 10),
-            Text('chat_title'.tr),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'chat_title'.tr,
+                  style: textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                Text(
+                  'Powered by Gemini',
+                  style: textTheme.labelSmall?.copyWith(
+                    color: AppColors.accentAmber,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
           ],
         ),
+        actions: [
+          Obx(() {
+            if (ctrl.messages.isEmpty) return const SizedBox.shrink();
+            return IconButton(
+              onPressed: ctrl.messages.clear,
+              icon: const Icon(Icons.delete_sweep_outlined),
+              tooltip: 'Clear chat',
+            );
+          }),
+        ],
       ),
       body: Column(
         children: [
@@ -50,23 +97,24 @@ class ChatPage extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Container(
-                          padding: const EdgeInsets.all(20),
+                          padding: const EdgeInsets.all(22),
                           decoration: BoxDecoration(
                             color: scheme.primaryContainer,
                             shape: BoxShape.circle,
                           ),
-                          child: Icon(
+                          child: const Icon(
                             Icons.restaurant_rounded,
                             size: 40,
-                            color: scheme.primary,
+                            color: AppColors.accentAmber,
                           ),
                         ),
                         const SizedBox(height: 18),
                         Text(
                           'chat_welcome'.tr,
                           textAlign: TextAlign.center,
-                          style: textTheme.titleLarge?.copyWith(
-                            fontWeight: FontWeight.w700,
+                          style: textTheme.headlineSmall?.copyWith(
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: -0.3,
                           ),
                         ),
                         const SizedBox(height: 8),
@@ -75,21 +123,55 @@ class ChatPage extends StatelessWidget {
                           textAlign: TextAlign.center,
                           style: textTheme.bodyMedium?.copyWith(
                             color: scheme.onSurfaceVariant,
+                            height: 1.45,
                           ),
                         ),
                         const SizedBox(height: 24),
-                        Wrap(
-                          spacing: 8,
-                          runSpacing: 8,
-                          alignment: WrapAlignment.center,
-                          children: _quickPrompts
-                              .map(
-                                (prompt) => ActionChip(
-                                  label: Text(prompt),
-                                  onPressed: () => ctrl.sendMessage(prompt),
+                        ..._quickPrompts.map(
+                          (prompt) => Padding(
+                            padding: const EdgeInsets.only(bottom: 10),
+                            child: Material(
+                              color: scheme.surface,
+                              borderRadius: BorderRadius.circular(16),
+                              child: InkWell(
+                                borderRadius: BorderRadius.circular(16),
+                                onTap: () => ctrl.sendMessage(prompt.text),
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 16,
+                                    vertical: 14,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(16),
+                                    border: Border.all(color: scheme.outline),
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Icon(
+                                        prompt.icon,
+                                        size: 20,
+                                        color: AppColors.accentAmber,
+                                      ),
+                                      const SizedBox(width: 12),
+                                      Expanded(
+                                        child: Text(
+                                          prompt.text,
+                                          style: textTheme.bodyMedium?.copyWith(
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                      ),
+                                      Icon(
+                                        Icons.arrow_forward_ios_rounded,
+                                        size: 14,
+                                        color: scheme.onSurfaceVariant,
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                              )
-                              .toList(),
+                              ),
+                            ),
+                          ),
                         ),
                       ],
                     ),
@@ -112,15 +194,16 @@ class ChatPage extends StatelessWidget {
                           vertical: 12,
                         ),
                         decoration: BoxDecoration(
-                          color: scheme.surfaceContainerHighest,
+                          color: scheme.surface,
                           borderRadius: BorderRadius.circular(18),
+                          border: Border.all(color: scheme.outline),
                         ),
-                        child: SizedBox(
+                        child: const SizedBox(
                           width: 20,
                           height: 20,
                           child: CircularProgressIndicator(
                             strokeWidth: 2,
-                            color: scheme.primary,
+                            color: AppColors.accentAmber,
                           ),
                         ),
                       ),
@@ -138,13 +221,18 @@ class ChatPage extends StatelessWidget {
                       ),
                       margin: const EdgeInsets.symmetric(vertical: 5),
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 11,
+                        horizontal: 15,
+                        vertical: 12,
                       ),
                       decoration: BoxDecoration(
                         color: msg.isUser
-                            ? scheme.primary
-                            : scheme.surfaceContainerHighest,
+                            ? (isDark
+                                ? AppColors.accentGold
+                                : AppColors.primary)
+                            : scheme.surface,
+                        border: msg.isUser
+                            ? null
+                            : Border.all(color: scheme.outline),
                         borderRadius: BorderRadius.only(
                           topLeft: const Radius.circular(18),
                           topRight: const Radius.circular(18),
@@ -155,8 +243,12 @@ class ChatPage extends StatelessWidget {
                       child: Text(
                         msg.content,
                         style: textTheme.bodyMedium?.copyWith(
-                          color: msg.isUser ? Colors.white : scheme.onSurface,
-                          height: 1.4,
+                          color: msg.isUser
+                              ? (isDark
+                                  ? const Color(0xFF09090B)
+                                  : Colors.white)
+                              : scheme.onSurface,
+                          height: 1.45,
                         ),
                       ),
                     ),
@@ -165,13 +257,15 @@ class ChatPage extends StatelessWidget {
               );
             }),
           ),
-          SafeArea(
-            top: false,
+          // Floating-dock-safe composer bar
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 94),
             child: Container(
-              padding: const EdgeInsets.fromLTRB(16, 8, 12, 12),
+              padding: const EdgeInsets.fromLTRB(14, 6, 6, 6),
               decoration: BoxDecoration(
                 color: scheme.surface,
-                border: Border(top: BorderSide(color: scheme.outline)),
+                borderRadius: BorderRadius.circular(28),
+                border: Border.all(color: scheme.outline),
               ),
               child: Row(
                 children: [
@@ -182,24 +276,21 @@ class ChatPage extends StatelessWidget {
                       onSubmitted: (_) => ctrl.sendMessage(),
                       decoration: InputDecoration(
                         hintText: 'chat_hint'.tr,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(24),
-                          borderSide: BorderSide.none,
-                        ),
-                        filled: true,
-                        fillColor: scheme.surfaceContainerHighest,
+                        border: InputBorder.none,
+                        enabledBorder: InputBorder.none,
+                        focusedBorder: InputBorder.none,
+                        filled: false,
                         contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 12,
+                          horizontal: 6,
+                          vertical: 10,
                         ),
                       ),
                     ),
                   ),
-                  const SizedBox(width: 8),
                   Obx(
                     () => IconButton.filled(
                       onPressed: ctrl.isLoading.value ? null : ctrl.sendMessage,
-                      icon: const Icon(Icons.send_rounded),
+                      icon: const Icon(Icons.arrow_upward_rounded, size: 20),
                     ),
                   ),
                 ],

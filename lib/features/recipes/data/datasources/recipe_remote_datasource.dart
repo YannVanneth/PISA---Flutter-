@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:dio/dio.dart';
 import 'package:pisa/core/error/exceptions.dart';
 import 'package:pisa/core/network/api_client.dart';
@@ -9,6 +7,21 @@ class RecipeRemoteDataSource {
   final ApiClient _api;
 
   RecipeRemoteDataSource({ApiClient? api}) : _api = api ?? ApiClient.instance;
+
+  List<RecipeModel> _parseRecipeList(dynamic body) {
+    final list = body is Map && body['data'] is List
+        ? body['data'] as List
+        : (body is List ? body : const []);
+    final seen = <int>{};
+    final result = <RecipeModel>[];
+    for (final item in list.whereType<Map<String, dynamic>>()) {
+      final model = RecipeModel.fromJson(item);
+      if (seen.add(model.id)) {
+        result.add(model);
+      }
+    }
+    return result;
+  }
 
   Future<List<RecipeModel>> getRecipes({
     int page = 1,
@@ -23,9 +36,8 @@ class RecipeRemoteDataSource {
           'page': page,
           'per_page': perPage,
           if (categoryId != null && categoryId > 0) 'category_id': categoryId,
-          'sort_rating': ?sortRating,
+          if (sortRating == 'desc') 'sort': 'rating',
         },
-        options: Options(responseType: ResponseType.plain),
       );
 
       if (response.statusCode != 200) {
@@ -35,15 +47,7 @@ class RecipeRemoteDataSource {
         );
       }
 
-      final raw = response.data.toString();
-      final decoded = _safeDecodeJson(raw);
-      if (decoded is Map<String, dynamic> && decoded['data'] is List) {
-        return (decoded['data'] as List)
-            .whereType<Map<String, dynamic>>()
-            .map(RecipeModel.fromJson)
-            .toList();
-      }
-      return const [];
+      return _parseRecipeList(response.data);
     } on DioException catch (e) {
       throw ServerException(
         e.message ?? 'Network error',
@@ -52,40 +56,13 @@ class RecipeRemoteDataSource {
     }
   }
 
-  dynamic _safeDecodeJson(String raw) {
-    try {
-      return jsonDecode(raw);
-    } catch (_) {
-      final cleaned = raw
-          .replaceAll(RegExp(r'\\u[0-9a-fA-F]{1,3}(?![0-9a-fA-F])'), '')
-          .replaceAll(RegExp(r'",\s*}'), '"}')
-          .replaceAll(RegExp(r'",\s*]'), '"]');
-      return jsonDecode(cleaned);
-    }
-  }
-
-  List<RecipeModel> _parseRecipeList(dynamic data) {
-    final list = data is List
-        ? data
-        : (data is Map && data['data'] is List ? data['data'] as List : const []);
-    final seen = <int>{};
-    final result = <RecipeModel>[];
-    for (final item in list.whereType<Map<String, dynamic>>()) {
-      final model = RecipeModel.fromJson(item);
-      if (seen.add(model.id)) {
-        result.add(model);
-      }
-    }
-    return result;
-  }
-
   Future<List<RecipeModel>> searchAll(
     String query, {
     CancelToken? cancelToken,
   }) async {
     final response = await _api.dio.get(
-      '/v1/search',
-      queryParameters: {'ingredients': query},
+      '/v1/recipes',
+      queryParameters: {'q': query, 'per_page': 50},
       cancelToken: cancelToken,
     );
     return _parseRecipeList(response.data);
@@ -96,8 +73,8 @@ class RecipeRemoteDataSource {
     CancelToken? cancelToken,
   }) async {
     final response = await _api.dio.get(
-      '/v1/search/recipes',
-      queryParameters: {'recipeName': query},
+      '/v1/recipes',
+      queryParameters: {'name': query, 'per_page': 50},
       cancelToken: cancelToken,
     );
     return _parseRecipeList(response.data);
@@ -108,8 +85,8 @@ class RecipeRemoteDataSource {
     CancelToken? cancelToken,
   }) async {
     final response = await _api.dio.get(
-      '/v1/search/categoryies',
-      queryParameters: {'category': category},
+      '/v1/recipes',
+      queryParameters: {'category': category, 'per_page': 50},
       cancelToken: cancelToken,
     );
     return _parseRecipeList(response.data);
@@ -120,19 +97,23 @@ class RecipeRemoteDataSource {
     CancelToken? cancelToken,
   }) async {
     final response = await _api.dio.get(
-      '/v1/search/ingredients',
-      queryParameters: {'ingredients': ingredients},
+      '/v1/recipes',
+      queryParameters: {
+        'ingredients': ingredients.join(','),
+        'per_page': 50,
+      },
       cancelToken: cancelToken,
     );
     return _parseRecipeList(response.data);
   }
 
   Future<List<CategoryModel>> getCategories() async {
-    final response = await _api.dio.get('/v1/recipeCategories');
-    if (response.data is! List) return const [];
+    final response = await _api.dio.get('/v1/categories');
+    final body = response.data;
+    final list = body is Map && body['data'] is List ? body['data'] as List : const [];
     final seen = <String>{};
     final result = <CategoryModel>[];
-    for (final item in (response.data as List).whereType<Map<String, dynamic>>()) {
+    for (final item in list.whereType<Map<String, dynamic>>()) {
       final model = CategoryModel.fromJson(item);
       if (seen.add('${model.nameEn}|${model.nameKm}')) {
         result.add(model);
@@ -143,10 +124,11 @@ class RecipeRemoteDataSource {
 
   Future<List<IngredientModel>> getIngredients() async {
     final response = await _api.dio.get('/v1/ingredients');
-    if (response.data is! List) return const [];
+    final body = response.data;
+    final list = body is Map && body['data'] is List ? body['data'] as List : const [];
     final seen = <String>{};
     final result = <IngredientModel>[];
-    for (final item in (response.data as List).whereType<Map<String, dynamic>>()) {
+    for (final item in list.whereType<Map<String, dynamic>>()) {
       final model = IngredientModel.fromJson(item);
       if (seen.add('${model.nameEn}|${model.nameKm}')) {
         result.add(model);
@@ -156,13 +138,10 @@ class RecipeRemoteDataSource {
   }
 
   Future<List<CommentModel>> getComments(int recipeId) async {
-    final response = await _api.dio.get(
-      '/v1/comment/index',
-      queryParameters: {'recipe_id': recipeId},
-    );
-    final data = response.data;
-    if (data is Map && data['data'] is List) {
-      return (data['data'] as List)
+    final response = await _api.dio.get('/v1/recipes/$recipeId/comments');
+    final body = response.data;
+    if (body is Map && body['data'] is List) {
+      return (body['data'] as List)
           .whereType<Map<String, dynamic>>()
           .map(CommentModel.fromJson)
           .toList();
@@ -176,10 +155,9 @@ class RecipeRemoteDataSource {
     int? parentCommentId,
   }) async {
     await _api.dio.post(
-      '/v1/comment/handleComment',
+      '/v1/recipes/$recipeId/comments',
       data: {
-        'recipes_id': recipeId,
-        'contents': content,
+        'content': content,
         'parent_comment_id': ?parentCommentId,
       },
     );
@@ -189,12 +167,9 @@ class RecipeRemoteDataSource {
     required int commentId,
     required bool isLiked,
   }) async {
-    final response = await _api.dio.post(
-      '/v1/comment/reaction',
-      data: {
-        'comment_id': commentId,
-        'is_liked': isLiked,
-      },
+    final response = await _api.dio.put(
+      '/v1/comments/$commentId/reaction',
+      data: {'is_liked': isLiked},
     );
     return response.statusCode == 200;
   }
@@ -204,24 +179,19 @@ class RecipeRemoteDataSource {
     required int profileId,
     required int ratingValue,
   }) async {
-    await _api.dio.post(
-      '/v1/set-rating/ratings',
-      queryParameters: {
-        'recipes_id': recipeId,
-        'profile_id': profileId,
-        'rating_value': ratingValue,
-      },
+    await _api.dio.put(
+      '/v1/recipes/$recipeId/rating',
+      data: {'rating_value': ratingValue},
     );
   }
 
   Future<double> getAverageRating(int recipeId) async {
-    final response = await _api.dio.get(
-      '/v1/set-rating/show-by-recipe/',
-      queryParameters: {'recipes_id': recipeId},
-    );
-    final data = response.data;
-    if (data is Map && data['average_rating'] is num) {
-      return (data['average_rating'] as num).toDouble();
+    final response = await _api.dio.get('/v1/recipes/$recipeId/rating');
+    final body = response.data;
+    if (body is Map &&
+        body['data'] is Map &&
+        body['data']['average_rating'] is num) {
+      return (body['data']['average_rating'] as num).toDouble();
     }
     return 0.0;
   }

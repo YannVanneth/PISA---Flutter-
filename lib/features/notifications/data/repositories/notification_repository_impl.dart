@@ -11,10 +11,8 @@ class NotificationRepositoryImpl implements NotificationRepository {
   @override
   Future<List<NotificationEntity>> getNotifications() async {
     final response = await _api.dio.get('/v1/notifications');
-    final data = response.data;
-    final list = data is List
-        ? data
-        : (data is Map && data['data'] is List ? data['data'] as List : const []);
+    final body = response.data;
+    final list = body is Map && body['data'] is List ? body['data'] as List : const [];
 
     return list.whereType<Map<String, dynamic>>().map((json) {
       return NotificationEntity(
@@ -23,10 +21,15 @@ class NotificationRepositoryImpl implements NotificationRepository {
         description: json['message']?.toString() ?? '',
         date: json['date']?.toString() ?? '',
         time: json['time']?.toString() ?? '',
-        isRead: json['is_read'] == 1 || json['is_read'] == true,
+        isRead: json['is_read'] == true || json['is_read'] == 1,
         type: _parseType(json['type']?.toString()),
       );
     }).toList();
+  }
+
+  @override
+  Future<void> markAllAsRead() async {
+    await _api.dio.post('/v1/notifications/reads');
   }
 
   NotificationType _parseType(String? raw) {

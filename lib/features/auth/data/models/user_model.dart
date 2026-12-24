@@ -14,13 +14,14 @@ class UserModel extends UserEntity {
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
+    final id = int.tryParse('${json['id'] ?? ''}');
     final rawVerified = json['is_verified'];
     final verified =
         rawVerified == true || rawVerified == 1 || rawVerified == '1';
 
     return UserModel(
-      userId: int.tryParse('${json['user_id'] ?? ''}'),
-      userProfileId: int.tryParse('${json['user_profile_id'] ?? ''}'),
+      userId: id,
+      userProfileId: id,
       firstName: json['first_name']?.toString(),
       lastName: json['last_name']?.toString(),
       imageUrl: json['image_url']?.toString(),
@@ -47,14 +48,13 @@ class UserModel extends UserEntity {
 
   Map<String, dynamic> toJson() {
     return {
-      'user_id': userId,
-      'user_profile_id': userProfileId,
+      'id': userId ?? userProfileId,
       'first_name': firstName,
       'last_name': lastName,
       'image_url': imageUrl,
       'email': email,
       'phone_number': phoneNumber,
-      'is_verified': isVerified ? 1 : 0,
+      'is_verified': isVerified,
       'token': token,
     };
   }
