@@ -4,7 +4,7 @@
     <application
         android:label="Pisa"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/launcher_icon">
 
         <!-- MainActivity configuration -->
         <activity
