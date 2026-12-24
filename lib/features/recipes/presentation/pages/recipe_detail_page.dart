@@ -11,15 +11,23 @@ import 'package:pisa/features/recipes/domain/entities/recipe_entities.dart';
 import 'package:pisa/features/recipes/presentation/controllers/recipe_detail_controller.dart';
 
 class RecipeDetailPage extends StatefulWidget {
-  const RecipeDetailPage({super.key});
+  final int initialTab;
+
+  const RecipeDetailPage({super.key, this.initialTab = 0});
 
   @override
   State<RecipeDetailPage> createState() => _RecipeDetailPageState();
 }
 
 class _RecipeDetailPageState extends State<RecipeDetailPage> {
-  int _activeTab = 0; // 0 = Ingredients, 1 = Steps, 2 = Reviews
+  late int _activeTab; // 0 = Ingredients, 1 = Steps, 2 = Reviews
   final Set<int> _checkedIngredientIds = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _activeTab = widget.initialTab;
+  }
 
   @override
   Widget build(BuildContext context) {
