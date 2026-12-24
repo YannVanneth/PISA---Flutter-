@@ -10,6 +10,36 @@
 
 ---
 
+## Screenshots
+
+### Onboarding & Authentication
+
+| Splash | Onboarding | Sign In | Create Account |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/01_splash.png" width="200" alt="Splash Screen" /> | <img src="docs/screenshots/02_onboarding.png" width="200" alt="Onboarding Screen" /> | <img src="docs/screenshots/03_login.png" width="200" alt="Login Screen" /> | <img src="docs/screenshots/04_register.png" width="200" alt="Register Screen" /> |
+
+| Reset Password | OTP Verification | Edit Profile | Change Password |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/05_verify_email.png" width="200" alt="Verify Email Screen" /> | <img src="docs/screenshots/06_otp.png" width="200" alt="OTP Screen" /> | <img src="docs/screenshots/18_update_profile.png" width="200" alt="Edit Profile Screen" /> | <img src="docs/screenshots/19_update_password.png" width="200" alt="Change Password Screen" /> |
+
+### Discovery, Search & Cooking
+
+| Home (Light) | Home (Dark Graphite) | Search & Filter | Category Feed |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/07_home_light.png" width="200" alt="Home Light" /> | <img src="docs/screenshots/08_home_dark.png" width="200" alt="Home Dark" /> | <img src="docs/screenshots/09_search.png" width="200" alt="Search Screen" /> | <img src="docs/screenshots/10_category_filter.png" width="200" alt="Category Filter Screen" /> |
+
+| Detail — Ingredients | Detail — Cooking Steps | Detail — Ratings & Comments | Favorites |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/11_recipe_detail_ingredients.png" width="200" alt="Recipe Ingredients" /> | <img src="docs/screenshots/12_recipe_detail_steps.png" width="200" alt="Recipe Steps" /> | <img src="docs/screenshots/13_recipe_detail_reviews.png" width="200" alt="Recipe Reviews" /> | <img src="docs/screenshots/14_favorites.png" width="200" alt="Favorites Screen" /> |
+
+### AI Chef, Notifications & Settings
+
+| PISA AI Chef | Notifications | Settings |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/15_ai_chef_chat.png" width="200" alt="AI Chef Chat" /> | <img src="docs/screenshots/16_notifications.png" width="200" alt="Notifications Screen" /> | <img src="docs/screenshots/17_settings.png" width="200" alt="Settings Screen" /> |
+
+---
+
 ## Features
 
 - **Recipe Discovery**: Browse popular recipes, Khmer cuisine, and categorized dishes (Soup, Stir-Fry, Grill, Bakery, and more) with pull-to-refresh, pagination, and shimmer loading states.
