@@ -1,4 +1,33 @@
 class FormatUtils {
+  FormatUtils._();
+
+  static const _khmerDigits = [
+    '០',
+    '១',
+    '២',
+    '៣',
+    '៤',
+    '៥',
+    '៦',
+    '៧',
+    '៨',
+    '៩',
+  ];
+
+  static String toKhmerDigits(int number) {
+    final str = number.toString();
+    final buffer = StringBuffer();
+    for (final codeUnit in str.codeUnits) {
+      final digit = codeUnit - 48;
+      if (digit >= 0 && digit <= 9) {
+        buffer.write(_khmerDigits[digit]);
+      } else {
+        buffer.writeCharCode(codeUnit);
+      }
+    }
+    return buffer.toString();
+  }
+
   static String formatCount(int count) {
     if (count >= 1000000000) {
       return '${(count / 1000000000).toStringAsFixed(1)}B'.replaceAll('.0', '');
