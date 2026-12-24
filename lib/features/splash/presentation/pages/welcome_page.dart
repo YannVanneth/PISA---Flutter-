@@ -45,7 +45,7 @@ class _WelcomePageState extends State<WelcomePage> {
               ClipRRect(
                 borderRadius: BorderRadius.circular(24),
                 child: Image.asset(
-                  AppAssets.logo,
+                  appAssets.icon.pisaLogo,
                   width: 88,
                   height: 88,
                   fit: BoxFit.cover,

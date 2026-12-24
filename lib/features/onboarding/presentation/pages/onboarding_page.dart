@@ -29,27 +29,27 @@ class _OnboardingPageState extends State<OnboardingPage> {
   final PageController _pageController = PageController();
   int _currentIndex = 0;
 
-  static const _slides = [
+  static final _slides = [
     _OnboardingSlide(
       badge: 'CURATED RECIPES',
       title: 'Discover Authentic\nKhmer & World Cuisine',
       subtitle:
           'Step-by-step recipes with interactive ingredient checklists, cook times, and bilingual Khmer & English support.',
-      image: AppAssets.boardingDiscover,
+      image: appAssets.imagesBoarding.discover,
     ),
     _OnboardingSlide(
       badge: 'COMMUNITY',
       title: 'Cook Together &\nShare Your Tips',
       subtitle:
           'Rate dishes, bookmark favorites, and connect with home chefs through real-time comments and replies.',
-      image: AppAssets.boardingConnect,
+      image: appAssets.imagesBoarding.connectwithothercheft,
     ),
     _OnboardingSlide(
       badge: 'AI CHEF',
       title: 'Smart Filters &\nPersonal AI Chef',
       subtitle:
           'Search by ingredients in your kitchen or ask PISA AI Chef for quick meal ideas and substitutions.',
-      image: AppAssets.logo,
+      image: appAssets.icon.pisaLogo,
     ),
   ];
 
@@ -81,7 +81,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                       ClipRRect(
                         borderRadius: BorderRadius.circular(10),
                         child: Image.asset(
-                          AppAssets.logo,
+                          appAssets.icon.pisaLogo,
                           width: 32,
                           height: 32,
                           fit: BoxFit.cover,

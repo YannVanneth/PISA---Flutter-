@@ -28,31 +28,31 @@ class _QuickCategory {
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
-  static const _categories = [
+  static final _categories = [
     _QuickCategory(
       id: 1,
       labelKey: 'home_soup_category',
-      iconAsset: AppAssets.soupIcon,
+      iconAsset: appAssets.icons.soup,
     ),
     _QuickCategory(
       id: 2,
       labelKey: 'home_fried_category',
-      iconAsset: AppAssets.fryIcon,
+      iconAsset: appAssets.icons.fry,
     ),
     _QuickCategory(
       id: 3,
       labelKey: 'home_grill_category',
-      iconAsset: AppAssets.grillIcon,
+      iconAsset: appAssets.icons.grill,
     ),
     _QuickCategory(
       id: 4,
       labelKey: 'home_bakery_category',
-      iconAsset: AppAssets.bakeryIcon,
+      iconAsset: appAssets.icons.bakery,
     ),
     _QuickCategory(
       id: 0,
       labelKey: 'home_other_category',
-      iconAsset: AppAssets.othersIcon,
+      iconAsset: appAssets.icons.others,
     ),
   ];
 
@@ -85,7 +85,7 @@ class HomePage extends StatelessWidget {
                       ClipRRect(
                         borderRadius: BorderRadius.circular(13),
                         child: Image.asset(
-                          AppAssets.logo,
+                          appAssets.icon.pisaLogo,
                           width: 42,
                           height: 42,
                           fit: BoxFit.cover,

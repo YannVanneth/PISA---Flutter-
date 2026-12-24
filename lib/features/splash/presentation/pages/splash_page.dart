@@ -91,7 +91,7 @@ class _SplashPageState extends State<SplashPage>
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(28),
                         child: Image.asset(
-                          AppAssets.logo,
+                          appAssets.icon.pisaLogo,
                           width: 112,
                           height: 112,
                           fit: BoxFit.cover,
@@ -124,11 +124,11 @@ class _SplashPageState extends State<SplashPage>
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  SvgPicture.asset(AppAssets.mptcLogo, height: 28),
+                  SvgPicture.asset(appAssets.icons.mptcLogo, height: 28),
                   const SizedBox(width: 20),
-                  SvgPicture.asset(AppAssets.cbrdLogo, height: 28),
+                  SvgPicture.asset(appAssets.icons.cbrdLogo, height: 28),
                   const SizedBox(width: 20),
-                  SvgPicture.asset(AppAssets.antLogo, height: 28),
+                  SvgPicture.asset(appAssets.icons.antLogo, height: 28),
                 ],
               ),
             ),

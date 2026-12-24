@@ -39,7 +39,7 @@ class LoginPage extends GetView<AuthController> {
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(22),
                     child: Image.asset(
-                      AppAssets.logo,
+                      appAssets.icon.pisaLogo,
                       width: 80,
                       height: 80,
                       fit: BoxFit.cover,
@@ -144,7 +144,7 @@ class LoginPage extends GetView<AuthController> {
                     child: OutlinedButton.icon(
                       onPressed: controller.loginWithGoogle,
                       icon: SvgPicture.asset(
-                        AppAssets.googleIcon,
+                        appAssets.icons.google,
                         width: 20,
                         height: 20,
                       ),
@@ -156,7 +156,7 @@ class LoginPage extends GetView<AuthController> {
                     child: OutlinedButton.icon(
                       onPressed: controller.loginWithFacebook,
                       icon: SvgPicture.asset(
-                        AppAssets.facebookIcon,
+                        appAssets.icons.facebook,
                         width: 20,
                         height: 20,
                       ),
