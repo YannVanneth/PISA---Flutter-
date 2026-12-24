@@ -5,7 +5,7 @@
 <h1 align="center">PISA — Recipe &amp; Cooking App</h1>
 
 <p align="center">
-  A cross-platform Flutter recipe discovery and cooking companion app built with Clean Architecture, Material 3 light &amp; dark themes, Khmer &amp; English localization, smart search &amp; filtering, community comments, real-time notifications, and a Gemini-powered AI Chef.
+  A mobile Flutter recipe discovery and cooking companion app built with Clean Architecture, Material 3 light &amp; dark themes, Khmer &amp; English localization, smart search &amp; filtering, community comments, real-time notifications, and a Gemini-powered AI Chef.
 </p>
 
 ---
